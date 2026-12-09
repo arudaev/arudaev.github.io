@@ -2,7 +2,7 @@
  "place": "0.2",
  "name": "the landing",
  "chapter": 0,
- "idea": "walk: the key art's meadow at night, moonlit, a lamp, a pond, the lighthouse on its hill; the grass parts round harold",
+ "idea": "walk: the key art's meadow at night, moonlit, a lamp, a pond, the lighthouse on its hill; the grass parts round harold; off the path, a sign: quack it and its letters blow into the clearing by the pond and stand up as a lit fir (TREE)",
  "learn": "it's alive",
  "version": 2,
  "seed": 202,
@@ -18,6 +18,16 @@
     "rad": 340,
     "k": 0.75
    }
+  ]
+ },
+ "wind": {
+  "toward": "east",
+  "k": 3,
+  "area": [
+   26,
+   28,
+   64,
+   43
   ]
  },
  "fog": {
@@ -1022,10 +1032,24 @@
    "id": "lamp",
    "thing": "lamp",
    "foot": [
-    46,
-    21
+    41,
+    20
    ],
    "rad": 320
+  },
+  {
+   "id": "sign",
+   "thing": "sign",
+   "foot": [
+    34,
+    36
+   ],
+   "board": [
+    30,
+    32,
+    37,
+    34
+   ]
   },
   {
    "id": "lighthouse",
@@ -1036,7 +1060,18 @@
    ]
   }
  ],
- "words": [],
+ "words": [
+  {
+   "id": "tree",
+   "text": "TREE",
+   "at": [
+    31,
+    33
+   ],
+   "dir": "row",
+   "on": "sign"
+  }
+ ],
  "actors": [
   {
    "who": "harold",
@@ -1167,33 +1202,69 @@
   "fireflies": 16
  },
  "demo": {
-  "loop": 10,
+  "loop": 12,
   "script": [
    {
-    "wait": 1
-   },
-   {
     "go": [
-     56,
-     24.2
+     36,
+     26
     ]
    },
    {
     "go": [
-     84,
-     29.4
+     28,
+     26
     ]
    },
    {
     "go": [
-     120,
-     29.6
+     28,
+     36.6
+    ]
+   },
+   {
+    "wait": 0.15
+   },
+   {
+    "a": 1
+   },
+   {
+    "look": [
+     43,
+     36
+    ]
+   },
+   {
+    "until": "tree"
+   },
+   {
+    "look": [
+     51.5,
+     30
+    ]
+   },
+   {
+    "wait": 0.3
+   },
+   {
+    "go": [
+     28,
+     41.8
     ]
    },
    {
     "go": [
-     161,
-     29
+     44,
+     41.8
+    ]
+   },
+   {
+    "wait": 0.2
+   },
+   {
+    "go": [
+     45,
+     41.8
     ]
    }
   ]
@@ -1243,7 +1314,7 @@
      "for": 1.2
     },
     {
-     "wait": 1.0
+     "wait": 1
     },
     {
      "say": "mishka",
@@ -1274,6 +1345,23 @@
      "text": "hm-hm-hmm. very important sitting."
     }
    ]
+  }
+ ],
+ "solve": [
+  {
+   "word": "tree",
+   "at": [
+    50,
+    40
+   ],
+   "dir": "row",
+   "draws": [
+    44,
+    30,
+    62,
+    43
+   ],
+   "optional": true
   }
  ]
 }

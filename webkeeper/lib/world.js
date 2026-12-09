@@ -24,6 +24,7 @@
   function create(cfg = {}) {
     const base = cfg.base || '../../', canvas = cfg.canvas, q = new URLSearchParams(location.search);
     const SHOT = cfg.shot || null, budget = cfg.budget ?? 6, showMs = q.has('ms');
+    if (SHOT && SHOT.smooth) window.WK_SMOOTH = true;   // (index.html: &smooth – a video's frames, nothing stepped)
     // the visitor number on the menu: Voyager's own (it sends it on the couch, and keeps the last one on this device);
     // on its own page, before any visit to the sea, there's no number to show – none is made up
     function seenVisitor() { try { return +localStorage.getItem('v56k.visitor') || 0; } catch (e) { return 0; } }
@@ -114,7 +115,7 @@
         A.glh = {}; A.marks = 0;   // (an area built again counts its marks again, not on top of the last build's)
         for (const L of ['G', 'M', 'F']) { const cv = sc[L]; if (!cv) continue; while (!cv.glBuild(GLR.glyph, left())) yield 'gl'; A.glh[L] = GLR.upload(cv.glData()); cv.dropMarks(); A.marks = (A.marks || 0) + cv.glData().n; yield 'gl'; }
       }
-      for (const cv of sc.becomeCanvases()) { while (!cv.prepare(Wm)) yield 'prep'; while (cv.bakeOne(Wm, 6)) yield 'bake'; }
+      for (const cv of sc.becomeCanvases()) { while (!cv.prepare(Wm)) yield 'prep'; while (cv.bakeOne(Wm, window.WK_SMOOTH ? 120 : 6)) yield 'bake'; }
       L.farImage(Wm, sc); yield 'bake';
       for (const [who, pose, fl, f] of WK_ACTORS.pending(castOf(A.place), Wm)) { WK_ACTORS.sprite(Wm, who, pose, fl, f); yield 'cast'; }
       A.sc = sc; A.sim = makeSim(A); A.S = A.sim.state(); A.ready = true;
@@ -429,6 +430,9 @@
       // only as far as it takes to show them
       const frameAt = () => { const fx = cur.ox + (fr[0] + 0.5) * 8, fy = cur.oy + (fr[1] + 0.5) * 16, fmx = Math.max(0, V.w / 2 - 72), fmy = Math.max(0, V.h / 2 - 72); return clampCam(clamp(fx, hp.x - fmx, hp.x + fmx), clamp(fy, hp.y - fmy, hp.y + fmy)); };
       if (fr) { const c = frameAt(); return sp && !inView(sp, c) ? clampCam(clamp(c.x, sp.x - mx, sp.x + mx), clamp(c.y, sp.y - bot, sp.y + top)) : c; }
+      // a demo's look (a shot's subject: 0.2's lit tree) holds the camera there, Harold kept in view
+      const lk = cur.sim && cur.sim.st().look;
+      if (lk && !sp) return clampCam(clamp(cur.ox + (lk[0] + 0.5) * 8, hp.x - mx, hp.x + mx), clamp(cur.oy + (lk[1] + 0.5) * 16, hp.y - bot, hp.y + top));
       if (sp) {
         const lean = talk ? 2 / 3 : 1 / 2;
         const x = clamp(hp.x + (sp.x - hp.x) * lean, sp.x - mx, sp.x + mx), y = clamp(hp.y + (sp.y - hp.y) * lean, sp.y - bot, sp.y + top);
@@ -436,9 +440,13 @@
       }
       return clampCam(hp.x + clamp(hp.vx * 0.32, -V.w * 0.12, V.w * 0.12), hp.y + clamp(hp.vy * 0.2, -V.h * 0.1, V.h * 0.1));
     }
+    // (&smooth: a critically damped spring instead of the ease – it starts from rest, so a new target (a demo's look,
+    // Harold turning a corner) begins a glide, not a jump of a fifth of the way in the first frame)
+    const camV = { x: 0, y: 0 };
     function moveCam(dt, snap) {
       const t = camTarget();
-      if (snap) { cam.x = t.x; cam.y = t.y; return; }
+      if (snap) { cam.x = t.x; cam.y = t.y; camV.x = camV.y = 0; return; }
+      if (window.WK_SMOOTH) { const w = 4.5; for (const a of ['x', 'y']) { camV[a] += (w * w * (t[a] - cam[a]) - 2 * w * camV[a]) * dt; cam[a] += camV[a] * dt; } return; }
       const k = 1 - Math.exp(-dt * (T - startT < 1.4 ? 2.6 : 7));
       cam.x += (t.x - cam.x) * k; cam.y += (t.y - cam.y) * k;
     }
@@ -628,7 +636,8 @@
       // a word that became a light (LAMP, POST) lights the marks round it too, once it has stood up
       for (const A of vis) if (A.S) for (const b of A.S.becomes || []) {
         const d = PL.bookOf(b.text), gl = d && d.glow && b.age > 0.6 && d.glow(b.text.length); if (!gl) continue;
-        out.push([A.ox + (b.at[0] + gl.at[0] + 0.5) * 8, A.oy + (b.at[1] + gl.at[1] + 0.5) * 16, gl.rad, 0.94 + 0.06 * Math.sin(T * 6 + b.at[0])]);
+        const up = window.WK_SMOOTH ? Math.min(1, (b.age - 0.6) / 0.5) : 1;   // (&smooth: the light comes up over half a second, not in one frame)
+        out.push([A.ox + (b.at[0] + gl.at[0] + 0.5) * 8, A.oy + (b.at[1] + gl.at[1] + 0.5) * 16, gl.rad, up * (0.94 + 0.06 * Math.sin(T * 6 + b.at[0]))]);
       }
       for (const A of vis) for (const th of A.place.things || []) {
         if (th.thing === 'lamp') { const fl = 0.92 + 0.08 * Math.sin(T * 7 + th.foot[0]) * Math.sin(T * 2.3); out.push([A.ox + (th.foot[0] + 0.5) * 8, A.oy + (th.foot[1] - 2) * 16, th.rad || 230, fl]); }
@@ -963,7 +972,7 @@
     function goal() {
       if (!cur || !cur.S) return null;
       const p = cur.place, fl = cur.S.flags || {}, at = (c, r, what) => ({ x: cur.ox + (c + 0.5) * 8, y: cur.oy + (r + 0.5) * 16, what });
-      for (const s of p.solve || []) { const tx = PL.solveText(p, s); if (tx && !fl[tx.toLowerCase()]) { const n = tx.length / 2 - 0.5; return { ...at(s.at[0] + (s.dir === 'col' ? 0 : n), s.at[1] + (s.dir === 'col' ? n : 0), 'spell ' + tx), say: 'where ' + tx + ' wants spelling' }; } }
+      for (const s of p.solve || []) { const tx = !s.optional && PL.solveText(p, s); if (tx && !fl[tx.toLowerCase()]) { const n = tx.length / 2 - 0.5; return { ...at(s.at[0] + (s.dir === 'col' ? 0 : n), s.at[1] + (s.dir === 'col' ? n : 0), 'spell ' + tx), say: 'where ' + tx + ' wants spelling' }; } }
       // a scene waiting for a press that's the area's next thing (the couch's TV: start the countdown)
       const ps = (p.scenes || []).find((d) => d.goal && d.on && (d.on.press || d.on.enter) && !(cur.done && cur.done.has(d.id)) && !(d.unless && fl[d.unless]));
       if (ps) { const [c0, r0, c1, r1] = ps.on.press ? pressBox(ps.on) : ps.on.enter; return { ...at((c0 + c1) / 2, (r0 + r1) / 2, ps.label || 'look'), say: ps.label }; }
@@ -980,7 +989,7 @@
     }
     const ARROWS = ['→', '↘', '↓', '↙', '←', '↖', '↑', '↗'];
     function course(row) {
-      const g = goal(); if (!g) return;
+      const g = goal(); if (!g || (SHOT && q.has('clean'))) return;   // (?shot=…&clean: a picture without the hint)
       const hp = hero(), dx = g.x - hp.x, dy = (g.y - hp.y) * 2, d = Math.hypot(dx, dy) / 8;
       const arrow = d < 4 ? '·' : ARROWS[((Math.round(Math.atan2(dy, dx) / (Math.PI / 4)) % 8) + 8) % 8];
       inkText(1, row, 'next: ' + g.what + ' ' + arrow, P.tealHi);

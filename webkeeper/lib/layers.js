@@ -482,7 +482,7 @@
   // a word that stands up as a lamp (LAMP, POST) is drawn as the meadow's own lamps are, so it reads as one at once;
   // the rest are their word book drawing
   const lampOf = (B) => { const d = WK_PLACE.bookOf(B.text); return d && d.draws === 'lamp' ? { foot: [Math.round(B.at[0] + B.text.length / 2 - 0.5), B.at[1]] } : null; };
-  function become(W, B, t) { if (!B.thing || B.age < 0.9) return; const lp = lampOf(B); if (lp) lamp(W, lp); else B.thing.cv.draw(W, t, { air: false }); }
+  function become(W, B, t) { if (!B.thing || B.age < 0.9) return; const lp = lampOf(B); if (lp) lamp(W, lp); else B.thing.cv.draw(W, t, { air: false, steps: window.WK_SMOOTH ? 120 : undefined }); }
   const norm = (S) => {
     if (!S.becomes) S.becomes = S.become ? [S.become] : [];
     if (!S.rings) S.rings = S.ring ? [S.ring] : [];
@@ -577,9 +577,9 @@
     for (const th of sc.things) if (th.thing === 'lighthouse') beam(W, th, t);
     for (const th of [...sc.things, ...S.becomes.filter((B) => B.age >= 0.9).map(lampOf).filter(Boolean).map((q) => ({ thing: 'lamp', ...q }))]) if (th.thing === 'lamp') {
       const [c, foot] = th.foot, x = (c + 0.5) * 8, y = (foot - 4.5) * 16;
-      for (let k = 0; k < 2; k++) { const a = Math.floor(t * 12) * 0.9 + k * Math.PI + k; W.loose(Math.round(x + Math.cos(a) * 16), Math.round(y + Math.sin(a * 1.3) * 9), k ? ',' : "'", P.beigeDim, 0, 12); }
+      for (let k = 0; k < 2; k++) { const a = (window.WK_SMOOTH ? t * 12 : Math.floor(t * 12)) * 0.9 + k * Math.PI + k; W.loose(Math.round(x + Math.cos(a) * 16), Math.round(y + Math.sin(a * 1.3) * 9), k ? ',' : "'", P.beigeDim, 0, 12); }
       // a halo round the flame, in two stepped rings that turn slowly, so a lamp is seen from across the meadow
-      const hy = (foot - 3.5) * 16, sp = Math.floor(t * 4) * 0.21;
+      const hy = (foot - 3.5) * 16, sp = (window.WK_SMOOTH ? t * 4 : Math.floor(t * 4)) * 0.21;
       for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + (k % 2 ? sp : -sp), rr = k % 2 ? 15 : 24; W.loose(Math.round(x + Math.cos(a) * rr), Math.round(hy + Math.sin(a) * rr * 0.55), k % 2 ? '.' : "'", k % 3 ? P.yellowDim : P.beige, 0, 12); }
     }
   }

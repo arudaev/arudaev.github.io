@@ -37,14 +37,18 @@
 //   events  [{ at, do: 'say' | 'pull' | 'counter' | 'bug', … }]   what happens on its own, by the room's clock
 //   exits   [{ edge, rows | cols: [a, b] } | { cells: [c0, r0, c1, r1], press }, + to, way: 'back' | 'on', open, needs ]
 //   walk    { area: [[c0, r0, c1, r1], ..] }   where feet can go; holes and footprints are taken out of it
-//   solve   [{ word, at: [c, r], dir }]   where the letters must settle – the checks walk the room with it
+//   solve   [{ word, at: [c, r], dir, draws, optional }]   where the letters must settle – the checks walk the room with it;
+//            draws: [c0, r0, c1, r1] a box where loose letters drift to their places, as along a hole's floor;
+//            optional: the hints don't point at it (0.2's TREE: something to find, not the way on)
 //   air     { fireflies }
-//   demo    { loop, script: [{ go: [c, r] } | { wait } | { a } | { b } | { aWhen: 'bugAhead' }] }   the room played by itself
+//   demo    { loop, script: [{ go: [c, r] } | { wait } | { a } | { b } | { aWhen: 'bugAhead' } | { look: [c, r] }] }   the room played by
+//            itself; look holds the camera on a point (with Harold kept in view): what a shot is of
 (function () {
   const B = WK_BRUSH, { hash } = Webkeeper, D = WK_DECISIONS;
   const ROOM = D.camera.room;
   // the word book, so far: what a word does when its letters settle in a row or a column, and what it is then.
   // settled(n, dir) → { box, ops, lies, walk, block, opens }: brush ops in big cells relative to the word's first letter
+  // (an op may also be a stamp: { rock: [c, r, rx, ry] }, { clumps: [c, r, rx, ry] } or { tree: [c, foot], kind, seed, h })
   // (dir 'row': along is columns; 'col': along is rows). lies: it lies on the ground (drawn under the play layer);
   // walk / block: cells it makes walkable or shuts, relative too. The letters show only while they are loose.
   const flipOps = (ops) => ops.map((o) => { const s = (p) => [p[1] * 2, p[0] / 2], q = { ...o };
@@ -85,6 +89,11 @@
       ops: [{ brush: 'brick', rect: [-0.5, -0.7, n + 0.5, 1] }, { brush: 'moss', rect: [-0.5, 0.4, n + 0.5, 1.1], amt: 0.4 }] }) },
     POST: { does: 'stands up as a lamp post and lights the way', draws: 'lamp', glow: (n) => ({ at: [n / 2 - 0.5, -4], rad: 260 }), settled: (n) => ({ box: [-3, -7, n + 3, 1.5], lies: false, block: [n / 2 - 1, 0, n / 2 + 1, 1],
       ops: [{ brush: 'pillar', rect: [n / 2 - 0.6, -4.8, n / 2 + 0.4, 0.8] }, { brush: 'plank', block: [n / 2 - 1.4, -5.6, n / 2 + 1.2, -4.8], edge: 0.1, rough: 0 }, { brush: 'light', disc: [n / 2, -5.2, 4, 1.8], amt: 0.95 }, { brush: 'light', disc: [n / 2, 0.5, 9, 2.4], amt: 0.55 }] }) },
+    // TREE (December 2026, #330): a lit fir stands up over the word's middle (its box ends 1.6 rows below the word:
+    // the box's foot sorts it among the walkers, so Harold at its foot is drawn in front of it) – a tree stamp, as the place files plant
+    // them (lib/tree.js, the conifer kind), and its lights light the grass round it
+    TREE: { does: 'stands up as a lit fir', glow: (n) => ({ at: [n / 2 - 0.5, -8], rad: 380 }), settled: (n) => ({ box: [n / 2 - 22, -30, n / 2 + 21, 1.6], lies: false, block: [n / 2 - 1.5, 0, n / 2 + 1, 1],
+      ops: [{ tree: [n / 2 - 0.5, 0.8], kind: 'conifer', seed: 1225, h: 24, girth: 0.9 }] }) },   // (no grass or light painted round it: the canvas's edge cut them in a line, a pasted look; its glow lights the meadow's own grass)
     'KEEP OUT': { does: 'shuts a way – Bug wrote it, and it stands until it is loosened', wall: true, settled: (n) => ({ box: [-2, -2, n + 2, 1.6], lies: false, block: [0, 0, n, 1],
       ops: [{ brush: 'foliage', clumps: [n / 2, -0.4, n / 2 + 1, 1.2] }, { brush: 'dry', rect: [-1, 0, n + 1, 1.2], amt: 0.6 }] }) },
   };
@@ -273,13 +282,14 @@
     if (!def || !def.settled) return (sc.things2[key] = null);
     const d = def.settled(n, dir), [a0, b0, a1, b1] = d.box, T = sc.tier, cell = T.cell, k = 16 / cell;
     const c0 = Math.floor(at[0] + a0) - 1, r0 = Math.floor(at[1] + b0) - 1, c1 = Math.ceil(at[0] + a1) + 1, r1 = Math.ceil(at[1] + b1) + 1;
-    const cv = B.canvas({ x: c0 * 8, y: r0 * 16, cols: Math.ceil((c1 - c0) * k), rows: Math.ceil((r1 - r0) * k), cell, tier: T.name, seed: (sc.place.seed || 1) + 71 });
+    const cv = B.canvas({ x: c0 * 8, y: r0 * 16, cols: Math.ceil((c1 - c0) * k), rows: Math.ceil((r1 - r0) * k), cell, tier: T.name, seed: (sc.place.seed || 1) + 71, calm: true });
     const rel = (op) => { const q = { ...op }; const s = ([c, r]) => [c + at[0] - c0, r + at[1] - r0];
       if (op.line) q.line = op.line.map(s); if (op.rect) { const [x0, y0] = s(op.rect), [x1, y1] = s(op.rect.slice(2)); q.rect = [x0, y0, x1, y1]; }
       if (op.block) { const [x0, y0] = s(op.block), [x1, y1] = s(op.block.slice(2)); q.block = [x0, y0, x1, y1]; }
       if (op.disc) { const [x, y] = s(op.disc); q.disc = [x, y, op.disc[2], op.disc[3]]; } return q; };
     for (const op0 of d.ops) {
       if (op0.rock) { const [x, y, rx, ry] = op0.rock; rockAt(cv, (x + at[0] - c0) * k, (y + at[1] - r0) * k, rx * k, ry * k, op0.seed, 0.3); continue; }
+      if (op0.tree) { const [x, y] = op0.tree; WK_TREE.paint(cv, WK_TREE.grow(op0.seed || 700, { kind: op0.kind, height: (op0.h || 10) * k }), (x + at[0] - c0) * k, (y + at[1] - r0) * k, { girth: op0.girth }); continue; }
       if (op0.clumps) { const [x, y, rx, ry] = op0.clumps; cv.paint('foliage', B.clumps((x + at[0] - c0) * k, (y + at[1] - r0) * k, rx * k, ry * k, Math.round(5 + rx * k * 0.5), 1.4, 5)); continue; }
       const op = rel(op0);
       cv.paint(op.brush, conv(op, k, 0, 0), op.amt ?? 1);

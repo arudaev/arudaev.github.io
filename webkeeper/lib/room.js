@@ -255,6 +255,10 @@
         for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (y >= 0 && x >= 0 && y < F.rows && x < F.cols && F.wet[y * F.cols + x]) streamG[r * COLS + c] = k + 1;
       } });
     }
+    // a solve's `draws` box [c0, r0, c1, r1]: loose letters that blow into it drift to their places as they do along a
+    // hole's floor (0.2's clearing, where TREE stands: on open grass nothing else would bring them in)
+    const DRAWS = (p.solve || []).map((s) => s.draws).filter(Boolean);
+    const drawnIn = (c, r) => DRAWS.some((A) => c >= A[0] && c < A[2] && r >= A[1] && r < A[3]);
     const holeAt = (c, r) => { statics(); return holeG && c >= 0 && r >= 0 && c < COLS && r < ROWS ? holeG[r * COLS + c] : 0; };
     const streamAt = (c, r) => { if (!STREAMS.length) return -1; statics(); return streamG && c >= 0 && r >= 0 && c < COLS && r < ROWS ? streamG[r * COLS + c] - 1 : -1; };
     // a letter on a mark of its own letter in a stream's word is locked in: pushes leave it (a quack takes the word apart)
@@ -507,7 +511,8 @@
     }
     const slotFor = (l, rc, rr) => {
       let best = null, bd = 1e9;
-      for (const s of slots) { if (s.ch !== l.ch || (s.by && s.by !== l)) continue; const dc = Math.abs(s.c + 0.5 - l.x / 8), dr = Math.abs(s.r + 0.5 - l.y / 16); if (dc <= rc && dr <= rr) { const d = dc + dr * 2; if (d < bd) { bd = d; best = s; } } }
+      // (a slot another letter is already drifting to is taken too: TREE's two E's came in side by side)
+      for (const s of slots) { if (s.ch !== l.ch || (s.by && s.by !== l) || st.letters.some((x) => x !== l && x.slot === s)) continue; const dc = Math.abs(s.c + 0.5 - l.x / 8), dr = Math.abs(s.r + 0.5 - l.y / 16); if (dc <= rc && dr <= rr) { const d = dc + dr * 2; if (d < bd) { bd = d; best = s; } } }
       return best;
     };
     function freeCell(l) {
@@ -525,7 +530,7 @@
     }
     function settleAt(l, c, r, s) {
       l.state = 'settling'; l.cell = [c, r]; l.fx = l.x; l.fy = l.y; l.s0 = st.t; l.vx = l.vy = l.vz = 0; l.z = 0;
-      if (s) s.by = l; occ = null;
+      if (s) s.by = l; l.slot = null; occ = null;   // (its claim ends here: s.by holds the place now)
     }
     function settle(l) {
       // a sign's letters hop and settle back onto the sign, if they haven't gone far
@@ -600,7 +605,8 @@
       if (l.state === 'settling') {
         const s = st.t - l.s0, tx = (l.cell[0] + 0.5) * 8, ty = (l.cell[1] + 0.5) * 16;
         if (s >= 0.45) { l.state = 'settled'; l.x = tx; l.y = ty; occ = null; walkG = null; if (window.WK_SOUND && !o.demo) WK_SOUND.letter(l.ch); if (l.more > 0) { l.more--; railHop(l, l.ri + 1); } if (inWater(l.cell[0], l.cell[1]) && !locked(l)) { l.state = 'afloat'; l.si = streamAt(l.cell[0], l.cell[1]); l.s0 = st.t; l.fx = l.x; l.fy = l.y; } return true; }
-        const a = STEP3[Math.floor(s / 0.15)]; l.x = tx + (l.fx - tx) * a; l.y = ty + (l.fy - ty) * a; return false;
+        const u = Math.min(1, s / 0.45), a = window.WK_SMOOTH ? (1 - u) * (1 - u) : STEP3[Math.floor(s / 0.15)];   // (&smooth: glides in, easing out)
+        l.x = tx + (l.fx - tx) * a; l.y = ty + (l.fy - ty) * a; return false;
       }
       if (l.state === 'flying') {
         // back from Bug's den, in an arc, to its track (or near where it was taken)
@@ -615,7 +621,7 @@
       }
       if (l.state !== 'loose') return false;
       if (l.z > 0 || l.vz > 0) { l.vz -= 440 * dt; l.z = Math.max(0, l.z + l.vz * dt); if (l.z === 0) l.vz = 0; }
-      const c = Math.floor(l.x / 8), r = Math.floor(l.y / 16), inH = holeAt(c, r) && l.z < 6;
+      const c = Math.floor(l.x / 8), r = Math.floor(l.y / 16), inH = (holeAt(c, r) || drawnIn(c, r)) && l.z < 6;
       const w = p.wind;
       if (w && !inH && !l.still) {
         const A = w.area || [0, 0, COLS, ROWS], [dx, dy] = DIRS[w.toward] || [1, 0];
@@ -847,6 +853,7 @@
       for (let guard = 0; guard < 8 && script.i < S.length; guard++) {
         const s = S[script.i];
         if (s.wait != null) { if (st.t - script.t0 >= s.wait) { next(); continue; } return inp; }
+        if (s.look) { st.look = s.look; next(); continue; }
         if (s.a || s.b) { inp.a = !!s.a; inp.b = !!s.b; next(); return inp; }
         if (s.until) { if (st.flags[s.until] || st.t - script.t0 > (s.giveUp || 12)) { next(); continue; } return inp; }
         if (s.aWhen) { const b = st.cast.find((x) => x.who === 'bug' && !x.gone); if (b && bugAhead(b, s.within || 30)) { inp.a = true; next(); } if (st.t - script.t0 > (s.giveUp || 6)) next(); return inp; }

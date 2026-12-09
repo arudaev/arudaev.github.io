@@ -58,7 +58,9 @@ html, body { margin: 0; background: #0A1416; overflow: hidden; touch-action: non
   const q = new URLSearchParams(location.search);
   // ?shot=<area> (or ?shot=title): no clock of its own – scripts/motion/capture.mjs asks for each moment with __frame(t)
   // &still: Harold stands where the area starts him, so the camera holds and only the world moves (the motion probe)
-  const shot = q.has('shot') ? (q.get('shot') === 'title' ? { title: true, area: 0 } : { area: +q.get('shot') || 0, still: q.has('still') }) : null;
+  const shot = q.has('shot') ? (q.get('shot') === 'title' ? { title: true, area: 0 } : { area: +q.get('shot') || 0, still: q.has('still'), smooth: q.has('smooth') }) : null;
+  // &smooth (shots only): what steps twelve a second in play – letters settling, a word's thing swaying, a lamp's halo –
+  // moves every frame instead, for a video at 30 fps (window.WK_SMOOTH; lib/room.js, lib/layers.js, lib/world.js)
   // ?lab: the puzzle lab on its own (places/lab.json, design/couch-games/04-PUZZLES.md) instead of chapter 0's meadow;
   // ?lab=5 starts in its fifth area alone (chapter 1's editing, to try on a phone without walking through the rest)
   const LAB = ['lab', 'lab-2', 'lab-3', 'lab-4', 'lab-5'], labAt = +q.get('lab') || 0;

@@ -14,7 +14,7 @@
 //
 // Geometry is in "units" of one row (ch): x and y alike, so a ring is round on screen.
 // A glyph in the list: { x, y (units, up is negative), chr, col, size, ang, h (0 at the
-// foot, 1 at the top: how much it sways), layer (0 wood, 1 core, 2 middle, 3 edge, 4 bloom),
+// foot, 1 at the top: how much it sways), layer (0 wood, 1 core, 2 middle, 3 edge, 4 bloom and lights),
 // ph (its own flutter phase) }.
 (function () {
   const { P, hash } = Webkeeper;
@@ -28,6 +28,9 @@
     old:       { trunk: 0.28, split: [2, 3], spread: 0.78, shrink: 0.70, depth: 5, lean: 0, up: -0.04, crown: 0.85, width: 1.5, gnarl: 0.35, gaps: 0.35 },
     windswept: { trunk: 0.32, split: [2, 3], spread: 0.55, shrink: 0.72, depth: 5, lean: 0.55, up: 0.04, crown: 0.9, width: 0.9 },
     blossom:   { trunk: 0.33, split: [2, 3], spread: 0.66, shrink: 0.72, depth: 5, lean: 0, up: 0.08, crown: 0.95, width: 0.9, bloom: 0.16 },
+    // a fir: one leader straight up, the crown laid on as tiers of clumps inside a cone (cone: its width at the foot
+    // against its height), and lights on the crown's edge (lights: how many, as bloom is for blossom) – TREE's tree
+    conifer:   { trunk: 0.9, split: [1, 1], spread: 0, shrink: 0.9, depth: 3, lean: 0, up: 0, crown: 0.8, width: 0.4, cone: 0.3, tiers: 0.32, lights: 0.6 },
   };
 
   // wood: the glyph follows the segment's direction on screen
@@ -92,6 +95,18 @@
     }
     const trunk = H * K.trunk * trunkScale, w0 = 0.6 + K.width * 0.7;
     branch(0, 0, K.lean * 0.25 + (R() - 0.5) * 0.08, trunk, 0, w0);
+    // a cone: the leader's own tips give way to tiers, widest at the foot of the crown, a point at the top
+    let coneBase = 0;
+    if (K.cone) {
+      let yTop = 0; for (const t of tips) yTop = Math.min(yTop, t.y);
+      tips.length = 0;
+      const y0 = yTop * 0.14; coneBase = y0; const n = Math.max(4, Math.round(-yTop * (K.tiers || 0.6)));
+      for (let k = 0; k < n; k++) {
+        const f = k / (n - 1), y = y0 + (yTop - y0) * f, hw = K.cone * -yTop * (1 - f * 0.9), m = 2 * Math.round(hw / 1.6) + 1;   // odd, so every tier has a clump on the leader: no gap down the middle
+        // each tier a skirt: its ends droop below its middle, so the tiers read apart, each a little V of its own
+        for (let j = 0; j < m; j++) { const x = m === 1 ? 0 : -hw + (2 * hw * j) / (m - 1) + (R() - 0.5) * 0.3; tips.push({ x, y: y + (hw ? Math.abs(x) / hw : 0) * 1.1 + (R() - 0.5) * (k ? 0.3 : 1), d: K.depth, k: 1 - f * 0.35 }); }   // (the lowest tier ragged: boughs, not a ruled line)
+      }
+    }
     // roots: a short flare either side of the foot
     glyphs.push({ x: -w0 / 2 - 0.45, y: -0.1, chr: '_', col: 'woodDark', size: 1, ang: 0, layer: 0 });
     glyphs.push({ x: w0 / 2 + 0.45, y: -0.1, chr: '_', col: 'wood', size: 1, ang: 0, layer: 0 });
@@ -113,8 +128,8 @@
       if (tip.inner && (L.layer === 3 || R() < 0.5)) continue;
       if (K.gaps && R() < K.gaps * 0.6) continue;
       // low tips get small clumps, so the crown doesn't sag to the ground
-      const lowness = Math.max(0, Math.min(1, (tip.y + H * 0.45) / (H * 0.25)));
-      const r = blobR * L.r * (tip.inner ? 0.7 : 1) * (0.7 + R() * 0.6) * (1 - lowness * 0.6);
+      const lowness = K.cone ? 0 : Math.max(0, Math.min(1, (tip.y + H * 0.45) / (H * 0.25)));
+      const r = blobR * L.r * (tip.inner ? 0.7 : 1) * (tip.k || 1) * (0.7 + R() * 0.6) * (1 - lowness * 0.6);
       // the core and middle fill their disc; the rim is a ring of glyphs round its edge, so each
       // clump of leaves reads as a round shape and the crown as clumps, not as noise
       const rim = L.layer === 3;
@@ -144,6 +159,14 @@
         if (y > -0.8) continue;
         glyphs.push({ x: tip.x + Math.cos(th) * rr, y, chr: R() < 0.6 ? '*' : 'o', col: R() < 0.55 ? 'bloomA' : 'bloomB', size: 0.95, ang: 0, layer: 4 });
       }
+      // lights: small glyphs on the rim of the outer clumps, the same layer as bloom, lit whatever the moon does
+      if (K.lights && L.layer === 3 && !tip.inner) for (let i = 0; i < r * K.lights * 6; i++) {
+        const th = R() * Math.PI * 2, rr = r * (0.85 + R() * 0.15);
+        const y = tip.y + Math.sin(th) * rr * 0.78 - r * 0.25;
+        if (y > -0.8) continue;
+        const u = R();
+        glyphs.push({ x: tip.x + Math.cos(th) * rr, y, chr: u < 0.45 ? '*' : u < 0.8 ? 'o' : '.', col: ['lightA', 'lightB', 'lightC'][Math.floor(R() * 3)], size: 0.9, ang: 0, layer: 4 });
+      }
     }
     // the clumps for the brushes: one on each twig end, smaller low down and on the inner twigs
     let m2 = 0; const R2 = () => hash(seed, m2++, 977);
@@ -151,8 +174,8 @@
     for (const tip of tips) {
       if (tip.inner && R2() < 0.45) continue;
       if (K.gaps && R2() < K.gaps * 0.5) continue;
-      const lowness = Math.max(0, Math.min(1, (tip.y + H * 0.45) / (H * 0.25)));
-      const r = blobR * (tip.inner ? 0.75 : 1) * (0.75 + R2() * 0.5) * (1 - lowness * 0.6), y = tip.y - r * 0.2;
+      const lowness = K.cone ? 0 : Math.max(0, Math.min(1, (tip.y + H * 0.45) / (H * 0.25)));
+      const r = blobR * (tip.inner ? 0.75 : 1) * (tip.k || 1) * (0.75 + R2() * 0.5) * (1 - lowness * 0.6), y = tip.y - r * 0.2;
       if (y > -1) continue;
       clumps.push({ x: tip.x, y, r, inner: !!tip.inner });
     }
@@ -167,12 +190,12 @@
     // rest in front, so branches show through the gaps of the crown
     const order = { 1: 0, 0: 1, 2: 2, 3: 3, 4: 4 };
     glyphs.sort((a, b) => order[a.layer] - order[b.layer]);
-    return { seed, kind: opt.kind || 'oak', glyphs, segs, clumps, crown, w0, bloom: K.bloom || 0, height: maxH, tipTop: -top, width: Math.max(maxX - minX + blobR * 3, w0 * 3) };
+    return { seed, kind: opt.kind || 'oak', glyphs, segs, clumps, crown, w0, bloom: K.bloom || 0, lights: K.lights || 0, coneBase, height: maxH, tipTop: -top, width: Math.max(maxX - minX + blobR * 3, w0 * 3) };
   }
 
   const COLS = {
-    day:   { wood: P.beigeDim, woodDark: P.tealUp, leafCore: P.phosphorDeep, leafMid: P.phosphorDim, leafEdge: P.phosphor, bloomA: P.red, bloomB: P.beige },
-    night: { wood: P.tealUp, woodDark: P.ocean, leafCore: P.ocean, leafMid: P.tealUp, leafEdge: P.tealHi, bloomA: P.redDim, bloomB: P.beigeDim },
+    day:   { wood: P.beigeDim, woodDark: P.tealUp, leafCore: P.phosphorDeep, leafMid: P.phosphorDim, leafEdge: P.phosphor, bloomA: P.red, bloomB: P.beige, lightA: P.yellow, lightB: P.red, lightC: P.beige },
+    night: { wood: P.tealUp, woodDark: P.ocean, leafCore: P.ocean, leafMid: P.tealUp, leafEdge: P.tealHi, bloomA: P.redDim, bloomB: P.beigeDim, lightA: P.yellow, lightB: P.red, lightC: P.beige },
   };
 
   // draw a grown tree with its foot at (x, y) px. It sways from the foot up: the trunk barely,
@@ -234,6 +257,7 @@
     const X = (x) => c + x * 2, Y = (y) => foot + y, swayX = (c + 0.5) * cv.cw;
     const sway = (y) => Math.pow(Math.max(0, Math.min(1, -y / H)), 1.6);
     for (const s of tree.segs) {
+      if (tree.coneBase && s.y0 < tree.coneBase - 1) continue;   // a fir's leader is hidden in its crown: no wood shows through it
       const w = s.w * girth, line = [[X(s.x0), Y(s.y0)], [X(s.x1), Y(s.y1)]], sw = sway((s.y0 + s.y1) / 2);
       if (w >= 0.8) cv.paint('bark', { line, width: w, sway: sw, swayX, edge: 0.5, rough: 0.6 });
       else cv.paint('twig', { line, width: 0.8, sway: sw, swayX, edge: 0.4, rough: 0 });
@@ -246,7 +270,9 @@
       const K = tree.crown, crown = [X(K.cx), Y(K.cy), K.rx * 2, K.ry];
       const lightness = (q) => (K.cx - q.x) * 0.6 + (K.cy - q.y) * 0.9 - (q.inner ? 2 : 0);
       const list = tree.clumps.slice().sort((a, b) => lightness(a) - lightness(b));
-      for (let z = 0; z < list.length; z++) { const q = list[z]; cv.paint('foliage', { disc: [X(q.x), Y(q.y), q.r * 2, q.r * 0.8], crown, z, dim: q.inner ? 0.35 : 0, sway: Math.max(0.05, sway(q.y)), swayX, bloom: tree.bloom * 1.6, edge: 0.8 }, leaf); if (z % 3 === 2) yield; }
+      // a lit tree's top clump is its star (lights 2: every letter of it a yellow *)
+      const top = tree.lights ? tree.clumps.reduce((a, q) => (q.y < a.y ? q : a)) : null;
+      for (let z = 0; z < list.length; z++) { const q = list[z]; cv.paint('foliage', { disc: [X(q.x), Y(q.y), q.r * 2, q.r * 0.8], crown, z, dim: q.inner ? 0.35 : 0, sway: Math.max(0.05, sway(q.y)), swayX, bloom: tree.bloom * 1.6, lights: q === top ? 2 : q.inner ? 0 : tree.lights, edge: 0.8 }, leaf); if (z % 3 === 2) yield; }
       // the crown's shadow lies on the ground to the lower right, away from the moon
       if (o.shade !== false) cv.shadeAdd({ x: cv.x + (X(K.cx) + K.rx * 1.1) * cv.cw, y: cv.y + (foot + 0.8) * cv.ch, rx: K.rx * 1.25 * cv.ch, ry: cv.ch * (1.4 + K.ry * 0.12) });
     }

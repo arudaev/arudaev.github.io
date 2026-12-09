@@ -149,6 +149,8 @@
     return t;
   }
 
+  // a conifer's lights: the palette's own warm colours at full strength
+  const BULB = [P.yellow, P.red, P.beige];
   // ── tints: mixes of the palette only, dark to light. Five steps for cover, six for solids
   const T5 = {
     grass: [mix('ink', 'phosphorDeep', 0.75), P.phosphorDeep, mix('phosphorDeep', 'tealUp', 0.45), mix('phosphorDim', 'tealHi', 0.4), mix('phosphorDim', 'beige', 0.5)],
@@ -280,7 +282,7 @@
     const cw = C.cw, ch = C.ch;
     // the world: opt.wind 'world' (windW, at the canvas's world offset wx, wy) and opt.poses – tile mode: marks bucketed
     // into tiles of 128 × 96 px, each baked in the wind poses it needs (opt.band: poses by column, for trees bending whole)
-    const WIND = opt.wind === 'world' ? windW : windA, WX = opt.wx || 0, WY = opt.wy || 0, wA = (x, y, t) => WIND(WX + x, WY + y, t);
+    const WIND = opt.wind === 'world' ? windW : windA, WX = opt.wx || 0, WY = opt.wy || 0, wA = (x, y, t) => WIND(WX + x, WY + y, t), CALM = !!opt.calm;
     const POSES = opt.poses || 0, BAND = !!opt.band;
     let BDPR = opt.bdpr || 1;
     C.cols = opt.cols ?? Math.floor((opt.w || 320) / cw); C.rows = opt.rows ?? Math.floor((opt.h || 160) / ch);
@@ -413,6 +415,7 @@
         if (shape.band) { bb[1] = Math.max(bb[1], shape.band[0]); bb[3] = Math.min(bb[3], shape.band[1] - 1); if (bb[1] > bb[3]) continue; }   // step 3 r2: paint a shape a band of rows at a time
         if (shape.sway && !L.SW) { L.SW = new Float32Array(N); L.SX = new Float32Array(N); }
         if (shape.bloom && !L.BL) L.BL = new Float32Array(N);
+        if (shape.lights && !L.LT) L.LT = new Float32Array(N);
         const sx = shape.swayX ?? 0;
         for (let r = bb[1]; r <= bb[3]; r++) for (let c = bb[0]; c <= bb[2]; c++) {
           measure(shape, c + 0.5, r + 0.5);
@@ -431,6 +434,7 @@
                 L.H[i] = f.h; L.NX[i] = f.nx; L.NY[i] = f.ny; L.J[i] = f.code ?? 0;
                 if (L.SW) { L.SW[i] = shape.sway || 0; L.SX[i] = sx; }
                 if (L.BL) L.BL[i] = shape.bloom || 0;
+                if (L.LT) L.LT[i] = shape.lights || 0;
               }
             } else if (L.SW && shape.sway > L.SW[i]) { L.SW[i] = shape.sway; L.SX[i] = sx; }
           }
@@ -837,7 +841,7 @@
           if (L.a[i] < 0.45 + (hash(c, r, 41) - 0.5) * 0.4) continue;
           const x = (c + 0.5) * cw, y = (r + 0.5) * ch, nx = isNaN(L.NX[i]) ? 0 : L.NX[i], ny = isNaN(L.NY[i]) ? 0 : L.NY[i];
           const moon = facing(nx, ny, MOON), lit = (0.2 + moon * 0.85) * MK + lampFace(nx, ny, x, y) * 0.8 + (S.L[i] - LS.ambient) * 0.3;
-          const sw = L.SW ? L.SW[i] : 0, sx = L.SX ? L.SX[i] : 0, bl = L.BL ? L.BL[i] : 0;
+          const sw = L.SW ? L.SW[i] : 0, sx = L.SX ? L.SX[i] : 0, bl = L.BL ? L.BL[i] : 0, lt = L.LT ? L.LT[i] : 0;
           // ink only inside the crown, so its edge is letters against the night, not a stepped block
           const inner = [i - 1, i + 1, i - cols, i + cols].every((j) => j >= 0 && j < N && L.a[j] > 0.5);
           if (inner) push('folInk', { x, y, c, r, i, b, sw, sx, ink: inkAt(i) });
@@ -847,11 +851,14 @@
             const u = hash(c * 3 + k, r, 42), v = clamp(1.05 - Math.hypot(nx, ny) * 0.95 - moon * 0.2 + (hash(c, r + k, 43) - 0.5) * 0.3, 0, 0.999);
             const band = R[Math.min(R.length - 1, 1 + Math.floor(v * (R.length - 1)))];
             const bloom = bl && moon > 0.35 && hash(c, r + k, 47) < bl;
-            const chr = bloom ? (hash(r, c, 49) < 0.6 ? '*' : 'o') : band[Math.floor(hash(r, c + k, 44) * band.length)];
+            // lights (a conifer's: TREE's tree) sit only on the crown's edge and are lit whatever the moon does
+            // (lights 2: a star – every letter a yellow *)
+            const star = lt >= 2, bulb = !bloom && lt && (star || hash(c, r + k, 53) < lt * (inner ? 0.3 : 1)), BC = bulb && (star ? P.yellow : BULB[Math.floor(hash(r, c + k, 54) * BULB.length)]);
+            const chr = bulb ? (star || hash(r, c, 55) < 0.55 ? '*' : 'o') : bloom ? (hash(r, c, 49) < 0.6 ? '*' : 'o') : band[Math.floor(hash(r, c + k, 44) * band.length)];
             const T = bloom ? (hash(r, c, 48) < 0.55 ? T5.red : T5.bone) : b.tints, nT = T.length - 0.8, lk = lit + (hash(c, r, 46 + k) - 0.5) * 0.15;
             if (!k) { S.fol[i] = chr; S.folLit[i] = lit; }
             push('fol', { x: grid ? x : x + (u - 0.5) * cw * 1.3, y: grid ? y : y + (hash(r + k, c, 45) - 0.5) * ch * 0.9, i, b, ch: chr, sw, sx,
-              size: grid ? ch : (k ? b.size[0] : b.size[1]) * sizeK, ang: grid ? 0 : (u - 0.5) * 0.6, c0: tintAt(T, lk * nT, i), c1: tintAt(T, (lk + 0.3) * nT, i) });
+              size: grid ? ch : (k ? b.size[0] : b.size[1]) * sizeK * (bulb ? 1.3 : 1), ang: grid ? 0 : (u - 0.5) * 0.6, c0: bulb ? BC : tintAt(T, lk * nT, i), c1: bulb ? BC : tintAt(T, (lk + 0.3) * nT, i) });
           }
         }
       }
@@ -910,7 +917,12 @@
     // a tree bends from its foot up: every cell of it moves with the wind at the tree's foot, by its sway
     let PA = null, PO = null, PX = 0, PY = 0;
     const pa = (it) => (PO != null ? PO : PA[it.tk]);   // tile mode: each tile's wind now (PA), and the screen's offset for live marks drawn turned
-    const treeDx = (it, tb) => (PA ? pa(it) * 15 * sizeK : (wA(C.x + it.sx, C.y, tb) * 1.5 + Math.sin((tb / 4) * TAU + (C.x + it.sx) / 300) * 0.16) * 11 * sizeK);
+    const bend = (x, tb) => wA(x, C.y, tb) * 1.5 + Math.sin((tb / 4) * TAU + x / 300) * 0.16;
+    // opt.calm (a word's tree, lib/place.js thingFor): the tree has weight – it leans to the wind of the last 0.6 s, the
+    // nearest moments most, at 60 %, so a gust passing its foot is eased into and out of, not followed in a jerk
+    let calmX = NaN, calmT = NaN, calmV = 0;
+    const calm = (x, tb) => { if (x === calmX && tb === calmT) return calmV; let s = 0, n = 0; for (let k = 0; k < 13; k++) { const w = Math.exp(-k / 6); s += w * bend(x, tb - k * 0.05); n += w; } calmX = x; calmT = tb; calmV = (s / n) * 0.6; return calmV; };
+    const treeDx = (it, tb) => (PA ? pa(it) * 15 * sizeK : (CALM ? calm(C.x + it.sx, tb) : bend(C.x + it.sx, tb)) * 11 * sizeK);
     const wv = (it, tb) => (PA ? pa(it) : wA(C.x + it.x, C.y + it.y, tb));
     // every mark keeps its two tiles (lit by a ring or not), so a live chunk builds no strings
     // (a ring's lit tiles are made as it first passes, at most TURN.cap a frame with the turned ones; past that, unlit for a frame)

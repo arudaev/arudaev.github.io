@@ -31,7 +31,7 @@ I'm Alex, an AI student at TH Deggendorf. – [LinkedIn](https://www.linkedin.co
 | The Wild Clearing | **WildForFood** – a small Unity game: make the animals crash for +13 | [repo](https://github.com/arudaev/WildForFood) |
 | The Edge Garden | **Zelara** – edge-first, no cloud; good deeds unlock modules | [repo](https://github.com/zelara-ai/core) |
 
-Each island links straight in, too: [`/#/island/ribcage`](https://arudaev.github.io/#/island/ribcage) skips the boot and arrives docked (also `containership`, `campus-rock`, `elevated-rail`, `sorting-buoys`, `notebook-boat`, `postcard-rack`, `apero-bar`, `hell-freezes-over`, `listening-field`, `wild-clearing`, `edge-garden`).
+Each island links straight in, too: [`/#/island/ribcage`](https://arudaev.github.io/#/island/ribcage) skips the boot and arrives docked (also `containership`, `campus-rock`, `elevated-rail`, `sorting-buoys`, `notebook-boat`, `postcard-rack`, `apero-bar`, `hell-freezes-over`, `listening-field`, `wild-clearing`, `edge-garden`, and two jobs: `fast-forward`, `warren`). The jobs that are ships have links too: [`/#/ship/icebreaker`](https://arudaev.github.io/#/ship/icebreaker) (also `talk-wheel`, `full-stack`, `sealed-orders`).
 
 The couch's game, Webkeeper, has a page of its own too: [`/webkeeper`](https://arudaev.github.io/webkeeper/) goes straight into the game, with the same save as on the couch. It isn't finished yet.
 

@@ -4,22 +4,52 @@
 // view keeps 36–60 rows; the camera follows Harold. The areas next to Harold's are built, prepared and baked in slices
 // of a few ms while he walks – no slide, no "the page loads". The key art is the title and the first area.
 //   const G = WK_WORLD.create({ canvas, base, css: [w, h], dpr, budget, shot: { area, title }, bench, areas })
-//   (areas: other place files than chapter 0's – the lab's)
+//   (areas: other place files than chapter 0's – the lab's; with alive: true they get the landing's wind, hop and camera too)
+//   (straight: [c, r] – no title, no save; zoom: a number or (w, h, dpr) → number; bare: the menu without the night's rows)
 //   window.__frame(t) (shot mode): the world replayed from 0 to t, the area's demo script walking Harold
 //   G.bench(opt) → per-frame bake and draw times while Harold walks from 0.2 to 0.6
 (function () {
   const { P, hash } = Webkeeper, B = WK_BRUSH, PL = WK_PLACE, L = WK_LAYERS, RM = WK_ROOM;
-  const AC = 160, AR = 45, AW = AC * 8, PAD = 48, TOUCH = 4.5, DT = 1 / 60;
+  const AC = 160, AR = 45, AW = AC * 8, AH = AR * 16, PAD = 48, TOUCH = 4.5, DT = 1 / 60;
   const AREAS = ['0.2-landing', '0.3-quack', '0.4-ditch', '0.5-keep-out', '0.6-yard', '0.6i-page', '0.7-hermit', '0.1-couch'];
   // where an area lies in the strip, in area widths: its place in the list, unless it stands apart – the couch (the
   // prologue) is two widths west of the landing, past the dark, so the meadow never shows it and the list's numbers
   // (saves, ?shot=) stay as they were
   const SLOT = { '0.1-couch': -2 };
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
-  const STAR = [L.mix('ink', 'ocean', 0.8), P.ocean, L.mix('ocean', 'tealUp', 0.6), P.tealUp, L.mix('tealUp', 'tealHi', 0.5)];
-  const LEAF = [L.mix('phosphorDeep', 'tealUp', 0.5), L.mix('phosphorDim', 'tealHi', 0.35), L.mix('phosphorDeep', 'beigeDim', 0.4)];
-  const SOIL = B.T5.soil;
-  const CONTROLS = ['arrows · wasd · stick · drag left: walk', 'space · j · A · tap right: quack, push', 'shift · k · B: switch to malifex', 'esc · start · [=]: the menu'];
+  // where the areas lie, in area widths across (slot) and area heights down (row). The list is a strip west to east; a
+  // place that names an area to its `south` or `north` has that one below or above it, in the same slot (chapter 1's
+  // pages run up the screen; lab 10 is two areas, one under the other). load(name) → the place; resolves to
+  // [{ name, place, slot, row }], the list's areas first, in its order.
+  // A place behind a door (an exit with a `file`) stands apart: it lies where the area with its door lies, `from` that area,
+  // and neither is seen or walked into from the other. One that can't be loaded is left out: its door stays shut
+  async function layout(names, load, alone) {
+    const out = (await Promise.all(names.map(load))).map((place, i) => ({ name: names[i], place, slot: SLOT[names[i]] ?? i, row: 0 }));
+    for (let k = 0; k < out.length; k++) for (const [side, dr] of [['south', 1], ['north', -1]]) {
+      const n = out[k].place[side];
+      if (n && !out.some((A) => A.name === n)) out.push({ name: n, place: await load(n), slot: out[k].slot, row: out[k].row + dr });
+    }
+    if (!alone) for (const D of [...out]) for (const e of D.place.exits || []) if (e.file && !out.some((A) => A.name === e.file)) {
+      try {
+        const N = { name: e.file, place: await load(e.file), slot: D.slot, row: D.row, from: D.name }; out.push(N);
+        // (and what joins it to the east, one after the other: they all stand behind the same door, whose first place is their `house`)
+        for (let k = 1, n = N.place.east; n && !out.some((A) => A.name === n); k++) { const place = await load(n); out.push({ name: n, place, slot: D.slot + k, row: D.row, from: D.name, house: e.file }); n = place.east; }
+      } catch (x) { console.warn('webkeeper: no ' + e.file + ' behind the door', x); }
+    }
+    return out;
+  }
+  // how many areas apart two are (across plus up and down): 1 is next door, joined at an edge
+  // (a place behind a door is never next door to the meadow, only to others behind that door)
+  const houseOf = (A) => (A.from ? A.house || A.name : null);
+  const apart = (A, B) => { const n = Math.abs(A.slot - B.slot) + Math.abs((A.row || 0) - (B.row || 0)); return houseOf(A) === houseOf(B) ? n : A.from === B.name || B.from === A.name ? 2 : Math.max(2, n); };
+  // the area across a seam: east, west, north or south of A
+  const STEPS = { east: [1, 0], west: [-1, 0], north: [0, -1], south: [0, 1] };
+  const across = (areas, A, side) => { const [dx, dy] = STEPS[side] || [0, 0]; return areas.find((X) => houseOf(X) === houseOf(A) && X.slot === A.slot + dx && (X.row || 0) === (A.row || 0) + dy) || null; };
+  // an area's colours (its place's grade, lib/brushes.js grade()): the night past its edge, its prints, falling leaves,
+  // the water's reflections and rings, the lamps' light on the GPU
+  const GRA = (A) => (A && A.sc ? A.sc.grade : B.grade(A ? A.place.grade : null));
+  // (held: a ring – only where Harold has rings, a place's `rings`; in the night so far he has none)
+  const controls = (place) => ['arrows · wasd · stick · drag left: walk', 'space · j · A · tap right: quack, push' + (place && (place.rings || []).length ? ' · held: a ring' : ''), 'shift · k · B: switch to malifex', 'esc · start · [=]: the menu'];
 
   function create(cfg = {}) {
     const base = cfg.base || '../../', canvas = cfg.canvas, q = new URLSearchParams(location.search);
@@ -43,7 +73,11 @@
     let GLR = null; try { GLR = window.WK_GL && !cfg.noGL ? WK_GL.create() : null; } catch (e) { console.warn('marks on the GPU: ' + e.message); GLR = null; }
     const GL = () => !!(GLR && GLR.ok);
     let Wm = null, U = null, Um = null, Fb = null, Ab = null, phase = 0, loaded = false, err = null, cur = null, T = 0, DEADLINE = 0;
-    let mode = SHOT && !SHOT.title ? 'play' : 'title', liftT = -9, startT = -9, sel = 0, showControls = false, hintW = null, nameW = null;
+    // the meadow alive (lib/field.js, lib/alive.js): one field that the wind, Harold and a quack push, and that the grass and the
+    // branches read. Not in the party room, not in the lab, and only where the GPU draws the marks
+    const AL = window.WK_ALIVE, FL = AL && window.WK_FIELD && GL() && (!cfg.areas || cfg.alive) ? WK_FIELD.create({ auto: false }) : null;
+    const lives = (A) => !!(FL && A && A.place.place !== '0.1'), live = () => lives(cur);
+    let mode = (SHOT && !SHOT.title) || cfg.straight ? 'play' : 'title', liftT = -9, startT = -9, sel = 0, showControls = false, hintW = null, nameW = null;
     let idle = 0, attract = null, visitors = seenVisitor(), lastHum = -7, mewNext = false, mewBy = 0, stats = { bake: 0, draw: 0, miss: 0 };
     let lastStep = -1, lastActs = -1, lastRings = -1, forceU = true, ready = false;
 
@@ -55,7 +89,17 @@
     function setZoom(z) { if (!ZOOMS.includes(z)) return; zoomK = z; try { localStorage.setItem('v56k.wk.zoom', String(z)); } catch (e) { /* storage blocked: this visit only */ } }
     const zoomName = () => 'zoom: ' + zoomK + 'x';
     function fitBox() { return mode !== 'title' && cur && cur.place && cur.place.fit; }
-    function fitKey() { const f = fitBox(); return f ? f.join() : ''; }
+    // back: how far the camera has drawn back (0 to 1), and the rows it is to show then (a place's `look` with `far`, lib/live.js)
+    const back = { u: 0, rows: 25, on: null }; let backU = 0; const stage = () => (back.u === 0 ? 0 : back.u === 1 ? 2 : 1);
+    function pullBack() { if (!back.on) return; const [a, b] = back.on, e = back.u * back.u * (3 - 2 * back.u); canvas.style.transform = `translate(-50%, -50%) scale(${(b / a) ** e})`; }
+    // one camera for the whole night: as near as D.camera.near says, the columns and rows of big cells that have to fit in, on
+    // whole device pixels. Only the party is framed as one picture (its `fit`), and the lab keeps its own view
+    // fresh: the places of 25 and 26 December, which are played in the lab. What came with them – the near camera, names over
+    // the lines and a free spot for each, one voice at a time – is theirs alone: the game is the meadow of the 24th
+    const FRESH = !!cfg.fresh, NEAR = FRESH ? WK_DECISIONS.camera.near : null; if (window.WK_ACTORS) WK_ACTORS.fill = FRESH;
+    function nearBox() { return mode !== 'title' && !(mode === 'lift' && resume) && cur && cur.place && !cur.place.fit && (cur.place.view || NEAR); }   // (`view`: [columns, rows] – how near a place behind a door is seen, on every screen)
+    const lowWide = (w, h) => h < 500 && w > h * 1.4;   // (a phone held sideways)
+    function fitKey() { const f = fitBox(), n = nearBox(); return (f ? f.join() : '') + (n ? '|' + n.join() : ''); }
     function size() {
       const w = cfg.css ? cfg.css[0] : innerWidth, h = cfg.css ? cfg.css[1] : innerHeight, dev = cfg.dpr || Math.min(2, devicePixelRatio || 1);
       if (!w || !h) return false;   // a window not laid out yet (an iframe loading): no zero-size buffers; frame() tries again
@@ -68,10 +112,15 @@
       // Harold and whoever's speaking
       const fit = fitBox(), fz = fit ? Math.min(best, w / ((fit[2] - fit[0]) * 8), h / ((fit[3] - fit[1]) * 16)) : 0, whole = !!fit && fz >= best * 0.8;
       if (whole) best = fz;
-      if (cfg.zoom) best = cfg.zoom;
-      Object.assign(V, { cssW: w, cssH: h, s: best, dpr: dev, k: dev * best, w: w / best, h: h / best, fit: fitKey(), zk: zoomK, whole });
+      const nr = nearBox(); if (nr) best = (Math.max(1, Math.floor(Math.min(h / ((lowWide(w, h) && !cur.place.view ? WK_DECISIONS.camera.low : nr[1]) * 16), w / (nr[0] * 8)) * dev + 0.4)) / dev) * zoomK;
+      // drawn back for something tall: `far` rows have to fit in. On the way there the wide view is drawn once, as sharp as the near
+      // one, and the page only scales it (pullBack); measuring everything anew in each frame ran at fifteen a second
+      const farS = nr && back.u ? Math.min(best, Math.round((h / (back.rows * 16)) * dev * 48) / (dev * 48)) : best; back.on = back.u > 0 && back.u < 1 && farS < best ? [best, farS] : null;
+      if (back.u === 1) best = farS;
+      if (cfg.zoom) best = typeof cfg.zoom === 'function' ? cfg.zoom(w, h, dev) : cfg.zoom;
+      const wide = back.on ? back.on[1] : best; backU = stage(); Object.assign(V, { cssW: w, cssH: h, s: best, dpr: dev, k: dev * best, w: w / wide, h: h / wide, fit: fitKey(), zk: zoomK, whole });
       V.bdpr = Math.min(V.k, Math.max(1, best) * (w * h < 450000 ? 1.5 : 1));
-      canvas.style.cssText = `display:block;width:${w}px;height:${h}px;aspect-ratio:auto;touch-action:none`;
+      canvas.style.cssText = back.on ? `position:fixed;left:50%;top:50%;width:${(w * back.on[0]) / back.on[1]}px;height:${(h * back.on[0]) / back.on[1]}px;max-width:none;max-height:none;aspect-ratio:auto;touch-action:none` : `display:block;width:${w}px;height:${h}px;aspect-ratio:auto;touch-action:none`; pullBack();
       if (!Wm) Wm = Webkeeper.screen(canvas, { cell: 16, w: V.w, h: V.h, dpr: V.k, fixed: true }); else Wm.resize(V.w, V.h, V.k);
       const bw = V.w + 2 * PAD, bh = V.h + 2 * PAD, mk = (X) => { if (X) { X.resize(bw, bh, V.k); return X; } return Webkeeper.screen(document.createElement('canvas'), { cell: 16, w: bw, h: bh, dpr: V.k, fixed: true }); };
       U = mk(U); Um = mk(Um); Fb = mk(Fb); Ab = mk(Ab);
@@ -81,47 +130,95 @@
       return true;
     }
     // the window's size is checked every frame too – an iframe can load at 0 × 0 and grow without a resize event
-    const sized = () => { const w = cfg.css ? cfg.css[0] : innerWidth, h = cfg.css ? cfg.css[1] : innerHeight; return w && h && w === V.cssW && h === V.cssH && V.fit === fitKey() && V.zk === zoomK && Wm; };
+    const sized = () => { const w = cfg.css ? cfg.css[0] : innerWidth, h = cfg.css ? cfg.css[1] : innerHeight; return w && h && w === V.cssW && h === V.cssH && V.fit === fitKey() && V.zk === zoomK && backU === stage() && Wm; };
     if (!cfg.css) addEventListener('resize', size);
     size();
 
     // ── the areas: the place files, joined at their edges
     const lampsOf = (p) => [...((p.light && p.light.pools) || []).map((pl) => ({ x: (pl.at[0] + 0.5) * 8, y: (pl.at[1] + 0.5) * 16, rad: pl.rad || 300, k: pl.k ?? 0.9 })),
       ...(p.things || []).filter((t) => t.thing === 'lamp').map((t) => ({ x: (t.foot[0] + 0.5) * 8, y: (t.foot[1] + 1) * 16 - 4, rad: t.rad || 320, k: 0.95 }))];
-    const nearLamps = (A) => { const out = []; for (const N of areas) if (Math.abs(N.slot - A.slot) === 1) for (const l of lampsOf(N.place)) { const x = l.x + N.ox - A.ox; if (x > -l.rad && x < AW + l.rad) out.push({ ...l, x }); } return out; };
+    const nearLamps = (A) => { const out = []; for (const N of areas) if (apart(N, A) === 1) for (const l of lampsOf(N.place)) { const x = l.x + N.ox - A.ox, y = l.y + N.oy - A.oy; if (x > -l.rad && x < AW + l.rad && y > -l.rad && y < AH + l.rad) out.push({ ...l, x, y }); } return out; };
     const treesOf = (p) => [...(p.mid || []), ...(p.front || [])].filter((op) => op.stamp === 'tree').map((op) => { const h = op.h || 10; return { x: (op.at[0] + 0.5) * 8, y: (op.at[1] + 1) * 16 - h * 16 * 0.75, rx: h * 8 * 0.7, ry: h * 16 * 0.18, drop: h * 16 * 0.7, seed: op.seed || 1 }; });
     const castOf = (p) => ['harold', ...new Set((p.actors || []).map((a) => a.who).filter((w) => w !== 'harold'))];
     (async () => {
       try {
         // a place can lay itself out differently on an upright screen (`tall`; none does at present)
-        const upright = V.h > V.w, names = cfg.areas || AREAS, files = (await Promise.all(names.map((n) => PL.load(base + 'places/' + n + '.json')))).map((p) => (p.tall && upright ? { ...p, ...p.tall } : p));
-        files.forEach((p, i) => areas.push({ i, slot: SLOT[names[i]] ?? i, name: names[i], place: p, ox: (SLOT[names[i]] ?? i) * AW, oy: 0, E: p.extent || [0, 0, AC, AR], sc: null, sim: null, job: null, ready: false, prints: [], last: new Map(), trees: treesOf(p), S: null, rec: null }));
-        bound.x0 = Math.min(...areas.map((A) => A.ox + A.E[0] * 8)); bound.x1 = Math.max(...areas.map((A) => A.ox + A.E[2] * 8));
-        bound.y0 = Math.min(...areas.map((A) => A.E[1] * 16)); bound.y1 = Math.max(...areas.map((A) => A.E[3] * 16));
-        cur = areas[SHOT ? SHOT.area || 0 : 0];
+        const upright = V.h > V.w, names = cfg.areas || AREAS, all = await layout(names, (n) => PL.load(base + 'places/' + (n === 'new-1' && q.get('fair') === 'dense' ? 'new-1-dense' : n) + '.json'), !!cfg.lab);   // (?fair=dense: the fair with a second ground, to choose from)
+        all.forEach(({ name, place, slot, row, from, house }, i) => { let p = place.tall && upright ? { ...place, ...place.tall } : place;
+          // (a place shown on its own has no door to anywhere)
+          if (cfg.bare && !cfg.lab && p.exits) p = { ...p, exits: p.exits.filter((e) => all.some((X) => X.place.place === e.to)) };
+         
+          areas.push({ i, slot, row, from: from || null, house: house || null, name, place: p, ox: slot * AW, oy: row * AH, E: p.extent || [0, 0, AC, AR], sc: null, sim: null, job: null, ready: false, prints: [], last: new Map(), trees: treesOf(p), S: null, rec: null }); });
+        cur = areas[SHOT ? SHOT.area || 0 : 0]; bounds();
         loaded = true;
       } catch (e) { err = String(e.message || e); }
     })();
 
+    // what is seen together: the areas joined at their edges, or a place behind a door on its own
+    const together = (A, B) => houseOf(A) === houseOf(B);
+    function bounds() {
+      const G0 = areas.filter((A) => together(A, cur));
+      bound.x0 = Math.min(...G0.map((A) => A.ox + A.E[0] * 8)); bound.x1 = Math.max(...G0.map((A) => A.ox + A.E[2] * 8));
+      bound.y0 = Math.min(...G0.map((A) => A.oy + A.E[1] * 16)); bound.y1 = Math.max(...G0.map((A) => A.oy + A.E[3] * 16));
+    }
+    // Harold is in another area now. Through a door to a place that stands apart (or back, or by a save) the picture's edges,
+    // its nearness and what falls through the air are another's too
+    function enter(A) {
+      const far = !together(A, cur); cur = A; if (!far) return;
+      back.u = 0; bounds(); FALL.length = 0; forceU = true; if (!sized()) size();
+    }
+
     // ── building an area in slices: build (one op a slice), prepare each layer, turn its tiles, the cast, then play
     const left = () => Math.max(0.5, DEADLINE - performance.now());
-    function* areaJob(A) {
+    // (place: the area's place in another grade – lab 7's signs. The area it replaces stays in play while it's built)
+    function* areaJob(A, place = A.place) {
       const opt = { world: { ox: A.ox, oy: A.oy, poses: 12, posesBand: 12, bdpr: V.bdpr, gl: GL() }, extent: A.E, overhang: 24, lamps: nearLamps(A) };
-      const g = PL.buildG(A.place, opt); let r;
+      const g = PL.buildG(place, opt); let r;
       while (!(r = g.next()).done) yield 'build';
       const sc = r.value;
       for (const cv of sc.layers()) while (!cv.prepare(Wm, left())) yield 'prep';
+      let glh, marks = 0;   // (an area built again counts its marks again, not on top of the last build's)
       if (GL()) {
-        A.glh = {}; A.marks = 0;   // (an area built again counts its marks again, not on top of the last build's)
-        for (const L of ['G', 'M', 'F']) { const cv = sc[L]; if (!cv) continue; while (!cv.glBuild(GLR.glyph, left())) yield 'gl'; A.glh[L] = GLR.upload(cv.glData()); cv.dropMarks(); A.marks = (A.marks || 0) + cv.glData().n; yield 'gl'; }
+        glh = {};
+        for (const L of ['G', 'M', 'F']) { const cv = sc[L]; if (!cv) continue; while (!cv.glBuild(GLR.glyph, left())) yield 'gl'; glh[L] = GLR.upload(cv.glData()); cv.dropMarks(); marks += cv.glData().n; yield 'gl'; if (lives(A)) { if (L === 'G') { const rows = new Map(); yield* rootsG(cv, glh.G, rows); sc.roots = rows; } else yield* branch(sc, cv, glh[L]); } }
       }
-      for (const cv of sc.becomeCanvases()) { while (!cv.prepare(Wm)) yield 'prep'; while (cv.bakeOne(Wm, window.WK_SMOOTH ? 120 : 6)) yield 'bake'; }
+      let things = 0;
+      for (const cv of sc.becomeCanvases()) {
+        // (a word that stands up as a tree has branches like the others: the GPU draws it too)
+        if (glh && lives(A) && cv.trees.length) { while (!cv.prepare(Wm, left())) yield 'prep'; while (!cv.glBuild(GLR.glyph, left())) yield 'gl'; const h = (glh['thing' + things++] = GLR.upload(cv.glData())); cv.dropMarks(); yield* branch(sc, cv, h); cv.glh = h; sc.drawThing = (W, B) => drawThing(A, B.thing.cv); sc.onLeaves = (list) => onLeaves(list.map((p) => ({ A, p }))); continue; }
+        while (!cv.prepare(Wm)) yield 'prep'; while (cv.bakeOne(Wm, window.WK_SMOOTH ? 120 : 6)) yield 'bake'; }
       L.farImage(Wm, sc); yield 'bake';
-      for (const [who, pose, fl, f] of WK_ACTORS.pending(castOf(A.place), Wm)) { WK_ACTORS.sprite(Wm, who, pose, fl, f); yield 'cast'; }
-      A.sc = sc; A.sim = makeSim(A); A.S = A.sim.state(); A.ready = true;
+      for (const [who, pose, fl, f] of WK_ACTORS.pending(castOf(place), Wm)) { WK_ACTORS.sprite(Wm, who, pose, fl, f); yield 'cast'; }
+      // in place of the same area in another grade: what happened here, and where Harold stood, carry over
+      if (A.ready) {
+        const h = A.sim.st().h; A.mem = memOf(A); A.back = A === cur && !h.gone ? [h.c, h.r, h.flip] : null;
+        for (const cv of A.sc.layers()) cv.free();
+        if (A.glh) for (const x of Object.values(A.glh)) GLR.free(x);
+        A.prints = []; A.last.clear(); A.pools = undefined; forceU = true;
+      }
+      A.place = place; A.sc = sc; A.glh = glh; A.marks = marks; A.sim = makeSim(A); A.S = A.sim.state(); A.live = lives(A) && window.WK_LIVE ? WK_LIVE.make(place, A.sim) : null; A.ready = true;
       // built again: as it was left (a memory that won't go back leaves the area as a new night has it)
       if (A.mem) { try { A.sim.restore(A.mem); A.met = true; } catch (e) { console.warn('webkeeper: area memory not restored', e); A.mem = null; A.done = null; A.sim.reset(); } A.sim.leave(); }
-      A.rec.wall = performance.now() - A.rec.t0;
+      if (A.back) { A.sim.take(...A.back); A.S = A.sim.state(); A.back = null; }
+      if (A.rec) A.rec.wall = performance.now() - A.rec.t0;
+    }
+    // a canvas's trees in parts, and the marks that stand up by the row they are rooted in (his feet: overFeet)
+    function* branch(sc, cv, h) { if (!cv.trees.length) return; const g = AL.limbsG(h, cv); let r; while (!(r = g.next()).done) yield 'gl'; GLR.limbs(h, r.value); (sc.limbs || (sc.limbs = [])).push({ L: r.value, cv }); }
+    function* rootsG(cv, h, rows) {
+      const F = new Float32Array(h.bytes.buffer), n = h.data.n;
+      for (let i = 0; i < n; i++) { if (i % 20000 === 19999) yield 'gl'; const o = i * 22, k = F[o + 8]; if (k !== 1 && k !== 5 && !(k === 0 && F[o + 15] > 3)) continue; const y = Math.floor(F[o + 1] + cv.y); let l = rows.get(y); if (!l) rows.set(y, (l = [])); l.push(i); }
+    }
+    // ── a page's colours, changed where you stand (lab 7: a sign per page). The area is built again in that grade – its
+    // tints are baked into its marks – while the old one stays in play; then the new one takes its place
+    function regrade(A, name) {
+      if (!A || !A.ready || (A.regrade ? B.grade(A.regrade.name).id : A.sc.grade.id) === B.grade(name).id) return;
+      A.regrade = { name, job: areaJob(A, { ...A.place, grade: name }) };
+    }
+    function runRegrade(A, deadline) {
+      const R = A.regrade; if (!R) return true;
+      DEADLINE = deadline;
+      while (performance.now() < deadline) if (R.job.next().done) { if (A.regrade === R) A.regrade = null; if (SHOT) shotInit = false; return true; }
+      return false;
     }
     function runJob(A, deadline) {
       if (!A.job) { A.job = areaJob(A); A.rec = { name: A.place.place + ' ' + A.place.name, build: 0, prep: 0, gl: 0, warm: 0, bake: 0, cast: 0, slices: 0, worst: 0, t0: performance.now() }; }
@@ -131,19 +228,22 @@
     }
     function makeSim(A) {
       const demo = !!SHOT && (SHOT.area || 0) === A.i && !SHOT.title && !SHOT.still;
-      const sim = RM.sim(A.sc, { world: true, demo, wind: (x, y) => B.windW(x + A.ox, y + A.oy, T) });
+      const sim = RM.sim(A.sc, { world: true, fresh: FRESH, demo, solid: (c, r) => !!(A.live && A.live.solid(c, r)), wind: (x, y) => B.windW(x + A.ox, y + A.oy, T) });
       if (A !== cur) sim.leave();
       return sim;
     }
 
     // ── input: keys, a gamepad, touch (drag the left half to walk; A and B bottom right; the menu top right)
     let menuBox = { x0: 0, y0: 0, x1: 0, y1: 0 };
-    const keys = new Set(); let stick = null, tapA = false, tapB = false, bPtr = null, touchUI = false, padWas = {}, hits = [], holdA = false, held = false;
+    const keys = new Set(); let stick = null, tapA = false, tapB = false, bPtr = null, aPtr = null, touchUI = false, padWas = {}, hits = [], holdA = false, held = false;
     let hand = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'touch' : 'keys';   // the last hand used: keys, touch or pad
     // the title is the key art and PLAY, nothing else; the rest lives in the menu (esc, start, [=])
     // the puzzle lab is the page's other list of areas (?lab): on its own page the menu goes between the two – the
     // couch's TV plays the night only
-    const labRow = () => (window.WK_HOST && WK_HOST.hosted() ? [] : [cfg.areas ? 'back to the night' : 'puzzle lab']);
+    const labRow = () => (window.WK_HOST && WK_HOST.hosted() ? [] : [cfg.areas ? 'back to the list' : 'puzzle lab']);
+    // the lab is a list first (index.html): ?lab is the list, ?lab=<name> one of its places, neither is the meadow
+    const leaveLab = (e) => { const to = e.file && window.WK_LAB && WK_LAB.PLACES.find((p) => p.cfg && p.cfg.areas[0] === e.file); toList(to ? to.id : ''); };   // (a way out of a place in the lab is the list; a door in it is another row of it)
+    const toList = (to = '') => { SAVE.write(); const u = new URLSearchParams(location.search); u.delete('landing'); u.set('lab', to); location.search = u.toString().replace(/=(&|$)/g, '$1'); };
     // the debug panel (lib/debug.js) on the game's own page: a menu row switches it, and the page remembers it, so it
     // stays on across a reload or the lab (on the couch, Voyager's own menu has the switch – lib/host.js)
     const debugRow = () => (window.WK_HOST && WK_HOST.hosted() ? [] : ['debug: ' + (window.WK_DEBUG && WK_DEBUG.on ? 'on' : 'off')]);
@@ -152,7 +252,7 @@
     const soundPref = (on) => { if (!window.WK_SOUND) return; if (on !== undefined) { WK_SOUND.on = on; try { if (on) localStorage.removeItem('wk-sound'); else localStorage.setItem('wk-sound', 'off'); } catch (e) { /* private window */ } } else try { if (localStorage.getItem('wk-sound') === 'off') WK_SOUND.on = false; } catch (e) { /* private window */ } };
     // a new night wipes the save, so it asks first (the menu turns into the question until it's answered)
     let sure = false;
-    const items = () => (mode === 'menu' ? (sure ? ['keep this night', 'a new night: yes'] : ['continue', 'controls', zoomName(), 'restart the room', 'save code', 'load code', 'restart: prologue', ...soundRow(), ...debugRow(), ...labRow(), window.WK_HOST && WK_HOST.hosted() ? 'sit back' : 'back to voyager']) : ['play']);
+    const items = () => (mode === 'menu' ? cfg.bare ? ['continue', 'controls', ...soundRow(), ...(cfg.lab ? ['restart the room', ...labRow()] : [])] : (sure ? ['keep this night', 'a new night: yes'] : ['continue', 'controls', zoomName(), 'restart the room', 'save code', 'load code', 'restart: prologue', ...soundRow(), ...debugRow(), ...labRow(), window.WK_HOST && WK_HOST.hosted() ? 'sit back' : 'back to voyager']) : ['play']);
     function choose(i) {
       const it = items()[i];
       // (the A that chose is still held as the game starts – PLAY, continue, a new night, a loaded code: holdA keeps it
@@ -169,7 +269,7 @@
       else if (it === 'restart the room') { G.restartRoom(); mode = 'play'; }
       else if (it.startsWith('debug: ')) G.debug(!(window.WK_DEBUG && WK_DEBUG.on));
       else if (it.startsWith('sound: ')) soundPref(!WK_SOUND.on);
-      else if (it === 'puzzle lab' || it === 'back to the night') { SAVE.write(); const q = new URLSearchParams(location.search); if (cfg.areas) q.delete('lab'); else q.set('lab', ''); location.search = q.toString().replace(/=(&|$)/g, '$1'); }
+      else if (it === 'puzzle lab' || it === 'back to the list') toList();
       // sitting back is Voyager's (lib/host.js tells the couch); played on its own there's no couch to sit back on
       // on its own page: back to Voyager, the portfolio round it (the save stays; this tab forgets it was playing)
       else if (it === 'back to voyager') { saidPlaying = false; playing(false); location.href = '/'; }
@@ -179,6 +279,7 @@
     addEventListener('keydown', (e) => {
       const k = e.key.toLowerCase(); idle = 0; hand = 'keys';
       if ([' ', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) e.preventDefault();
+      if (cfg.lab && k === 'escape' && mode !== 'menu') { toList(); return; }   // (P is the menu there)
       if (inMenu()) {
         const N = items().length;
         if (k === 'arrowup' || k === 'w') sel = (sel + N - 1) % N; else if (k === 'arrowdown' || k === 's') sel = (sel + 1) % N;
@@ -195,7 +296,7 @@
     });
     addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
     // the window losing focus (another tab, Voyager's own menu round the frame) never sends the keyup: nothing stays held
-    addEventListener('blur', () => { keys.clear(); stick = null; });
+    addEventListener('blur', () => { keys.clear(); stick = null; aPtr = null; });
     const local = (e) => { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) / V.s, y: (e.clientY - r.top) / V.s }; };
     canvas.addEventListener('pointerdown', (e) => {
       const p = local(e); idle = 0; if (e.pointerType !== 'mouse') { touchUI = true; hand = 'touch'; }
@@ -208,11 +309,11 @@
       }
       if (p.x > V.w - 48 && p.y < 40) { if (window.WK_HOST && WK_HOST.hosted()) WK_HOST.send('menu'); else { mode = 'menu'; sel = 0; } return; }
       if (p.x < V.w / 2) stick = { id: e.pointerId, x0: p.x, y0: p.y, x: p.x, y: p.y };
-      else { const P2 = pads(); if (Math.hypot(p.x - P2.B[0], p.y - P2.B[1]) < P2.r * 1.3) { tapB = true; bPtr = e.pointerId; } else tapA = true; }
+      else { const P2 = pads(); if (Math.hypot(p.x - P2.B[0], p.y - P2.B[1]) < P2.r * 1.3) { tapB = true; bPtr = e.pointerId; } else { tapA = true; aPtr = e.pointerId; } }
     });
     canvas.addEventListener('pointermove', (e) => { if (stick && e.pointerId === stick.id) { const p = local(e); stick.x = p.x; stick.y = p.y; } });
     // (a touch the browser takes over – a scroll, a system gesture – ends in pointercancel, not pointerup)
-    const lift = (e) => { if (stick && e.pointerId === stick.id) stick = null; if (e.pointerId === bPtr) bPtr = null; };
+    const lift = (e) => { if (stick && e.pointerId === stick.id) stick = null; if (e.pointerId === bPtr) bPtr = null; if (e.pointerId === aPtr) aPtr = null; };
     addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
     // A and B on a phone: both on the arc the right thumb sweeps from where it rests (the screen's bottom-right corner),
     // about a third of the short side out – A higher, B lower and further in, like a handheld's pair – in css px turned
@@ -225,7 +326,7 @@
     function input() {
       let x = (keys.has('arrowright') || keys.has('d') ? 1 : 0) - (keys.has('arrowleft') || keys.has('a') ? 1 : 0);
       let y = (keys.has('arrowdown') || keys.has('s') ? 1 : 0) - (keys.has('arrowup') || keys.has('w') ? 1 : 0);
-      let a = keys.has(' ') || keys.has('j') || tapA, b = keys.has('shift') || keys.has('k') || tapB || bPtr !== null, u = keys.has('z') || keys.has('backspace');
+      let a = keys.has(' ') || keys.has('j') || tapA || aPtr !== null, b = keys.has('shift') || keys.has('k') || tapB || bPtr !== null, u = keys.has('z') || keys.has('backspace');
       const ext = window.WK_HOST && WK_HOST.pad;
       if (ext) { if (Math.abs(ext.x) + Math.abs(ext.y) > 0.1) { x = ext.x; y = ext.y; hand = 'pad'; } if (ext.a || ext.b) hand = 'pad'; a = a || ext.a; b = b || ext.b; }
       if (stick) { const dx = stick.x - stick.x0, dy = (stick.y - stick.y0) * 1.8, d = Math.hypot(dx, dy); if (d > 6) { x = dx / Math.max(d, 36); y = dy / Math.max(d, 36); } }
@@ -244,6 +345,8 @@
       if (holdA) { if (a) a = false; else holdA = false; }
       return { x, y, a, b, u };
     }
+    // (what a place says when there is nothing else to say, its `hint`, till he quacks there)
+    const firstHint = () => (mode === 'play' && cur && cur.sim && cur.place.hint && !cur.sim.st().quacks && !scene && !talk ? cur.place.hint : null);
     const hint = (text, dur = 2.6) => { hintW = { text, till: T + dur }; };
 
     // ── the save: kept on this device (localStorage), and as a code to carry to another device. Where Harold is, and
@@ -258,21 +361,27 @@
         if (!cur || !cur.sim) return null;
         const h = cur.sim.st().h, mem = {};
         for (const A of areas) { const m = memOf(A); if (m) mem[A.place.place] = m; }
+        // (a place that keeps nothing – `unsaved` – is saved as its door: there he stands after a reload)
+        if (cur.from && cur.place.unsaved) return SAVE.before(cur, { v: 2, at: Date.now(), mem });
         return { v: 2, area: cur.i, place: cur.place.place, c: +h.c.toFixed(1), r: +h.r.toFixed(1), at: Date.now(), mem };
       },
       code() { const d = SAVE.data(); return d ? 'WK2-' + btoa(unescape(encodeURIComponent(JSON.stringify(d)))).replace(/=+$/, '') : ''; },
       // (a title's walk-about isn't a save)
       // (not while PLAY is still carrying on from the save: Harold isn't where the save is yet)
-      write() { const d = SAVE.data(); if (!d || SHOT || resume || mode === 'title' || mode === 'lift' || (cur && cur.place.place === '0.1')) return; SAVE.store(d); },
+      write() { const d = SAVE.data(); if (!d || SHOT || resume || veil || mode === 'title' || mode === 'lift' || (cur && cur.place.place === '0.1')) return; SAVE.store(d); },
       // kept here too: where storage is blocked (a private window, a sandboxed frame) a save – a loaded code's
       // included – lasts as long as the page, instead of being read back as missing and starting a new night
       kept: null,
-      store(d) { SAVE.kept = d; try { localStorage.setItem(SAVE.key, JSON.stringify(d)); } catch (e) { /* private window */ } },
-      clear() { SAVE.kept = null; try { localStorage.removeItem(SAVE.key); } catch (e) { /* private window */ } },
+      // (straight into a place, to look at it: nothing is read from this device's save and nothing is written to it)
+      store(d) { SAVE.kept = d; if (cfg.straight) return; try { localStorage.setItem(SAVE.key, JSON.stringify(d)); } catch (e) { /* private window */ } },
+      clear() { SAVE.kept = null; if (cfg.straight) return; try { localStorage.removeItem(SAVE.key); } catch (e) { /* private window */ } },
       areaOf(d) { const i = d && d.place ? areas.findIndex((A) => A.place.place === d.place) : d ? d.area : -1; return i >= 0 && areas[i] ? i : -1; },
       // a save these areas can't carry on from (the lab's, written here before it had its own key) is no save: PLAY
       // starts a new night instead of doing nothing
-      read() { let d = SAVE.kept; if (!d) try { d = JSON.parse(localStorage.getItem(SAVE.key) || 'null'); } catch (e) { /* private window */ } return SAVE.valid(d) ? d : null; },
+      read() { let d = SAVE.kept; if (!d && !cfg.straight) try { d = JSON.parse(localStorage.getItem(SAVE.key) || 'null'); } catch (e) { /* private window */ } return SAVE.valid(d) ? SAVE.outside(d) : null; },
+      // (saved in a place this device can't show: he stands before its door)
+      outside(d) { const A = areas[SAVE.areaOf(d)]; if (fits(A)) return d; return SAVE.before(A, d); },
+      before(A, d) { const D = areas.find((X) => X.name === A.from), e = D.place.exits.find((x) => x.file === houseOf(A)); return { ...d, area: D.i, place: D.place.place, c: e.arrive[0], r: e.arrive[1] }; },
       // a save's shape, checked before anything is put back: a code that parses but isn't a save (hand-edited, cut off,
       // from an older build) would otherwise throw every frame – and, kept, again after every reload
       valid(d) {
@@ -299,7 +408,8 @@
           A.mem = m; A.done = new Set(m.done || []);
           if (A.sim) { A.sim.reset(); A.sim.restore(m); A.met = true; if (A !== cur) A.sim.leave(); }
         }
-        return G.put(i, d.c, d.r);
+        const A0 = areas[i]; if (!A0.place.afresh) return G.put(i, d.c, d.r);
+        const s = (A0.place.actors || []).find((a) => a.who === 'harold').at; if (!G.put(i, ...s)) return false; begin(A0); return true;
       },
       // a code from another device: kept as this device's save, then carried on from like PLAY does, once its area
       // is built (it may be far from here)
@@ -317,7 +427,10 @@
       G.newNight(); return false;
     }
     // an area's memory: live from its sim, or kept from when it was unloaded; with the scenes it has played
+    // (a place that is `afresh` has none: it begins from the start whenever he comes in, after a reload, and with `restart the room`)
+    function begin(A) { A.sim.reset(); A.mem = null; A.done = null; A.hour = null; entered = null; for (const a of A.place.actors || []) delete a.talked; talk = null; scene = null; card = null; arrived = A; }
     function memOf(A) {
+      if (A.place.afresh) return null;
       const m = A.sim ? A.sim.snapshot() : A.mem; if (!m) return null;
       return { ...m, done: [...(A.done || [])] };
     }
@@ -326,52 +439,160 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) SAVE.write(); });
 
     // ── stepping: harold's area and its neighbours, in steps of at most 1/60 s; a seam hands him on
-    const near = (A) => A.ready && (A === cur || Math.abs(A.slot - cur.slot) <= 1);
+    const near = (A) => A.ready && (A === cur || apart(A, cur) <= 1);
     let entered = null;
     function stepAll(dt, inp) {
       const n = Math.max(1, Math.ceil(dt / DT - 1e-6)), h = dt / n;
       for (let k = 0; k < n; k++) {
         T += h;
-        for (const A of areas) if (near(A)) A.sim.step(h, A === cur ? inp : null);
+        for (const A of areas) if (near(A)) A.sim.step(h, A === cur && !veil ? inp : null);
         const c = cur.sim.cross; if (c) cross(c);
-        if (cur.sim.exit) door();
+        if (cur.sim.exit && !veil) door();
       }
       tapA = tapB = false;
       for (const A of areas) if (near(A)) A.S = A.sim.state();
+      // the theme keeps the beat of a room that has one (a place's "clock": { "beat": 96 })
+      if (window.WK_SOUND) { const ck = cur.place.clock; WK_SOUND.tempo = (ck && ck.beat) || 150; }
       // the room as Harold came into it, for `restart the room`
       if (cur !== entered && cur.sim) { entered = cur; const h = cur.sim.st().h; cur.entry = { mem: cur.sim.snapshot(), done: [...(cur.done || [])], at: [h.c, h.r, h.flip] }; }
+      if (live()) alive(dt);
       feet();
     }
     function cross(c) {
-      const dir = c.side === 'east' ? 1 : c.side === 'west' ? -1 : 0, N = dir ? areas.find((X) => X.slot === cur.slot + dir) : null, h = cur.sim.st().h;
+      const [dx, dy] = STEPS[c.side] || [0, 0], N = dx || dy ? across(areas, cur, c.side) : null, h = cur.sim.st().h;
       cur.sim.st().cross = null;
+      if (cfg.lab && !N && cur.S.fresh) { const e = (cur.place.exits || []).find((x) => x.edge === c.side && x.needs !== 'never'); if (e) leaveLab(e); return; }
       if (!N || !N.ready) return;
-      const nc = c.c - dir * AC;
-      if (!N.sim.walkable(nc, c.r)) return;
+      // (across, the column he leads with; up or down the screen, he keeps his own two columns)
+      const nc = dx ? c.c - dx * AC : h.c, nr = dy ? c.r - dy * AR : c.r;
+      if (!N.sim.walkable(nc, nr)) return;
       if (!N.met && (N.place.events || []).length) N.sim.reset();
-      N.met = true; N.sim.take(nc, c.r, h.flip); Object.assign(N.sim.st().h, { moving: h.moving, vx: h.vx, vy: h.vy });
-      cur.sim.leave(); cur = N; nameW = { text: N.place.place + ' · ' + N.place.name, till: T + 3 };
+      // (what's in his pocket comes with him)
+      const mv = { moving: h.moving, vx: h.vx, vy: h.vy };
+      N.met = true; N.sim.take(nc, nr, h.flip, cur.sim.leave()); Object.assign(N.sim.st().h, mv);
+      cur = N; if (!N.from) nameW = { text: N.place.place + ' · ' + N.place.name, till: T + 3 };
     }
     // a door leads into the area it names (0.6's page door into 0.7, the hermit's): Harold comes in by that area's way
     // back, and an area with a story (events by its clock) starts it the first time he arrives
     function door() {
       const e = cur.sim.exit; cur.sim.clearExit();
       const h = cur.sim.st().h, N = areas.find((A) => A.place.place === e.to);
+      if (cfg.lab && !N) { leaveLab(e); return; }
+      if (e.file || cur.from) {
+        // (a door that doesn't open puts him down where he would come out of it. Whether the device can show the place is asked
+        // in the dark: the answer takes a moment)
+        const back = (text) => { h.gone = false; if (e.arrive) cur.sim.take(e.arrive[0], e.arrive[1], h.flip); hint(text, 1.6); };
+        if (!N || !N.ready) { back(N && FL ? 'the door is opening…' : 'closed tonight'); return; }
+        cut(() => (fits(N) ? pass(e, N) : back('closed tonight')), e.arrive); return;
+      }
+      // (the party is one picture, the night is seen from near: between them it goes dark too)
+      if (NEAR && N && N.ready && !cur.place.fit !== !N.place.fit) { cut(() => pass(e, N)); return; }
       if (!N || !N.ready) { h.gone = false; h.r += 1.4; hint(N ? 'the door is opening…' : e.to + ' – not built yet', 1.6); return; }
+      pass(e, N);
+    }
+    // a place with live things needs a graphics context of its own (lib/live.js); a device that has none to give keeps its door shut
+    let own = null; const fits = (A) => !A.from || !!(own ?? (own = !!(FL && window.WK_LIVE && WK_LIVE.able())));
+    // between the meadow and a place that stands apart the picture goes dark in five steps, changes while nothing can be seen –
+    // everything is measured anew for the other nearness – and comes back in five
+    const cut = (go, at) => { veil = { t: 0, shut: 0, at, go }; };
+    let veil = null; const DARK = 0.3, STEPS5 = 5;
+    const veiled = () => (!veil ? 0 : veil.shut ? (veil.up === undefined ? 1 : Math.max(0, 1 - (Math.floor((veil.up / DARK) * STEPS5) + 1) / STEPS5)) : Math.min(1, Math.ceil((veil.t / DARK) * STEPS5) / STEPS5));
+    function veilStep(dt) {
+      if (!veil) return;
+      if (!veil.shut) { if (veil.t >= DARK) { const v = veil; v.shut = 1; v.go(); veil = v; } else veil.t = Math.min(DARK, veil.t + dt); return; }   // (all dark was drawn once before it changes)
+      if (veil.up === undefined) { if (++veil.shut > 8) { for (let k = 0; k < 150; k++) moveCam(DT, false); veil.up = 0; } return; }   // (and the camera has come to rest where it always comes to rest there)
+      veil.up += Math.min(dt, 1 / 30); if (veil.up >= DARK) veil = null;
+    }
+    function pass(e, N) {
+      if (N.place.afresh) begin(N);
       // in by its way back to here: a door's `arrive` cell, or the middle of an edge
-      const back = (N.place.exits || []).find((x) => x.to === cur.place.place && (x.rows || x.arrive));
+      const back = (N.place.exits || []).find((x) => (x.to === cur.place.place || (cur.from && x.file === houseOf(cur))) && (x.rows || x.arrive));
       if (!N.met && (N.place.events || []).length) N.sim.reset();
       N.met = true;
       const start = (N.place.actors || []).find((a) => a.who === 'harold');
-      if (e.land) N.sim.take(e.land[0], e.land[1], true);   // a way in with its own landing spot (the TV: the meadow's plop)
-      else if (back && back.arrive) N.sim.take(back.arrive[0], back.arrive[1], true);
-      else if (back) N.sim.take(back.edge === 'east' ? AC - 3 : 2, (back.rows[0] + back.rows[1]) / 2, back.edge !== 'east');
-      else N.sim.take(start ? start.at[0] : 2, start ? start.at[1] : 30, true);   // no way back here (the TV): his landing spot
-      cur.sim.leave(); cur = N; arrived = N; nameW = { text: N.place.place + ' · ' + N.place.name, till: T + 3 }; moveCam(0, true);
+      const pk = cur.sim.leave();   // (his pocket goes through the door with him)
+      if (e.land) N.sim.take(e.land[0], e.land[1], true, pk);   // a way in with its own landing spot (the TV: the meadow's plop)
+      else if (back && back.arrive) N.sim.take(back.arrive[0], back.arrive[1], true, pk);
+      else if (back) N.sim.take(back.edge === 'east' ? AC - 3 : 2, (back.rows[0] + back.rows[1]) / 2, back.edge !== 'east', pk);
+      else N.sim.take(start ? start.at[0] : 2, start ? start.at[1] : 30, true, pk);   // no way back here (the TV): his landing spot
+      // (a place behind a door says its name, not its number; and coming home from one isn't arriving for the first time)
+      N.sim.clearExit();   // (nothing left over from the last time he went out here)
+      const back0 = !!cur.from; enter(N); if (!back0) arrived = N;
+      nameW = { text: (N.from ? '' : N.place.place + ' · ') + N.place.name, till: T + 3 }; moveCam(0, true);
     }
     // whoever walks parts the grass (a radius of 4.5 big columns, the inner half leaning all the way, loose for about a
     // second, every frame; at 3 with the lean fading from the middle out, Harold barely stirred it) and leaves
     // prints where the ground is soil
+    // ── the meadow alive: everything that pushes, written into the field once a frame, and the branches a step on
+    const HOP = AL && AL.hopper(), heard = new WeakSet(), FALL = []; let gustAt = 3, gusts = 0;
+    function alive(dt) {
+      for (const A of areas) if (near(A) && A.S && lives(A)) {
+        const S = A.S, H = S.harold;
+        if (A === cur && !H.gone) {
+          const x = H.x + A.ox, y = H.y + A.oy;
+          H.landed = HOP.step(x, y, H.moving, dt);
+          if (H.landed) FL.pulse({ ...WK_FIELD.STRIDE, amp: AL.HOP.push, x, y: y - 3 });
+          H.hop = HOP.lift; H.over = () => overFeet(A);
+          // (he treads down what is under him; the row in front of his feet stays up)
+          FL.body('harold', { x, y: y - 11, vx: H.moving ? H.vx : 0, vy: H.moving ? H.vy : 0, weight: HOP.lift > 3 ? 0.15 : 1, deep: 13, wide: 27 });
+          // (and the blades behind him, which would stand through his thin lines, lie a little lower)
+          if (FRESH) FL.body('behind harold', { x, y: y - 34, vx: 0, vy: 0, weight: 0.75, deep: 34, wide: 30 });
+        }
+        (S.cast || []).forEach((a, j) => { if (!a.gone) FL.body(A.i + '|' + j, { x: a.x + A.ox, y: a.y + A.oy - 5, vx: a.moving ? a.vx : 0, vy: a.moving ? a.vy : 0 }); });
+        for (const R of S.rings) if (!heard.has(R)) { heard.add(R); FL.pulse({ x: R.x + A.ox, y: R.y + A.oy + 15 }); if (A.live) (A.quacks || (A.quacks = [])).push({ x: R.x, y: R.y + 15 }); }
+      }
+      // a calm breath, always (the field's own), and one big gust about every ten seconds, through the whole picture from the west
+      if (T > gustAt) { const k = ++gusts; gustAt = T + 9 + 3 * hash(k, 1, 12); FL.gust({ x: cam.x - V.w / 2 - 260, y: cam.y + (hash(k, 2, 12) - 0.5) * V.h * 0.3, dir: 0.1 + (hash(k, 3, 12) - 0.5) * 0.24, amp: 2, long: 210, wide: V.h * 1.5, speed: 150, live: 4 + V.w / 150 }); }
+      FL.window(cam.x - V.w / 2, cam.y - V.h / 2, cam.x + V.w / 2, cam.y + V.h / 2);
+      const n = Math.max(1, Math.ceil(dt * 40)); for (let k = 0; k < n; k++) FL.step(dt / n);
+      for (const A of areas) if (near(A) && A.live && A.S) ownStep(A, dt);
+      const read = (x, y) => { if (FL.covers(x, y)) { const f = FL.force(x, y); f[2] = FL.stir(x, y); return f; } const a = FL.air(x, y); return [a[0], a[1], FL.push(x, y)[2]]; };
+      const seen = (x, y, top) => Math.abs(x - cam.x) < V.w / 2 + top && y > cam.y - V.h / 2 - 40 && y - top * 1.3 < cam.y + V.h / 2;
+      for (const A of areas) if (near(A) && A.sc.limbs) for (const { L, cv } of A.sc.limbs) for (let k = 0; k < n; k++) AL.limbStep(L, cv.x + A.ox, cv.y + A.oy, T, dt / n, read, seen);
+      // leaves come off a tree when its crown is stirred, and the air carries them; lying, they wait for the next push
+      for (const A of areas) if (near(A) && A.sc.limbs) for (const { L, cv } of A.sc.limbs) if (cv === A.sc.M || cv === A.sc.F) for (const t of L.trees) {
+        t.due -= dt * (0.05 + 3.2 * Math.max(0, (t.stir || 0) - 1.15)); if (t.due > 0 || FALL.length > 40 || !seen(cv.x + A.ox + t.x, cv.y + A.oy + t.y, t.top)) continue;
+        const k = Math.floor(T * 60) + FALL.length; t.due = 0.6 + hash(k, 1, 9); FALL.push({ x: cv.x + A.ox + t.x + (hash(k, 2, 9) - 0.5) * t.r * 1.6, y: cv.y + A.oy + t.y + (hash(k, 3, 9) - 0.3) * 20, z: t.top * (0.45 + 0.35 * hash(k, 4, 9)), vx: 0, vy: 0, a: hash(k, 5, 9) * 6, k, t: T });
+      }
+      for (let i = FALL.length - 1; i >= 0; i--) {
+        const l = FALL[i], a = FL.air(l.x, l.y), m = Math.hypot(a[0], a[1]), up = l.z > 0;
+        if (up || m > 1.5) { l.vx += (a[0] * 80 - l.vx) * Math.min(1, 2 * dt); l.vy += (a[1] * 40 - l.vy) * Math.min(1, 2 * dt); l.x += (l.vx + Math.sin(T * 2 + l.k) * 10) * dt; l.y += l.vy * dt; l.a += dt * (1 + Math.abs(l.vx) * 0.02) * (l.k % 2 ? 1 : -1); l.z = Math.max(0, l.z - (17 - Math.min(14, m * 9)) * dt); }
+        if (T - l.t > 16) FALL.splice(i, 1);
+      }
+    }
+    // what a place brings of its own (lib/live.js) goes a frame on; whoever stands on its ground, and every letter, rides it
+    function ownStep(A, dt) {
+      const S = A.S, H = S.harold, here = A === cur && !H.gone, quacks = A.quacks || []; A.quacks = null;
+      const own = (S.own = A.live.own); if (!here) return;
+      const st = A.sim.st(); st.look = st.far = st.whole = null;
+      A.live.step(dt, { quacks, st, low: lowWide(V.cssW, V.cssH), harold: here ? { x: H.x, y: H.y, up: H.hop || 0, moving: H.moving, landed: H.landed } : null, push: (x, y) => FL.push(x + A.ox, y + A.oy), wind: (x, y) => FL.wind(x + A.ox, y + A.oy) });
+      // (a place that goes round: he, the camera and the quack's circle are put on by its height together, and nothing is seen of it)
+      if (st.shift) { const s = st.shift; st.shift = 0; for (const o of [spring, cam, wasAt, HOP, ...S.rings]) o.y += s; }
+      // (what carried him did it in this frame: he is drawn there, on top of it – 6 px lower is for standing in grass)
+      H.x = (st.h.c + 0.5) * 8; H.y = (st.h.r + 1) * 16; H.hop = (H.hop || 0) + (own ? 6 : 0) + A.live.lift(H.x, H.y - 6);
+      for (const a of S.cast || []) a.y -= A.live.lift(a.x, a.y - 6);
+      for (const l of S.letters) if (l.state !== 'word') l.y -= A.live.lift(l.x, l.y);
+    }
+    // his feet: the blades rooted just in front of them are drawn once more, over him – never as high as his face
+    let feetH = null, feetKey = '', feetCv = null;
+    function overFeet(A) {
+      const H = A.S.harold, R = A.sc.roots, h = A.glh && A.glh.G, G = A.sc.G; if (!R || !h || (A === cur && WADE.wet)) return;
+      const F = new Float32Array(h.bytes.buffer), list = [], y0 = Math.floor(H.y) - 1;
+      for (let y = y0; y < y0 + 15; y++) for (const i of R.get(y) || []) if (Math.abs(F[i * 22] + G.x - H.x) < 40 && hash(i, 3, 9) > (y - y0 < 6 ? 0.15 : 0.4)) list.push(i);
+      const key = A.i + '|' + list.length + '|' + list[0] + '|' + list[list.length - 1];
+      if (key !== feetKey || feetCv !== G) {
+        feetKey = key; feetCv = G; if (feetH) GLR.free(feetH); feetH = null;
+        if (list.length) { list.sort((a, b) => a - b); const buf = new Uint8Array(list.length * 88); list.forEach((i, j) => buf.set(h.bytes.subarray(i * 88, i * 88 + 88), j * 88)); feetH = GLR.upload({ buf: buf.buffer, n: list.length, kinds: [[0, list.length]], nb: 1, band: 1e6, cols: 1, rows: 1, touch: new Float32Array([-99, 0]) }); }
+      }
+      if (feetH) drawBox(A, feetH, { x: G.x, y: G.y, cw: G.cw, ch: G.ch, touchGL: () => null }, [H.x - 60, H.y - 10 - (H.hop || 0), 120, 56]);
+    }
+    // marks of their own turn in the play layer: drawn on the GPU's canvas, and only their box of it copied (area px)
+    function drawBox(A, h, cv, box, unlit) {
+      GLR.begin(Wm.canvas.width, Wm.canvas.height, V.w, V.h, T, LIT.out, LIT.beam); GLR.draw(h, cv, { ...glOpt(A), rings: [], view: null, unlit });
+      const W0 = Wm.canvas.width, H0 = Wm.canvas.height, x = clamp(Math.round((box[0] + A.ox - cam.x + V.w / 2) * V.k), 0, W0), y = clamp(Math.round((box[1] + A.oy - cam.y + V.h / 2) * V.k), 0, H0), w = Math.min(W0 - x, Math.round(box[2] * V.k)), hh = Math.min(H0 - y, Math.round(box[3] * V.k));
+      if (w > 0 && hh > 0) { const g = Wm.g; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(GLR.canvas, x, y, w, hh, x, y, w, hh); } Wm.reset();
+    }
+    function drawThing(A, cv) { if (!cv.glh || !A.glh) return false; drawBox(A, cv.glh, cv, [cv.x - 40, cv.y - 24, cv.w + 80, cv.h + 32], true); return true; }
     let ghost = false;   // the bench moves Harold by hand; he still counts as walking
     function walkers(A) { const S = A.S, out = []; if (!S) return out; if (!S.harold.gone) out.push(['harold', ghost ? { ...S.harold, moving: true } : S.harold, 'harold']); (S.cast || []).forEach((a, j) => { if (!a.gone && a.moving) out.push([a.who + j, a, a.who]); }); return out; }
     // which way a walker goes across the screen, -1 (west) to 1 (east); 0 walking straight up or down
@@ -380,9 +601,9 @@
       for (const A of areas) if (near(A)) for (const [id, a, who] of walkers(A)) {
         if (!a.moving) continue;
         for (const N of areas) {
-          if (!N.ready || Math.abs(N.slot - A.slot) > 1) continue;
-          const bx = a.x + A.ox - N.ox; if (bx < N.E[0] * 8 - 48 || bx > N.E[2] * 8 + 48) continue;
-          for (const cv of [N.sc.G, N.sc.F]) if (cv) cv.touch((bx - cv.x) / cv.cw, (a.y - 6 - cv.y) / cv.ch, T, (TOUCH * 8) / cv.cw, heading(a));
+          if (!N.ready || apart(N, A) > 1) continue;
+          const bx = a.x + A.ox - N.ox, by = a.y + A.oy - N.oy; if (bx < N.E[0] * 8 - 48 || bx > N.E[2] * 8 + 48 || by < N.E[1] * 16 - 48 || by > N.E[3] * 16 + 48) continue;
+          if (!lives(N)) for (const cv of [N.sc.G, N.sc.F]) if (cv) cv.touch((bx - cv.x) / cv.cw, (by - 6 - cv.y) / cv.ch, T, (TOUCH * 8) / cv.cw, heading(a));
         }
         const gap = who === 'bug' ? 11 : who === 'harold' ? 13 : 17, l = A.last.get(id);
         if (l && Math.hypot(a.x - l.x, (a.y - l.y) * 1.8) < gap) continue;
@@ -394,24 +615,45 @@
 
     // ── the camera: Harold, a little ahead of him; on the title, the key art's framing
     // (as malifex, the camera follows him)
-    function hero() { const st = cur.sim.st(), m = st.as === 'malifex' && st.cast.find((a) => a.who === 'malifex' && !a.gone), h = m || st.h; return { x: cur.ox + (h.c + 0.5) * 8, y: cur.oy + (h.r + 0.5) * 16 - 8, vx: h.vx || 0, vy: h.vy || 0 }; }
+    function hero() {
+      const st = cur.sim.st(), m = st.play ? st.cast.find((a) => a.id === st.play && !a.gone) : st.as === 'malifex' && st.cast.find((a) => a.who === 'malifex' && !a.gone), h = m || st.h;
+      // (steering a word in his hood, the camera watches the word)
+      if (m && st.hooded) { const ls = st.hooded.idx.map((k) => st.letters[k]), x = ls.reduce((a, l) => a + l.x, 0) / ls.length, y = ls.reduce((a, l) => a + l.y, 0) / ls.length; return { x: cur.ox + x, y: cur.oy + y, vx: 0, vy: 0 }; }
+      return { x: cur.ox + (h.c + 0.5) * 8, y: cur.oy + (h.r + 0.5) * 16 - 8, vx: h.vx || 0, vy: h.vy || 0 };
+    }
     function clampCam(x, y) {
       const mx = V.w * 0.3, my = V.h * 0.3;
       let x0 = bound.x0 - mx + V.w / 2, x1 = bound.x1 + mx - V.w / 2, y0 = bound.y0 - my + V.h / 2, y1 = bound.y1 + my - V.h / 2;
-      return { x: x0 > x1 ? (bound.x0 + bound.x1) / 2 : clamp(x, x0, x1), y: y0 > y1 ? (bound.y0 + bound.y1) / 2 : clamp(y, y0, y1) };
+      return { x: x0 > x1 ? (bound.x0 + bound.x1) / 2 : clamp(x, x0, x1), y: cur && cur.live && cur.live.round ? y : y0 > y1 ? (bound.y0 + bound.y1) / 2 : clamp(y, y0, y1) };
     }
     let lookAt = null;   // { who, till }: a scene's someone to look at
     function lookPos() {
       if (!lookAt || T > lookAt.till || !cur || !cur.sim) return null;
       const a = cur.sim.st().cast.find((x) => !x.gone && (x.id === lookAt.who || x.who === lookAt.who));
-      return a ? { x: cur.ox + (a.c + 0.5) * 8, y: cur.oy + (a.r + 0.5) * 16 - 16 } : null;
+      if (!a) return null;
+      const p = { x: cur.ox + (a.c + 0.5) * 8, y: cur.oy + (a.r + 0.5) * 16 - 16 }, hp = hero();
+      // (while he can walk the camera is his: it turns to somebody only when both fit in the picture)
+      return FRESH && lookAt.free && (Math.abs(p.x - hp.x) > V.w - 112 || Math.abs(p.y - hp.y) > V.h - 112) ? null : p;
+    }
+    // one voice at a time: what floats over a head is gone when the box opens, and what is said meanwhile waits till it closes
+    let hushed = null;
+    function hush() {
+      if (!FRESH || !talk || !cur || !cur.sim) { hushed = null; return; }
+      const st = cur.sim.st(); if (hushed === null) st.sayings = []; else for (const s of st.sayings) s.till += st.t - hushed; hushed = st.t;
     }
     function speakerAt() {
       if (!talk || !cur || !cur.sim) return null;
       const who = talk.lines[talk.i].who, a = cur.sim.st().cast.find((x) => !x.gone && (x.id === who || x.who === who));
       return a ? { x: cur.ox + (a.c + 0.5) * 8, y: cur.oy + (a.r + 0.5) * 16 - 16 } : null;
     }
+    // `st.whole`: [x0, y0, x1, y1] in the place's px, set each frame by a kind: what has to be wholly in the picture, whoever
+    // the camera follows – and above the talk box
     function camTarget() {
+      const t = camTarget0(), w = mode === 'play' && cur && cur.sim && cur.sim.st().whole; if (!w) return t;
+      const low = talk ? V.h - (boxTop || V.h - 128) + 4 : 30, fit = (v, a, b, lo, hi) => (b - a > hi + lo ? a + lo : clamp(v, b - hi, a + lo));   // (too large for it: then its beginning)
+      return clampCam(fit(t.x, cur.ox + w[0] - 12, cur.ox + w[2] + 12, V.w / 2, V.w / 2), fit(t.y, cur.oy + w[1] - 10, cur.oy + w[3], V.h / 2, V.h / 2 - low));
+    }
+    function camTarget0() {
       const hp = hero();
       if (mode === 'title' || (mode === 'menu' && startT < 0)) {
         const edge = bound.y0; let top = edge - V.h * 0.18;
@@ -438,13 +680,25 @@
         const x = clamp(hp.x + (sp.x - hp.x) * lean, sp.x - mx, sp.x + mx), y = clamp(hp.y + (sp.y - hp.y) * lean, sp.y - bot, sp.y + top);
         return clampCam(x, y);
       }
+      if (live()) return { x: hp.x, y: hp.y, free: true };   // (the look ahead is the spring's own)
       return clampCam(hp.x + clamp(hp.vx * 0.32, -V.w * 0.12, V.w * 0.12), hp.y + clamp(hp.vy * 0.2, -V.h * 0.1, V.h * 0.1));
     }
     // (&smooth: a critically damped spring instead of the ease – it starts from rest, so a new target (a demo's look,
     // Harold turning a corner) begins a glide, not a jump of a fifth of the way in the first frame)
-    const camV = { x: 0, y: 0 };
+    const camV = { x: 0, y: 0 }, spring = { x: 0, y: 0, vx: 0, vy: 0, ax: 0, ay: 0 }, wasAt = { x: 0, y: 0 };
     function moveCam(dt, snap) {
       const t = camTarget();
+      if (live()) {
+        const h = hero();
+        if (snap) Object.assign(spring, clampCam(t.x, t.y), { vx: 0, vy: 0, ax: 0, ay: 0 });
+        else {
+          // how fast he really goes: from where he was a frame ago (a blocked step, the menu open: not at all; a door: a jump)
+          const vx = dt ? (h.x - wasAt.x) / dt : 0, vy = dt ? (h.y - wasAt.y) / dt : 0, ok = t.free && Math.hypot(vx, vy) < 600;
+          spring.exact = !!cur.sim.st().whole; AL.camStep(spring, t.x, t.y, ok ? vx : 0, ok ? vy : 0, dt, t.free ? clampCam : null);
+        }
+        wasAt.x = h.x; wasAt.y = h.y;
+        cam.x = AL.snap(spring.x, h.x, V.k, !t.free || spring.hx); cam.y = AL.snap(spring.y, h.y, V.k, !t.free || spring.hy); return;
+      }
       if (snap) { cam.x = t.x; cam.y = t.y; camV.x = camV.y = 0; return; }
       if (window.WK_SMOOTH) { const w = 4.5; for (const a of ['x', 'y']) { camV[a] += (w * w * (t[a] - cam[a]) - 2 * w * camV[a]) * dt; cam[a] += camV[a] * dt; } return; }
       const k = 1 - Math.exp(-dt * (T - startT < 1.4 ? 2.6 : 7));
@@ -495,12 +749,26 @@
     // when a foot or a ring makes a new patch live: U (the night, the holes, the ground, prints, what stands behind),
     // Fb (what stands in front), Ab (mist, fireflies, leaves). Between, a frame stamps them where the camera is now
     // and draws the play layer, the light and the ui live.
-    const visible = (c) => areas.filter((A) => A.ready && A.ox + (A.E[0] - 24) * 8 < c.x + V.w / 2 + PAD && A.ox + (A.E[2] + 24) * 8 > c.x - V.w / 2 - PAD);
-    const setOff = (X, A, c, pad) => { X.ox = Math.round(((A ? A.ox : 0) - c.x + V.w / 2 + pad) * V.k); X.oy = Math.round(((A ? A.oy : 0) - c.y + V.h / 2 + pad) * V.k); X.reset(); };
+    const visible = (c) => areas.filter((A) => A.ready && together(A, cur) && A.ox + (A.E[0] - 24) * 8 < c.x + V.w / 2 + PAD && A.ox + (A.E[2] + 24) * 8 > c.x - V.w / 2 - PAD
+      && A.oy + (A.E[1] - 12) * 16 < c.y + V.h / 2 + PAD && A.oy + (A.E[3] + 12) * 16 > c.y - V.h / 2 - PAD);
+    // (alive, the camera is on whole pixels, so half a window's odd pixel sits exactly between two: BIAS settles which, for the
+    // canvas and the GPU alike)
+    const BIAS = () => (live() ? 1e-3 : 0), glOff = (v) => (live() ? Math.round(v * V.k + 1e-3) / V.k : v);
+    const setOff = (X, A, c, pad) => { X.ox = Math.round(((A ? A.ox : 0) - c.x + V.w / 2 + pad) * V.k + BIAS()); X.oy = Math.round(((A ? A.oy : 0) - c.y + V.h / 2 + pad) * V.k + BIAS()); X.reset(); };
+    const glOpt = (A) => ({ world: [A.ox, A.oy], off: [glOff(A.ox - (cam.x - V.w / 2)), glOff(A.oy - (cam.y - V.h / 2))], glow: A.sc.grade.glow, dim: hour(A), live: lives(A) });
+    // a place's hour: `lights`: [{ needs: flag, dim: [r, g, b], secs }] – the last one whose flag stands is what every mark is
+    // multiplied by, and it gets there softly; who comes in finds it as it is
+    function hour(A) {
+      const all = A.place.lights; if (!all || !A.sim) return null;
+      const f = A.sim.st().flags, l = all.filter((q) => !q.needs || f[q.needs]).at(-1) || null, D = A.hour, to = l ? l.dim : [1, 1, 1];
+      if (!D || T - D.seen > 0.5 || T < D.seen) A.hour = { l, from: to, to, at: T, secs: 0, seen: T, now: to };
+      else { if (D.l !== l) Object.assign(D, { l, from: D.now, to, at: T, secs: (l && l.secs) ?? 1 }); const k = D.secs ? Math.min(1, (T - D.at) / D.secs) : 1; D.now = D.to.map((v, i) => D.from[i] + (v - D.from[i]) * k * k * (3 - 2 * k)); D.seen = T; }
+      return A.hour.now;
+    }
     const viewOf = (A, c, m = PAD) => [c.x - V.w / 2 - m - A.ox, c.y - V.h / 2 - m - A.oy, c.x + V.w / 2 + m - A.ox, c.y + V.h / 2 + m - A.oy];
     function ringsFor(N) {
       const out = [];
-      for (const A of areas) if (A.S && Math.abs(A.slot - N.slot) <= 1) for (const R of A.S.rings) out.push({ x: R.x + A.ox - N.ox, y: R.y, t0: R.t0 - A.sim.t + T, reach: R.reach, speed: R.speed });
+      for (const A of areas) if (A.S && apart(A, N) <= 1) for (const R of A.S.rings) out.push({ x: R.x + A.ox - N.ox, y: R.y + A.oy - N.oy, t0: R.t0 - A.sim.t + T, reach: R.reach, speed: R.speed });
       return out;
     }
     const clearX = (X) => { X.g.setTransform(1, 0, 0, 1, 0, 0); X.g.clearRect(0, 0, X.canvas.width, X.canvas.height); };
@@ -512,13 +780,14 @@
     let farCv = null;
     function farPage(X, f) {
       // drawn at the view's scale, and again when it changes (a zoom, another screen) so it never draws blurry
-      if (!farCv || farCv.k !== V.k) { farCv = new Map(); farCv.k = V.k; }
+      const GT = GRA(cur).T;
+      if (!farCv || farCv.k !== V.k || farCv.T !== GT) { farCv = new Map(); farCv.k = V.k; farCv.T = GT; }
       let cv = farCv.get(f);
       if (!cv) {
         const [, , cw, rw, lines] = f, d = V.k; cv = document.createElement('canvas'); cv.width = Math.ceil(cw * 6 * d) + 12; cv.height = Math.ceil(rw * 12 * d) + 12;
         const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0);
-        for (let j = 0; j <= rw; j++) for (let i = 0; i <= cw; i++) { const ex = i === 0 || i === cw, ey = j === 0 || j === rw, ch = ex && ey ? '+' : ey ? '-' : ex ? '|' : ''; if (ch) X.looseOn(g, (i + 0.5) * 6, (j + 0.5) * 12, ch, L.mix('ink', 'tealUp', 0.42), 0, 12, d); }
-        lines.forEach((s, j) => { for (let i = 0; i < s.length && i < cw - 3; i++) if (s[i] !== ' ') X.looseOn(g, (i + 2.5) * 6, (j * 2 + 2.5) * 12, s[i], L.mix('ocean', 'tealUp', 0.35), 0, 12, d); });
+        for (let j = 0; j <= rw; j++) for (let i = 0; i <= cw; i++) { const ex = i === 0 || i === cw, ey = j === 0 || j === rw, ch = ex && ey ? '+' : ey ? '-' : ex ? '|' : ''; if (ch) X.looseOn(g, (i + 0.5) * 6, (j + 0.5) * 12, ch, GT.far[1], 0, 12, d); }
+        lines.forEach((s, j) => { for (let i = 0; i < s.length && i < cw - 3; i++) if (s[i] !== ' ') X.looseOn(g, (i + 2.5) * 6, (j * 2 + 2.5) * 12, s[i], GT.far[2], 0, 12, d); });
         cv.w = cv.width / d; cv.h = cv.height / d; farCv.set(f, cv);
       }
       X.g.drawImage(cv, f[0], f[1], cv.w, cv.h);
@@ -529,14 +798,14 @@
       const inside = bound.x0 + 20 < x0 && bound.x1 - 20 > x1 && bound.y0 + 28 < y0 && bound.y1 - 28 > y1;
       if (inside) return;
       g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.rect(bound.x0 + 20, bound.y0 + 28, bound.x1 - bound.x0 - 40, bound.y1 - bound.y0 - 56); g.clip('evenodd');
-      const st = Math.floor(T * 3), sx = c.x * 0.5, sy = c.y * 0.5;
+      const st = Math.floor(T * 3), sx = c.x * 0.5, sy = c.y * 0.5, GT = GRA(cur).T, STAR = GT.deep;
       for (let j = Math.floor((y0 - sy) / 24); j <= Math.ceil((y1 - sy) / 24); j++) for (let i = Math.floor((x0 - sx) / 24); i <= Math.ceil((x1 - sx) / 24); i++) {
         const h = hash(i, j, 7); if (h > 0.07) continue;
         const u = hash(i, j, 8), tw = (st + Math.floor(u * 12)) % 12 === 0;
         X.loose(Math.round(i * 24 + u * 24 + sx), Math.round(j * 24 + hash(j, i, 9) * 24 + sy), tw ? '+' : h < 0.012 ? '*' : '.', STAR[1 + Math.floor(u * 3.99) + (tw ? 1 : 0)] || STAR[4], 0, 12);
       }
       for (const f of FAR) if (f[0] < x1 && f[0] + f[2] * 6 > x0 && f[1] < y1 && f[1] + f[3] * 12 > y0) farPage(X, f);
-      X.loose(150, -204, 'O', P.beige, 0, 64); X.loose(142, -210, '.', P.beigeDim, 0, 24); X.loose(157, -198, '.', P.beigeDim, 0, 20);
+      X.loose(150, -204, 'O', GT.moonC[0], 0, 64); X.loose(142, -210, '.', GT.moonC[1], 0, 24); X.loose(157, -198, '.', GT.moonC[1], 0, 20);
       g.restore(); X.reset();
     }
     function deep(X, A, v) {
@@ -547,7 +816,7 @@
       g.restore(); X.reset();
     }
     function prints(X, A) {
-      const g = X.g;
+      const g = X.g, SOIL = GRA(A).T.T5.soil;
       A.prints = A.prints.filter((p) => T - p.t < 45);
       for (const p of A.prints) {
         const age = T - p.t, col = age < 22 ? SOIL[3] : age < 34 ? SOIL[2] : SOIL[1], x = Math.round(p.x), y = Math.round(p.y);
@@ -559,6 +828,8 @@
     }
     // leaves come loose in a gust, spin down and lie a while (each tree a few, by the wind at its crown)
     function leaves(X, A) {
+      const LEAF = GRA(A).T.fall;
+      if (lives(A)) { if (A === cur) for (const l of FALL) X.loose(l.x - A.ox, l.y - A.oy - l.z, l.z > 0 ? ",'`~"[l.k % 4] : ',', l.z > 0 ? LEAF[l.k % 2] : LEAF[2], l.a, 12); return; }
       for (const tr of A.trees) for (let k = 0; k < 4; k++) {
         const per = 5 + hash(tr.seed, k, 1) * 4, ph = hash(tr.seed, k, 2) * per, n = Math.floor((T + ph) / per), t0 = n * per - ph, a = T - t0;
         if (a > 5.5) continue;
@@ -570,7 +841,7 @@
     }
     // U: the night, the holes, the ground and its prints · Um: what stands behind · Fb: what stands in front · Ab: the air
     function renderU(c) {
-      U.cam = { x: c.x, y: c.y }; U.clear();
+      U.cam = { x: c.x, y: c.y }; U.clear(GRA(cur).dark);
       night(U, c);
       let miss = 0;
       for (const A of visible(c)) {
@@ -589,11 +860,11 @@
         const c = X.cam, g = X.g;
         for (const [A, x0, y0, x1, y1] of rects) {
           setOff(X, A, c, PAD); g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, y1 - y0); g.clip();
-          if (isU) { g.fillStyle = P.ink; g.fillRect(x0, y0, x1 - x0, y1 - y0); }
+          if (isU) { g.fillStyle = GRA(cur).dark; g.fillRect(x0, y0, x1 - x0, y1 - y0); }
           else g.clearRect(x0, y0, x1 - x0, y1 - y0);
           for (const N of visible(c)) {
             const cv = isU ? N.sc.G : N.sc.F; if (!cv) continue;
-            setOff(X, N, c, PAD); const dx = A.ox - N.ox, v = [x0 + dx, y0, x1 + dx, y1];
+            setOff(X, N, c, PAD); const dx = A.ox - N.ox, dy = A.oy - N.oy, v = [x0 + dx, y0 + dy, x1 + dx, y1 + dy];
             if (isU) deep(X, N, v);
             cv.drawTiles(X, T, { view: v, rings: ringsFor(N) });
             if (isU) { X.reset(); prints(X, N); }
@@ -626,13 +897,15 @@
     // the GPU path: the ground, what stands behind and what stands in front are drawn every frame, every mark where the
     // wind and the feet put it now; U (the night, the holes, the water) still steps twelve times a second underneath
     function renderU0(c) {
-      U.cam = { x: c.x, y: c.y }; U.clear(); night(U, c);
+      U.cam = { x: c.x, y: c.y }; U.clear(GRA(cur).dark); night(U, c);
       for (const A of visible(c)) { setOff(U, A, c, PAD); const v = viewOf(A, c); deep(U, A, v); A.sc.G.drawLive(U, T, { view: v, rings: ringsFor(A) }); }
     }
     // the lights the GPU marks are lit by: every lamp in view (a slow flicker) and the lighthouse's lantern and beam,
     // stepped six times a second like the beam's own dashes (lib/layers.js beam)
     function lightsNow(vis) {
       const out = []; let beam = null;
+      // small lights a place moves itself, each frame: st.lamps = [{ x, y, rad, k }], in its own px (first: eight are all there are)
+      for (const A of vis) if (A.sim) for (const q of A.sim.st().lamps || []) out.push([A.ox + q.x, A.oy + q.y, q.rad || 120, q.k ?? 1]);
       // a word that became a light (LAMP, POST) lights the marks round it too, once it has stood up
       for (const A of vis) if (A.S) for (const b of A.S.becomes || []) {
         const d = PL.bookOf(b.text), gl = d && d.glow && b.age > 0.6 && d.glow(b.text.length); if (!gl) continue;
@@ -640,7 +913,9 @@
         out.push([A.ox + (b.at[0] + gl.at[0] + 0.5) * 8, A.oy + (b.at[1] + gl.at[1] + 0.5) * 16, gl.rad, up * (0.94 + 0.06 * Math.sin(T * 6 + b.at[0]))]);
       }
       for (const A of vis) for (const th of A.place.things || []) {
-        if (th.thing === 'lamp') { const fl = 0.92 + 0.08 * Math.sin(T * 7 + th.foot[0]) * Math.sin(T * 2.3); out.push([A.ox + (th.foot[0] + 0.5) * 8, A.oy + (th.foot[1] - 2) * 16, th.rad || 230, fl]); }
+        // (a page's light is stronger or weaker, or none – the canyon's screen light has no pools; the bazaar's lamps blink)
+        const lk = GRA(A).lit, on = lk.blink && Math.floor(T * 2.5) % 2 ? 0.15 : 1;
+        if (th.thing === 'lamp') { if (!lk.glow) continue; const fl = 0.92 + 0.08 * Math.sin(T * 7 + th.foot[0]) * Math.sin(T * 2.3); out.push([A.ox + (th.foot[0] + 0.5) * 8, A.oy + (th.foot[1] - 2) * 16, (th.rad || 230) * lk.rad, lk.glow === 1 && on === 1 ? fl : fl * lk.glow * on]); }
         else if (th.thing === 'lighthouse') {
           const cx = A.ox + (th.foot[0] + 0.5) * 8, o = A.oy + (th.foot[1] + 1) * 16 - 284, st = Math.floor(A.sim ? A.sim.t * 6 : T * 6);
           out.push([cx, o + 92, 150, 0.9]);
@@ -677,7 +952,7 @@
           if (RF.width < dw + 8) RF.width = dw + 8; if (RF.height < dh) RF.height = dh;
           rfg.globalCompositeOperation = 'copy'; rfg.drawImage(Wm.canvas, dx - 4, dy - dh, dw + 8, dh, 0, 0, dw + 8, dh);
           rfg.globalCompositeOperation = 'multiply'; rfg.drawImage(RF, 0, 0, dw + 8, dh, 0, 0, dw + 8, dh);   // squared: the dim grass falls away, the lamp and Harold stay
-          rfg.fillStyle = REFL; rfg.fillRect(0, 0, dw + 8, dh);
+          rfg.fillStyle = GRA(A).T.refl; rfg.fillRect(0, 0, dw + 8, dh);
           g.globalCompositeOperation = 'lighter';
           for (let j = 0, b = 0; j < dh; j += hb, b++) {
             const h = Math.min(hb, dh - j), u = j / dh;
@@ -693,7 +968,6 @@
       }
       g.restore(); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
     }
-    const REFL = L.mix('tealHi', 'beige', 0.25);
     // ── wading: in the water Harold's feet make rings that spread over it, a splash going in, and a waterline at his legs
     const WADE = { rings: [], wet: false, last: -9, drops: [] };
     function wetAt(A, x, y) { const F = A && A.sc && A.sc.G.fields(); if (!F) return false; const c = Math.floor((x - F.ox) / F.cw), r = Math.floor((y - F.oy) / F.ch); return c >= 0 && r >= 0 && c < F.cols && r < F.rows && !!F.wet[r * F.cols + c]; }
@@ -705,13 +979,13 @@
       WADE.wet = wet;
     }
     function wadeDraw() {
-      const RC = [P.tealHi, L.mix('tealHi', 'tealUp', 0.5), P.tealUp];
+      const RC = GRA(cur).T.wade;
       if (WADE.wet) {
         // the waterline: Harold stands in it to the knees (drawn first, so the rings spread over it)
-        const h = hero(), x = Math.round(h.x), y = Math.round(h.y + 13), sh = Math.floor(T * 6) % 2;
+        const h = hero(), at = (v) => (live() ? AL.px(v, V.k) : Math.round(v)), x = at(h.x), y = at(h.y + 13), sh = Math.floor(T * 6) % 2;
         setOff(Wm, null, cam, 0);
-        Wm.g.fillStyle = L.mix('ink', 'ocean', 0.75); Wm.g.fillRect(x - 14, y - 3, 28, 8);
-        for (let i = -1; i <= 1; i++) Wm.loose(x + i * 8, y + (i + sh) % 2, i === sh - 1 ? '=' : '~', P.tealHi, 0, 12);
+        Wm.g.fillStyle = RC[3]; Wm.g.fillRect(x - 14, y - 3, 28, 8);
+        for (let i = -1; i <= 1; i++) Wm.loose(x + i * 8, y + (i + sh) % 2, i === sh - 1 ? '=' : '~', RC[0], 0, 12);
       }
       WADE.rings = WADE.rings.filter((R) => T - R.t0 < 1.3 && R.A.sc);
       for (const R of WADE.rings) {
@@ -721,15 +995,35 @@
       }
       WADE.drops = WADE.drops.filter((d) => T - d.t0 < 0.55);
       setOff(Wm, null, cam, 0);
-      for (const d of WADE.drops) { const a = T - d.t0, z = Math.max(0, d.vz * a - 300 * a * a); Wm.loose(Math.round(d.x + d.vx * a), Math.round(d.y - z), z > 8 ? "'" : '.', P.tealHi, 0, 12); }
+      for (const d of WADE.drops) { const a = T - d.t0, z = Math.max(0, d.vz * a - 300 * a * a); Wm.loose(Math.round(d.x + d.vx * a), Math.round(d.y - z), z > 8 ? "'" : '.', RC[0], 0, 12); }
     }
     let LIT = { out: [], beam: null };
     function glLayer(L, vis) {
       GLR.begin(Wm.canvas.width, Wm.canvas.height, V.w, V.h, T, LIT.out, LIT.beam);
       let n = 0;
-      for (const A of vis) { const h = A.glh && A.glh[L]; if (!h) continue; n += GLR.draw(h, A.sc[L], { world: [A.ox, A.oy], off: [A.ox - (cam.x - V.w / 2), A.oy - (cam.y - V.h / 2)], rings: ringsFor(A), view: viewOf(A, cam, 64) }); }
+      for (const A of vis) { const h = A.glh && A.glh[L]; if (!h) continue; n += GLR.draw(h, A.sc[L], { ...glOpt(A), rings: ringsFor(A), view: viewOf(A, cam, 64) }); }
       if (n) { const g = Wm.g; g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(GLR.canvas, 0, 0); Wm.reset(); }
       return n;
+    }
+    // who stands behind leaves is seen whole, and the leaves have no hole: right after they are drawn (they are still on the GPU's
+    // canvas) everybody is painted again exactly where a leaf lies, on a sheet of its own. In the gaps between leaves he is
+    // there already, so nothing jumps when he goes in or comes out
+    let sheet = null, mask = null;
+    function onLeaves(list) {
+      const W0 = Wm.canvas.width, H0 = Wm.canvas.height, g = Wm.g;
+      for (const { A, p } of list) {
+        const x = clamp(Math.floor((p.box[0] + A.ox - cam.x + V.w / 2) * V.k), 0, W0), y = clamp(Math.floor((p.box[1] + A.oy - cam.y + V.h / 2) * V.k), 0, H0), w = Math.min(W0 - x, Math.ceil(p.box[2] * V.k)), h = Math.min(H0 - y, Math.ceil(p.box[3] * V.k));
+        if (w <= 0 || h <= 0) continue;
+        if (!sheet) sheet = Webkeeper.screen(document.createElement('canvas'), { cell: 16, w: V.w, h: V.h, dpr: V.k, fixed: true });
+        if (sheet.canvas.width !== W0 || sheet.canvas.height !== H0 || sheet.dpr !== Wm.dpr) sheet.resize(V.w, V.h, V.k);
+        const s = sheet.g; s.setTransform(1, 0, 0, 1, 0, 0); s.clearRect(x, y, w, h); setOff(sheet, A, cam, 0); p.f(sheet);
+        // (where a leaf's edge is soft he covers all of it, or it shone through him as a grey ghost: laid over itself, half a leaf counts as one)
+        if (!mask) mask = document.createElement('canvas'); if (mask.width < w) mask.width = w; if (mask.height < h) mask.height = h;
+        const m = mask.getContext('2d'); m.globalCompositeOperation = 'copy'; m.drawImage(GLR.canvas, x, y, w, h, 0, 0, w, h); m.globalCompositeOperation = 'source-over'; for (let k = 0; k < 3; k++) m.drawImage(mask, 0, 0, w, h, 0, 0, w, h);
+        s.setTransform(1, 0, 0, 1, 0, 0); s.save(); s.beginPath(); s.rect(x, y, w, h); s.clip(); s.globalCompositeOperation = 'destination-in'; s.drawImage(mask, 0, 0, w, h, x, y, w, h); s.restore();
+        g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(sheet.canvas, x, y, w, h, x, y, w, h);
+      }
+      Wm.reset();
     }
     function renderGL(sync) {
       // the sky, the water and the ground's live parts are drawn every frame (they stepped at 12 a second, which read
@@ -739,33 +1033,35 @@
       let t0 = performance.now();
       const on = (k) => !OFF.has(k) && !G.off.has(k);
       LIT = on('light') ? lightsNow(vis) : { out: [], beam: null };
+      if (live()) GLR.field(FL); for (const A of vis) if (A.S) A.S.alive = lives(A);
       if (sync || forceU || !U.cam || Math.max(Math.abs(U.cam.x - cam.x), Math.abs(U.cam.y - cam.y)) > PAD * 0.75 || step !== lastStep) { renderU0(cam); lastStep = step; forceU = false; }
       if (on('sky')) stamp(U); else Wm.clear();
       t0 = tk('night+water', t0);
       let n = on('ground') ? glLayer('G', vis) : 0;
-      for (const A of vis) { setOff(Wm, A, cam, 0); prints(Wm, A); }
+      for (const A of vis) { setOff(Wm, A, cam, 0); if (A.live && on('ground')) A.live.ground(Wm, viewOf(A, cam, 16)); prints(Wm, A); }
       if (on('behind')) n += glLayer('M', vis);
       t0 = tk('ground+behind', t0);
       if (on('play')) {
         const its = [];
         for (const A of vis) if (A.S) for (const it of L.playItems(Wm, A.sc, A.S, A.sim.t)) its.push({ feet: it.feet + A.oy, A, f: it.f });
+        for (const A of vis) if (A.live) for (const it of A.live.items()) its.push({ feet: it.feet + A.oy, A, f: () => it.f(Wm) });
         its.sort((a, b) => a.feet - b.feet);
         for (const it of its) { setOff(Wm, it.A, cam, 0); it.f(); }
-        for (const A of vis) if (A.S) { setOff(Wm, A, cam, 0); L.sayings(Wm, A.S); }
+        if (!FRESH) for (const A of vis) if (A.S) { setOff(Wm, A, cam, 0); L.sayings(Wm, A.S); }
       }
       if (on('water')) reflect(vis);
       t0 = tk('play', t0);
       if (on('front')) {
-        g.save(); g.setTransform(V.k, 0, 0, V.k, Math.round((V.w / 2 - cam.x) * V.k), Math.round((V.h / 2 - cam.y) * V.k)); g.beginPath();
-        g.rect(cam.x - V.w, cam.y - V.h, V.w * 2, V.h * 2);
-        for (const A of vis) if (A.S) for (const [c, r] of L.revealCells(A.S)) g.rect(A.ox + c * 8, A.oy + r * 16, 8, 16);
-        g.clip('evenodd'); n += glLayer('F', vis); g.restore();
+        n += glLayer('F', vis);
+        onLeaves(vis.flatMap((A) => (A.S && A.sc.F ? L.folk(A.S, A.sim.t).map((p) => ({ A, p })) : [])).sort((a, b) => a.p.feet + a.A.oy - b.p.feet - b.A.oy));
       }
       if (on('air')) for (const A of vis) { setOff(Wm, A, cam, 0); A.sc.G.drawAir(Wm, T); if (A.sc.M) A.sc.M.drawAir(Wm, T); Wm.reset(); L.fireflies(Wm, A.sc, T); leaves(Wm, A); }
       t0 = tk('front+air', t0);
       if (on('light')) for (const A of vis) if (A.S) { setOff(Wm, A, cam, 0); L.light(Wm, A.sc, A.S, A.sim.t); }
       if (on('water')) { wade(); wadeDraw(); }
-      if (on('ui')) ui();
+      // (what is said comes last: no grass, no quack's circle runs through the words)
+      if (FRESH && on('play') && !talk) for (const A of vis) if (A.S) { setOff(Wm, A, cam, 0); L.sayings(Wm, A.S); }
+      if (on('ui') && !back.on) ui();
       tk('light+ui', t0); PT.n = (PT.n || 0) + 1;
       stats.marks = n; stats.miss = 0;
     }
@@ -809,7 +1105,12 @@
     const inkText = (c, r, s, col, italic) => { Wm.ink(c - 1, r, s.length + 2, 1); if (italic) Wm.textI(c, r, s, col); else Wm.text(c, r, s, col); };
     // a prompt names the button for the hand last used: the keys' own names, or the A and B of a pad or the touch rings
     const keyed = (s) => s.replace(/\{A\}/g, hand === 'keys' ? 'space' : 'A').replace(/\{B\}/g, hand === 'keys' ? 'shift' : 'B').replace(/\{undo\}/g, hand === 'keys' ? 'z' : 'B');
-    const centre = (r, s, col, italic) => { s = keyed(s); inkText(Math.round(V.w / 16 - s.length / 2), r, s, col, italic); };
+    const centre = (r, s, col, italic) => {
+      s = keyed(s); const most = Math.floor(V.w / 8) - 2, rows = [];
+      // (seen from near on a phone a hint is wider than the picture: it takes a second row, above)
+      if (nearBox()) while (s.length > most && s.lastIndexOf(' ', most) > 0) { const k = s.lastIndexOf(' ', most); rows.push(s.slice(0, k)); s = s.slice(k + 1); }
+      rows.push(s); rows.forEach((x, k) => inkText(Math.round(V.w / 16 - x.length / 2), r - rows.length + 1 + k, x, col, italic));
+    };
     // ── where to go, as Voyager's course line ("course: the ribcage ↖"): the area's next thing – a word to spell where it
     // belongs, then the way on (a door, an edge; Bug, while he has what the way on needs). Shown top left with an arrow
     // in eight steps from Harold, and at the view's edge when it's off screen.
@@ -823,8 +1124,9 @@
     //   { enter: box } (he walks into it) · { flag: f } (a word became f, or a scene set it) · { quacks: n }
     //   (needs / unless: a flag) – and play step by step:
     //   say (the box at the bottom; A goes on) · bubble (a line over a head) · wait (s) · do (an event for the room,
-    //   lib/room.js fire) · think (Harold's mind: words in the dark) · hint · set (a flag) · sound · title (a title card).
-    //   While one plays Harold stands still, unless the scene is `free`.
+    //   lib/room.js fire) · think (Harold's mind: words in the dark) · hint · set (a flag) · sound · title (a title card) ·
+    //   grade (the area painted in another page's colours: lab 7). While one plays Harold stands still, unless the scene
+    //   is `free`; `once: false` plays again at every press.
     let scene = null, card = null, thinkW = null, arrived = null;
     // a scene's press: cells, or a thing's id (the couch's remote) – a few cells round where that thing stands in this
     // layout, so an upright couch moves it with the thing
@@ -863,12 +1165,13 @@
         if (step.say) { talk = { lines: [{ who: step.say, name: step.name, text: step.text, means: step.means }], i: 0, t0: T, scene: true }; line(); next(); return; }
         if (step.wait != null) { if (T - S2.t0 >= step.wait) { next(); continue; } return; }
         if (step.bubble) A.sim.say(step.text, step.bubble, step.for || 2.2);
-        if (step.do) { A.sim.fire(step.do); if (step.do.who && /^(appear|dance|walk|poof|blush|show)$/.test(step.do.do)) lookAt = { who: step.do.who, till: T + Math.min(step.do.for || 3, 4.5) }; }
+        if (step.do) { A.sim.fire(step.do); if (step.do.who && /^(appear|dance|walk|poof|blush|show)$/.test(step.do.do)) lookAt = { free: !!S2.def.free, who: step.do.who, till: T + Math.min(step.do.for || 3, 4.5) }; }
         if (step.think) thinkW = { A, words: step.think };
         if (step.hint) hint(step.hint, step.for || 3);
         if (step.set) A.sim.st().flags[step.set] = true;
         if (step.sound && window.WK_SOUND && WK_SOUND[step.sound]) WK_SOUND[step.sound]();
         if (step.title) card = { lines: step.title, voice: step.voice, t0: T };
+        if (step.grade) regrade(A, step.grade);
         next();
       }
     }
@@ -879,7 +1182,7 @@
       if (!ws.length || !cur) return;
       const sx = (x) => x - cam.x + V.w / 2, sy = (y) => y - cam.y + V.h / 2;
       const top = sy(cur.oy + cur.E[1] * 16), bot = sy(cur.oy + cur.E[3] * 16), left = sx(cur.ox + cur.E[0] * 8), right = sx(cur.ox + cur.E[2] * 8);
-      const word = (w, x, y, k) => { for (let i = 0; i < w.length; i++) if (w[i] !== ' ') Wm.loose(Math.round(x + i * 8), Math.round(y), w[i], k % 2 ? P.beigeDim : P.tealHi, 0, 16); };
+      const TH = GRA(cur).T.think, word = (w, x, y, k) => { for (let i = 0; i < w.length; i++) if (w[i] !== ' ') Wm.loose(Math.round(x + i * 8), Math.round(y), w[i], TH[k % 2 ? 0 : 1], 0, 16); };
       // each word has its own place across the view and sways there slowly, so a narrow screen shows them all too
       const sway = (w, k) => { const wpx = w.length * 8, room = Math.max(0, V.w - wpx - 24); return 12 + room * hash(k, 6, 19) + Math.sin(T * 0.35 + k * 2.1) * Math.min(14, room / 6); };
       // below the page, or else above it: rows of words, the first row nearest the edge
@@ -911,6 +1214,7 @@
     function talker() {
       if (!cur || !cur.sim) return null;
       const st = cur.sim.st(), h = st.h; if (st.as !== 'harold' || h.gone) return null;
+      if (cur.place.quiet && !st.quacks) return null;   // (there his first A is a quack, whoever sits beside him)
       // the nearest one with lines, within reach (two can stand close: the unis either side of Malifex)
       let best = null, bd = 8;
       for (const a of st.cast) {
@@ -954,12 +1258,13 @@
       if (press && !chasing()) { const t = talker(); if (t) { openTalk(t); return still; } }
       return inp;
     }
+    let boxTop = 0;   // where the talk box begins, in the picture's px
     function talkBox(rows, cols, last = rows) {
-      const w = Math.min(cols - 4, 64), c0 = Math.round(cols / 2 - w / 2), lift = window.WK_HOST && WK_HOST.hosted() ? 2 : 0, r1 = Math.min(rows - 2 - lift, last), r0 = r1 - 5;
+      const w = Math.min(cols - 4, 64), c0 = Math.round(cols / 2 - w / 2), lift = window.WK_HOST && WK_HOST.hosted() ? 2 : 0, r1 = Math.min(rows - 2 - lift, last), r0 = r1 - 5; boxTop = r0 * 16;
       const l = talk.lines[talk.i], n = shown(), wrap = (txt) => { const out = []; let ln = ''; for (const wd of txt.split(' ')) { if ((ln + ' ' + wd).trim().length > w - 4) { out.push(ln); ln = wd; } else ln = (ln + ' ' + wd).trim(); } if (ln) out.push(ln); return out; };
       Wm.ink(c0, r0, w + 1, r1 - r0 + 1); Wm.box(c0, r0, c0 + w, r1, P.beigeDim);
       const name = l.name || l.who;
-      Wm.text(c0 + 2, r0, ' ' + name + ' ', l.who === 'mishka' ? P.brown : l.who === 'harold' ? P.yellow : P.beige);
+      Wm.text(c0 + 2, r0, ' ' + name + ' ', L.nameCol(l.who, l.name));
       // ' / ' breaks a line (Mishka's songs); four lines fit, and a longer one (a song on a narrow phone) goes on over
       // pages, A turning each – nothing is cut off
       const rowsOf = [...l.text.split(' / ').flatMap(wrap).map((t) => ({ t })), ...(l.means ? wrap(l.means).map((t) => ({ t, dim: true })) : [])];
@@ -971,6 +1276,7 @@
     const chasing = () => { const g = goal(); return !!g && g.what === 'quack ahead of bug'; };
     function goal() {
       if (!cur || !cur.S) return null;
+      if (cur.place.quiet) return null;   // (a place that shows by itself what there is to do)
       const p = cur.place, fl = cur.S.flags || {}, at = (c, r, what) => ({ x: cur.ox + (c + 0.5) * 8, y: cur.oy + (r + 0.5) * 16, what });
       for (const s of p.solve || []) { const tx = !s.optional && PL.solveText(p, s); if (tx && !fl[tx.toLowerCase()]) { const n = tx.length / 2 - 0.5; return { ...at(s.at[0] + (s.dir === 'col' ? 0 : n), s.at[1] + (s.dir === 'col' ? n : 0), 'spell ' + tx), say: 'where ' + tx + ' wants spelling' }; } }
       // a scene waiting for a press that's the area's next thing (the couch's TV: start the countdown)
@@ -1006,7 +1312,7 @@
         centre(r0 + i * step, s, on ? (it === 'start' ? P.phosphor : P.beige) : P.beigeDim);
         hits.push({ i, y0: (r0 + i * step - (step - 1) * 0.6) * 16, y1: (r0 + i * step + 1 + (step - 1) * 0.6) * 16 });
       });
-      if (showControls) CONTROLS.forEach((s, j) => centre(r0 + list.length * step + 1 + j, s, P.tealHi));
+      if (showControls) controls(cur && cur.place).map((x) => (cfg.lab ? x.replace('esc · start · [=]: the menu', 'p · start · [=]: the menu · esc: the list') : x)).forEach((s, j) => centre(r0 + list.length * step + 1 + j, s, P.tealHi));
     }
     function ui() {
       const g = Wm.g; Wm.ox = 0; Wm.oy = 0; Wm.reset();
@@ -1038,7 +1344,7 @@
         if (visitors) centre(r0 + h - 1, 'you are visitor ' + String(visitors).padStart(6, '0'), P.tealUp);
       }
       if (mode === 'play') {
-        const hs = (cur && cur.S && cur.S.hint) || (hintW && hintW.till > T ? hintW.text : null);
+        const hs = (cur && cur.S && cur.S.hint) || (hintW && hintW.till > T ? hintW.text : firstHint());
         // one band along the bottom for the hint row or the talk box: on the couch above Voyager's controls bar, on touch
         // above the A and B rings; Harold's thoughts keep out of it
         const ringRow = touchUI ? (() => { const P2 = pads(); return Math.floor((Math.min(P2.A[1], P2.B[1]) - P2.r) / 16) - 1; })() : rows;
@@ -1049,6 +1355,11 @@
         else { const t = chasing() ? null : talker(), ps = pressSpot(); if (ps) centre(hr, '{A}: ' + (ps.label || 'look'), P.beige); else if (t) centre(hr, '{A}: talk to ' + (t.def.id || t.def.who), P.beige); }
         if (nameW && nameW.till > T) inkText(1, 0, nameW.text, P.beigeDim);
         if (cur && cur.S && cur.S.as === 'malifex') inkText(1, 1, 'as malifex', P.phosphor);
+        // a room that shows a page's colours (lab 7) says which page, and the screenshot it has to pass
+        if (cur && cur.sc && cur.place.grades) {
+          const gd = cur.sc.grade, s2 = cur.regrade ? 'painting it as ' + B.grade(cur.regrade.name).page + '...' : 'colours: ' + gd.page + (/^\d+$/.test(gd.chapter || '') ? ', chapter ' + gd.chapter : '') + ' – ' + gd.test;
+          inkText(Math.max(1, Math.round(cols / 2 - s2.length / 2)), 1, s2, P.beige);
+        }
         course(cur && cur.S && cur.S.as === 'malifex' ? 2 : nameW && nameW.till > T ? 1 : 0);
         if (touchUI) {
           if (stick) { Wm.loose(stick.x0, stick.y0, 'O', P.tealUp, 0, 48); Wm.loose(stick.x, stick.y, 'o', P.beige, 0, 24); }
@@ -1068,7 +1379,7 @@
     // an area three or more behind is let go (its marks, its tiles), so the heap stays the size of the view's neighbourhood;
     // it is built again if Harold walks back
     function unload() {
-      for (const A of areas) if (A.ready && Math.abs(A.slot - cur.slot) > 2 && A.i !== wantArea && !SHOT) {
+      for (const A of areas) if (A.ready && apart(A, cur) > 2 && A.i !== wantArea && !SHOT) {
         if (A.met) A.mem = memOf(A);   // what happened here stays: lib/room.js snapshot()
         for (const cv of A.sc.layers()) cv.free();
         if (A.glh) { for (const h of Object.values(A.glh)) GLR.free(h); A.glh = null; }
@@ -1078,9 +1389,11 @@
     function bake(deadline) {
       unload();
       // the areas round Harold, and the one a save is waiting to carry on in
-      const want = areas.filter((A) => !A.ready && (Math.abs(A.slot - cur.slot) <= 2 || A.i === wantArea)).sort((a, b) => (b.i === wantArea) - (a.i === wantArea) || Math.abs(a.slot - cur.slot) - Math.abs(b.slot - cur.slot));
+      // (a place behind a door only once somebody plays where its door is)
+      const want = areas.filter((A) => !A.ready && ((A.from && !together(A, cur) ? mode === 'play' && cur.name === A.from && FL && !A.house : apart(A, cur) <= 2) || A.i === wantArea)).sort((a, b) => (b.i === wantArea) - (a.i === wantArea) || apart(a, cur) - apart(b, cur));
       for (const A of visible(cam)) for (const cv of A.sc.layers()) if (cv.bare(viewOf(A, cam))) cv.bakeSome(Wm, Math.min(deadline, performance.now() + budget * 0.5), viewOf(A, cam), T, 0);
-      for (const A of want) { runJob(A, Math.min(deadline, performance.now() + budget * (A.slot === cur.slot + 1 || A.i === wantArea ? 0.8 : 0.5))); if (performance.now() >= deadline) return; }
+      for (const A of want) { runJob(A, Math.min(deadline, performance.now() + budget * ((A.slot === cur.slot + 1 && A.row === cur.row) || A.i === wantArea ? 0.8 : 0.5))); if (performance.now() >= deadline) return; }
+      for (const A of areas) if (A.regrade && !runRegrade(A, deadline)) return;
       for (const A of visible(cam)) for (const cv of A.sc.layers()) if (cv.bakeSome(Wm, deadline, viewOf(A, cam), T)) return;
     }
     // loading: plain ink (the title's own words come with the title); an error is said
@@ -1090,36 +1403,46 @@
       if (!loaded || !fontOk()) { loading(); return; }
       B.MEM.frame++;
       const b0 = performance.now();
+      if (veil && mode === 'menu') mode = 'play';   // (no menu in the dark of a door: it takes less than a second)
       if (!ready) {
         runJob(areas[0], performance.now() + 30);
         if (!areas[0].ready) { loading(); return; }
+        // (straight: [c, r] in the first area, or [c, r, name] behind one of its doors)
+        const first = (cfg.straight && cfg.straight[2] && areas.find((A) => A.name === cfg.straight[2])) || areas[0];
+        if (!first.ready) { runJob(first, performance.now() + 30); if (!first.ready) { loading(); return; } }
         moveCam(0, true); render(true); ready = true; window.__wkReady = true;
+        if (cfg.straight) { G.put(first.i, cfg.straight[0], cfg.straight[1]); if (FRESH) arrived = cur; cur.sim.st().h.flip = true; hint('{A}: quack', 5); }
         if (!(window.WK_HOST && WK_HOST.hosted())) soundPref();
         // reloaded while playing on its own page: straight back in, as PLAY would (no title to press through)
         if (wasPlaying && !SHOT && mode === 'title') choose(0);
       }
       if (mode === 'play' || mode === 'lift') {
-        if (mode === 'play' && !SHOT && !cfg.bench && !saidPlaying) { saidPlaying = true; playing(true); }
+        if (mode === 'play' && !SHOT && !cfg.bench && !cfg.straight && !saidPlaying) { saidPlaying = true; playing(true); }
         // PLAY on the title carries on from this device's save, once its area is built
         // a new night (no save) starts on the couch, the prologue, once it's built (it's built while the title shows)
         if (resume) {
+          // (from the title's far view into the night: through the dark, like any other change of nearness)
+          const into = (go) => { const now = () => { resume = false; wantArea = -1; go(); }; if (!NEAR) now(); else if (!veil) cut(now); };
           const d = SAVE.read(), couch = areas.find((A) => A.place.place === '0.1');
-          if (!d && couch && !SHOT) { if (couch.ready) { G.put(couch.i, ...couch.place.actors.find((a) => a.who === 'harold').at); arrived = couch; resume = false; wantArea = -1; } else wantArea = couch.i; }
-          else { const di = SAVE.areaOf(d); if (di < 0) { resume = false; wantArea = -1; } else if (areas[di].ready) { resume = false; wantArea = -1; if (!applySafe(d)) hint('that save couldn\'t be read – a new night', 4); } else wantArea = di; }
+          if (!d && couch && !SHOT) { if (couch.ready) into(() => { G.put(couch.i, ...couch.place.actors.find((a) => a.who === 'harold').at); arrived = couch; }); else wantArea = couch.i; }
+          else { const di = SAVE.areaOf(d); if (di < 0) { resume = false; wantArea = -1; } else if (areas[di].ready) into(() => { if (!applySafe(d)) hint('that save couldn\'t be read – a new night', 4); }); else wantArea = di; }
         }
         // (scenes wait while PLAY carries on: the area Harold stands in now isn't the one he's going to)
         if (mode === 'play') { if (!resume) sceneStep(); if (T - savedAt > 5) { savedAt = T; SAVE.write(); } }
       }
       if (mode !== 'menu') {
-        const inp = mode === 'play' ? talkInput(input()) : (input(), null);
+        const inp = mode === 'play' && !veil ? talkInput(input()) : (input(), null);
         if (window.WK_SOUND) WK_SOUND.play = mode === 'play';
         stepAll(dt, inp);
         titleTick(dt);
+        veilStep(dt); hush();
+        { const far = cur.sim && live() && cur.sim.st().far; if (far) back.rows = far; back.u = clamp(back.u + (far ? 1 : -1) * Math.min(dt, 1 / 30) / 1.5, 0, 1); pullBack(); }
       } else input();   // (the world waits; a gamepad still moves through the menu and chooses)
       moveCam(dt, false);
       bake(performance.now() + budget);
       const b1 = performance.now();
       render(false);
+      if (veil) { const g = Wm.g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = veiled(); g.fillStyle = P.ink; g.fillRect(0, 0, Wm.canvas.width, Wm.canvas.height); g.globalAlpha = 1; Wm.reset(); }
       const b2 = performance.now();
       stats.bake = stats.bake * 0.9 + (b1 - b0) * 0.1; stats.draw = stats.draw * 0.9 + (b2 - b1) * 0.1;
       return { bake: b1 - b0, draw: b2 - b1 };
@@ -1130,12 +1453,12 @@
     function shotTo(t) {
       if (!sized() && !size()) return false;
       if (!loaded || !fontOk()) return false;
-      const need = areas.filter((A) => Math.abs(A.slot - areas[SHOT.area || 0].slot) <= 1);
+      const need = areas.filter((A) => apart(A, areas[SHOT.area || 0]) <= 1);
       for (const A of need) if (!A.ready) runJob(A, Infinity);
       if (!shotInit || t < T - 1e-6) {
         T = 0; cur = areas[SHOT.area || 0];
         for (const A of need) { A.sim.reset(); if (A !== cur) A.sim.leave(); A.prints = []; A.last.clear(); A.S = A.sim.state(); }
-        attract = null; idle = 0; shotInit = true; moveCam(0, true);
+        gustAt = 3; attract = null; idle = 0; shotInit = true; moveCam(0, true);
       }
       while (T < t - 1e-9) { const d = Math.min(DT, t - T); stepAll(d, null); if (mode === 'title') titleTick(d); moveCam(d, false); }
       B.MEM.frame++; render(true);
@@ -1147,7 +1470,8 @@
       window.__prep = (ms = 3000) => {
         if (!loaded || !fontOk()) return false;
         const end = performance.now() + ms;
-        for (const A of areas) if (Math.abs(A.slot - areas[SHOT.area || 0].slot) <= 1 && !A.ready) { runJob(A, end); if (!A.ready) return false; }
+        for (const A of areas) if (apart(A, areas[SHOT.area || 0]) <= 1 && !A.ready) { runJob(A, end); if (!A.ready) return false; }
+        for (const A of areas) if (A.regrade && !runRegrade(A, end)) return false;
         return true;
       };
     }
@@ -1183,7 +1507,7 @@
 
     // what the debug panel and the host reach in for: the view, the areas, the clock, the mode, and moving Harold
     const G = {
-      V, cam, areas, get T() { return T; }, get mode() { return mode; }, set mode(m) { mode = m; sel = 0; }, frame, render, bench, get cur() { return cur; }, stats,
+      V, cam, areas, get T() { return T; }, get mode() { return mode; }, set mode(m) { mode = m; sel = 0; }, frame, render, bench, get cur() { return cur; }, get lit() { return LIT; }, get boxTop() { return boxTop; }, hour, stats,
       get ready() { return ready; }, get loaded() { return loaded; }, get err() { return err; }, get gl() { return GL(); }, budget,
       paused: false, steps: 0, speed: 1, onFrame: () => {}, off: new Set(),
       /** the clock held (Voyager's menu is open, lib/host.js); let go, the A that closed the menu isn't a quack */
@@ -1202,23 +1526,30 @@
         sc.onload = () => WK_DEBUG.attach(G); document.body.appendChild(sc);
       },
       start() { if (!ready) return; if (mode === 'title') choose(0); else if (mode === 'menu') { mode = 'play'; holdA = true; } },
-      title() { mode = 'title'; sel = 0; idle = 0; attract = null; showControls = false; if (saidPlaying) { saidPlaying = false; playing(false); } },
+      title() {
+        // (from behind a door: what is played is saved, and the title is the meadow's again, with him before the door. PLAY carries on inside)
+        const D = cur && cur.from && areas.find((A) => A.name === cur.from && A.ready); if (veil && !veil.shut && veil.at) cur.sim.take(veil.at[0], veil.at[1], true);   // (on his way out or in: he hasn't gone yet)
+        veil = null; if (D) SAVE.write();
+        mode = 'title'; sel = 0; idle = 0; attract = null; showControls = false; if (saidPlaying) { saidPlaying = false; playing(false); }
+        if (D) { const e = D.place.exits.find((x) => x.file === houseOf(cur)); cur.sim.leave(); enter(D); D.sim.take(e.arrive[0], e.arrive[1], true); moveCam(0, true); }
+      },
       saveCode() { return SAVE.code(); },
       /** start again from the couch: the save gone, every area as it was (words unspelled, scenes unplayed) */
       newNight() {
-        SAVE.clear();
+        const inDark = !NEAR || mode === 'title' || !!(veil && veil.shut); SAVE.clear(); veil = null;
         for (const A of areas) {
           A.done = null; A.met = false; A.mem = null; if (A.sim) A.sim.reset(); if (A !== cur && A.sim) A.sim.leave();
           for (const a of A.place.actors || []) delete a.talked;   // everyone says their first lines again
         }
         talk = null; scene = null; card = null; thinkW = null; fresh = true;
         const couch = areas.find((A) => A.place.place === '0.1');
-        if (couch && couch.ready) { G.put(couch.i, ...couch.place.actors.find((a) => a.who === 'harold').at); arrived = couch; }
+        if (couch && couch.ready) { const go = () => { G.put(couch.i, ...couch.place.actors.find((a) => a.who === 'harold').at); arrived = couch; }; if (inDark) go(); else cut(go); }
         else if (couch) { wantArea = couch.i; resume = true; }
       },
       /** the room back as it was when Harold came into it: its letters, words and doors, and him at the way in */
       restartRoom() {
-        const E = cur && cur.entry; if (!E || !cur.sim) return;
+        const E = cur && cur.entry; if (!E || !cur.sim) return; veil = null;
+        if (cur.place.afresh) { begin(cur); cur.sim.take(...E.at); moveCam(0, true); hint('the room is as you found it', 2); return; }
         cur.sim.reset(); cur.sim.restore(E.mem); cur.done = new Set(E.done); cur.sim.take(E.at[0], E.at[1], E.at[2]);
         talk = null; scene = null; card = null; hint('the room is as you found it', 2);
       },
@@ -1226,11 +1557,18 @@
       /** on the couch the title counts Voyager's real visitors (lib/host.js) */
       set visitors(n) { visitors = n; },
       /** Harold to big cell (c, r) of area i, if it's built */
-      put(i, c, r) { const A = areas[i]; if (!A || !A.ready) return false; if (!A.met && (A.place.events || []).length) A.sim.reset(); A.met = true; if (A !== cur) { cur.sim.leave(); cur = A; } A.sim.take(c, r, false); if (mode === 'title') { mode = 'play'; startT = -9; } moveCam(0, true); return true; },
+      put(i, c, r) { const A = areas[i]; if (!A || !A.ready || !fits(A)) return false; veil = null; if (!A.met && (A.place.events || []).length) A.sim.reset(); A.met = true; let pk = null; if (A !== cur && cur.sim) pk = cur.sim.leave(); if (mode === 'title') { mode = 'play'; startT = -9; } if (A !== cur) enter(A); A.sim.take(c, r, false, pk); if (!sized()) size(); moveCam(0, true); return true; },
+      /** (the debug panel) is an area seen from where Harold is – not through a door */
+      shows: (A) => together(A, cur),
       /** build area i ahead of the others (the debug panel's jump to an area not built yet) */
       want(i) { if (areas[i] && !areas[i].ready) wantArea = i; },
       walkable(i, c, r) { const A = areas[i]; return !!(A && A.ready && A.sim.walkable(c, r)); },
+      /** the page's colours where Harold stands: its grade's name, or another one to paint it in (lab 7) */
+      get grade() { return cur && cur.sc ? cur.sc.grade.id : null; }, set grade(n) { regrade(cur, n); },
+      get regrading() { return areas.some((A) => A.regrade); },
       hero,
+      /** what the hint at the bottom says, if anything */
+      get hinting() { return hintW && hintW.till > T ? hintW.text : firstHint(); },
       /** the scene that's playing (its id and step), and the title card if one is up */
       get scene() { return scene && { id: scene.def.id, i: scene.i, n: scene.def.steps.length }; }, get card() { return card && card.lines; },
       /** where the course line points: what's next to do */
@@ -1256,5 +1594,5 @@
     return G;
   }
 
-  window.WK_WORLD = { create, AREAS };
+  window.WK_WORLD = { create, AREAS, layout, apart, across, controls };
 })();

@@ -151,45 +151,109 @@
 
   // a conifer's lights: the palette's own warm colours at full strength
   const BULB = [P.yellow, P.red, P.beige];
-  // ── tints: mixes of the palette only, dark to light. Five steps for cover, six for solids
-  const T5 = {
-    grass: [mix('ink', 'phosphorDeep', 0.75), P.phosphorDeep, mix('phosphorDeep', 'tealUp', 0.45), mix('phosphorDim', 'tealHi', 0.4), mix('phosphorDim', 'beige', 0.5)],
-    tall: [mix('ink', 'phosphorDeep', 0.6), mix('ink', 'phosphorDeep', 0.9), mix('phosphorDeep', 'tealUp', 0.3), mix('phosphorDeep', 'tealHi', 0.45), mix('phosphorDim', 'beige', 0.35)],
-    dry: [mix('ink', 'beigeDim', 0.3), mix('ink', 'beigeDim', 0.55), mix('tealUp', 'beigeDim', 0.7), P.beigeDim, mix('beigeDim', 'beige', 0.6)],
-    reeds: [mix('ink', 'tealUp', 0.45), mix('phosphorDeep', 'tealUp', 0.5), P.tealUp, mix('tealUp', 'tealHi', 0.5), mix('tealHi', 'beige', 0.4)],
-    moss: [mix('ink', 'phosphorDeep', 0.8), mix('phosphorDeep', 'phosphorDim', 0.3), mix('phosphorDeep', 'phosphorDim', 0.65), mix('phosphorDim', 'tealHi', 0.35), mix('phosphorDim', 'beige', 0.35)],
-    fur: [mix('ink', 'beigeDim', 0.28), mix('ink', 'beigeDim', 0.5), mix('tealUp', 'beigeDim', 0.6), mix('beigeDim', 'beige', 0.25), mix('beigeDim', 'beige', 0.7)],
-    // bare ground lies flat under the moon: it is lighter than the grass round it
-    soil: [mix('ink', 'beigeDim', 0.36), mix('ink', 'beigeDim', 0.58), mix('tealUp', 'beigeDim', 0.72), mix('beigeDim', 'beige', 0.25), mix('beigeDim', 'beige', 0.65)],
-    dug: [mix('ink', 'beigeDim', 0.2), mix('ink', 'beigeDim', 0.34), mix('ink', 'beigeDim', 0.5), mix('ocean', 'beigeDim', 0.65), mix('beigeDim', 'beige', 0.3)],
-    dew: [P.inkUp, mix('ink', 'beigeDim', 0.5), P.beigeDim, mix('beigeDim', 'beige', 0.5), P.beige],
-    red: [P.inkUp, mix('ink', 'redDim', 0.7), P.redDim, mix('redDim', 'red', 0.6), P.red],
-    bone: [P.inkUp, mix('ink', 'beigeDim', 0.6), P.beigeDim, mix('beigeDim', 'beige', 0.6), P.beige],
-    blue: [P.inkUp, mix('ink', 'tealUp', 0.7), P.tealUp, mix('tealUp', 'tealHi', 0.6), P.tealHi],
-    pebble: [mix('ink', 'ocean', 0.7), P.ocean, mix('ocean', 'tealUp', 0.6), mix('tealUp', 'tealHi', 0.5), mix('tealHi', 'beige', 0.45)],
-    bark: [mix('ink', 'beigeDim', 0.3), mix('ink', 'beigeDim', 0.5), mix('beigeDim', 'redDim', 0.3), mix('beigeDim', 'beige', 0.2), mix('beigeDim', 'beige', 0.55)],
-    water: [mix('ink', 'ocean', 0.7), P.ocean, mix('ocean', 'tealUp', 0.65), P.tealUp, mix('tealUp', 'tealHi', 0.6)],
-    // mist is pale: teal lifted toward bone
-    mist: [mix('tealUp', 'tealHi', 0.45), P.tealHi, mix('tealHi', 'beigeDim', 0.45), mix('tealHi', 'beige', 0.45), mix('tealHi', 'beige', 0.72)],
-    cloud: [mix('ink', 'ocean', 0.6), P.ocean, mix('ocean', 'tealUp', 0.5), mix('tealUp', 'beigeDim', 0.4), P.beigeDim],
-    star: [mix('ink', 'tealUp', 0.6), P.tealUp, P.beigeDim, mix('beigeDim', 'beige', 0.6), P.beige],
-    light: [mix('ink', 'tealUp', 0.5), P.tealUp, P.tealHi, mix('tealHi', 'beige', 0.6), P.beige],
-  };
-  // each material in its own hue, so water, ground, leaves and things read apart from the grass (blue-green) at a
-  // glance: wood is beige warmed with red, stone a grey between beige and the sea, leaves an olive green, water teal
-  const WOOD = mix('beigeDim', 'redDim', 0.3), STONE = mix('beigeDim', 'ocean', 0.35);
-  const T6 = {
-    stone: [mix('ink', STONE, 0.45), mix('ink', STONE, 0.75), STONE, mix(STONE, 'beigeDim', 0.6), mix('beigeDim', 'beige', 0.45), P.beige],
-    brick: [mix('ink', 'beigeDim', 0.3), mix('ocean', 'beigeDim', 0.45), mix('ocean', 'beigeDim', 0.75), P.beigeDim, mix('beigeDim', 'beige', 0.5), P.beige],
-    pillar: [mix('ink', 'beigeDim', 0.35), mix('tealUp', 'beigeDim', 0.6), P.beigeDim, mix('beigeDim', 'beige', 0.45), mix('beigeDim', 'beige', 0.8), P.beige],
-    bark: [mix('ink', WOOD, 0.45), mix('ink', WOOD, 0.75), WOOD, mix(WOOD, 'beigeDim', 0.5), mix('beigeDim', 'beige', 0.3), mix('beigeDim', 'beige', 0.65)],
-    leaf: [mix('ink', 'phosphorDeep', 0.7), mix('phosphorDeep', 'yellowDim', 0.25), mix('phosphorDim', 'yellowDim', 0.3), mix('phosphorDim', 'yellowDim', 0.5), mix('yellowDim', 'beige', 0.35), mix('yellowDim', 'beige', 0.65)],
-    moon: [mix('ink', 'beigeDim', 0.5), P.beigeDim, mix('beigeDim', 'beige', 0.4), mix('beigeDim', 'beige', 0.7), P.beige, P.beige],
-  };
-  const WBODY = [mix('ink', 'ocean', 0.8), mix('ocean', 'tealUp', 0.35)];   // the water's body; its surface row
-  const MOSSY = (T) => T.map((c) => mix(c, 'phosphorDeep', 0.55));
-  // mist lifts what lies under it toward this pale teal, in steps; the ink under solids lifts less
-  const MISTC = mix('tealHi', 'beigeDim', 0.3), LIFT = [0, 0.2, 0.36, 0.52], LIFTI = [0, 0.08, 0.15, 0.23];
+  // ── tints: mixes of the palette only, dark to light. Five steps for cover, six for solids.
+  // They're written once, in the meadow's own keys (chapter 0's night). A page's grade (lib/decisions.js grades) re-keys
+  // them surface by surface – the grass's phosphor deep becomes the guestbook's paper or the den's dark – so one set of
+  // brushes paints every page and every tint is still a mix of the palette. This is done at the source, not by
+  // recolouring the finished frame: Harold, Mishka, the cast's own colours and the UI never pass through it, and
+  // nothing has to be pulled back onto the palette afterwards. tables(K): K(surface) → (key) → hex
+  const GROUP = { short: 'grass', tall: 'grass', dry: 'grass', reeds: 'grass', moss: 'grass', dug: 'soil', pebble: 'soil', brick: 'stone', pillar: 'stone', plank: 'wood', deep: 'sky', moon: 'sky' };
+  function tables(K) {
+    const sf = (s) => { const k = K(s), h = (v) => (v[0] === '#' ? v : k(v)); return { k, m: (a, b, t) => mix(h(a), h(b), t) }; };
+    const g = sf('grass'), sh = sf('short'), tl = sf('tall'), dr = sf('dry'), re = sf('reeds'), mo = sf('moss'), fu = sf('fur'), so = sf('soil'), dg = sf('dug');
+    const fl = sf('flowers'), pe = sf('pebble'), wd = sf('wood'), wa = sf('water'), mi = sf('mist'), sk = sf('sky'), li = sf('light');
+    const st = sf('stone'), br = sf('brick'), pi = sf('pillar'), pl = sf('plank'), lf = sf('leaf'), mn = sf('moon'), dp = sf('deep');
+    const T5 = {
+      grass: [g.m('ink', 'phosphorDeep', 0.75), g.k('phosphorDeep'), g.m('phosphorDeep', 'tealUp', 0.45), g.m('phosphorDim', 'tealHi', 0.4), g.m('phosphorDim', 'beige', 0.5)],
+      tall: [tl.m('ink', 'phosphorDeep', 0.6), tl.m('ink', 'phosphorDeep', 0.9), tl.m('phosphorDeep', 'tealUp', 0.3), tl.m('phosphorDeep', 'tealHi', 0.45), tl.m('phosphorDim', 'beige', 0.35)],
+      dry: [dr.m('ink', 'beigeDim', 0.3), dr.m('ink', 'beigeDim', 0.55), dr.m('tealUp', 'beigeDim', 0.7), dr.k('beigeDim'), dr.m('beigeDim', 'beige', 0.6)],
+      reeds: [re.m('ink', 'tealUp', 0.45), re.m('phosphorDeep', 'tealUp', 0.5), re.k('tealUp'), re.m('tealUp', 'tealHi', 0.5), re.m('tealHi', 'beige', 0.4)],
+      moss: [mo.m('ink', 'phosphorDeep', 0.8), mo.m('phosphorDeep', 'phosphorDim', 0.3), mo.m('phosphorDeep', 'phosphorDim', 0.65), mo.m('phosphorDim', 'tealHi', 0.35), mo.m('phosphorDim', 'beige', 0.35)],
+      fur: [fu.m('ink', 'beigeDim', 0.28), fu.m('ink', 'beigeDim', 0.5), fu.m('tealUp', 'beigeDim', 0.6), fu.m('beigeDim', 'beige', 0.25), fu.m('beigeDim', 'beige', 0.7)],
+      // bare ground lies flat under the moon: it is lighter than the grass round it
+      soil: [so.m('ink', 'beigeDim', 0.36), so.m('ink', 'beigeDim', 0.58), so.m('tealUp', 'beigeDim', 0.72), so.m('beigeDim', 'beige', 0.25), so.m('beigeDim', 'beige', 0.65)],
+      dug: [dg.m('ink', 'beigeDim', 0.2), dg.m('ink', 'beigeDim', 0.34), dg.m('ink', 'beigeDim', 0.5), dg.m('ocean', 'beigeDim', 0.65), dg.m('beigeDim', 'beige', 0.3)],
+      dew: [g.k('inkUp'), g.m('ink', 'beigeDim', 0.5), g.k('beigeDim'), g.m('beigeDim', 'beige', 0.5), g.k('beige')],
+      red: [fl.k('inkUp'), fl.m('ink', 'redDim', 0.7), fl.k('redDim'), fl.m('redDim', 'red', 0.6), fl.k('red')],
+      bone: [fl.k('inkUp'), fl.m('ink', 'beigeDim', 0.6), fl.k('beigeDim'), fl.m('beigeDim', 'beige', 0.6), fl.k('beige')],
+      blue: [fl.k('inkUp'), fl.m('ink', 'tealUp', 0.7), fl.k('tealUp'), fl.m('tealUp', 'tealHi', 0.6), fl.k('tealHi')],
+      pebble: [pe.m('ink', 'ocean', 0.7), pe.k('ocean'), pe.m('ocean', 'tealUp', 0.6), pe.m('tealUp', 'tealHi', 0.5), pe.m('tealHi', 'beige', 0.45)],
+      bark: [wd.m('ink', 'beigeDim', 0.3), wd.m('ink', 'beigeDim', 0.5), wd.m('beigeDim', 'redDim', 0.3), wd.m('beigeDim', 'beige', 0.2), wd.m('beigeDim', 'beige', 0.55)],
+      water: [wa.m('ink', 'ocean', 0.7), wa.k('ocean'), wa.m('ocean', 'tealUp', 0.65), wa.k('tealUp'), wa.m('tealUp', 'tealHi', 0.6)],
+      // mist is pale: teal lifted toward bone
+      mist: [mi.m('tealUp', 'tealHi', 0.45), mi.k('tealHi'), mi.m('tealHi', 'beigeDim', 0.45), mi.m('tealHi', 'beige', 0.45), mi.m('tealHi', 'beige', 0.72)],
+      cloud: [sk.m('ink', 'ocean', 0.6), sk.k('ocean'), sk.m('ocean', 'tealUp', 0.5), sk.m('tealUp', 'beigeDim', 0.4), sk.k('beigeDim')],
+      star: [sk.m('ink', 'tealUp', 0.6), sk.k('tealUp'), sk.k('beigeDim'), sk.m('beigeDim', 'beige', 0.6), sk.k('beige')],
+      light: [li.m('ink', 'tealUp', 0.5), li.k('tealUp'), li.k('tealHi'), li.m('tealHi', 'beige', 0.6), li.k('beige')],
+    };
+    // each material in its own hue, so water, ground, leaves and things read apart from the grass (blue-green) at a
+    // glance: wood is beige warmed with red, stone a grey between beige and the sea, leaves an olive green, water teal
+    const WOOD = wd.m('beigeDim', 'redDim', 0.3), STONE = st.m('beigeDim', 'ocean', 0.35);
+    const T6 = {
+      stone: [st.m('ink', STONE, 0.45), st.m('ink', STONE, 0.75), STONE, st.m(STONE, 'beigeDim', 0.6), st.m('beigeDim', 'beige', 0.45), st.k('beige')],
+      brick: [br.m('ink', 'beigeDim', 0.3), br.m('ocean', 'beigeDim', 0.45), br.m('ocean', 'beigeDim', 0.75), br.k('beigeDim'), br.m('beigeDim', 'beige', 0.5), br.k('beige')],
+      pillar: [pi.m('ink', 'beigeDim', 0.35), pi.m('tealUp', 'beigeDim', 0.6), pi.k('beigeDim'), pi.m('beigeDim', 'beige', 0.45), pi.m('beigeDim', 'beige', 0.8), pi.k('beige')],
+      bark: [wd.m('ink', WOOD, 0.45), wd.m('ink', WOOD, 0.75), WOOD, wd.m(WOOD, 'beigeDim', 0.5), wd.m('beigeDim', 'beige', 0.3), wd.m('beigeDim', 'beige', 0.65)],
+      leaf: [lf.m('ink', 'phosphorDeep', 0.7), lf.m('phosphorDeep', 'yellowDim', 0.25), lf.m('phosphorDim', 'yellowDim', 0.3), lf.m('phosphorDim', 'yellowDim', 0.5), lf.m('yellowDim', 'beige', 0.35), lf.m('yellowDim', 'beige', 0.65)],
+      moon: [mn.m('ink', 'beigeDim', 0.5), mn.k('beigeDim'), mn.m('beigeDim', 'beige', 0.4), mn.m('beigeDim', 'beige', 0.7), mn.k('beige'), mn.k('beige')],
+    };
+    const MISTC = mi.m('tealHi', 'beigeDim', 0.3);   // mist lifts what lies under it toward this pale teal
+    return {
+      T5, T6, MISTC,
+      // the ground cover's own: the short grass of a room, a bridge's boards, the night below the page
+      short: [sh.m('ink', 'phosphorDeep', 0.5), sh.m('ink', 'phosphorDeep', 0.75), sh.k('phosphorDeep'), sh.m('phosphorDeep', 'tealUp', 0.35), sh.m('phosphorDeep', 'tealHi', 0.45)],
+      plank: [pl.m('ocean', 'beigeDim', 0.6), pl.k('beigeDim'), pl.m('beigeDim', 'beige', 0.35), pl.m('beigeDim', 'beige', 0.65), pl.k('beige'), pl.k('beige')],
+      deep: [dp.m('ink', 'ocean', 0.8), dp.k('ocean'), dp.m('ocean', 'tealUp', 0.6), dp.k('tealUp'), dp.m('tealUp', 'tealHi', 0.5)],
+      tip: re.k('beigeDim'), glade: [wa.k('beige'), wa.k('beigeDim')], moss: mo.k('phosphorDeep'),
+      WBODY: [wa.m('ink', 'ocean', 0.8), wa.m('ocean', 'tealUp', 0.35)],   // the water's body; its surface row
+      // what the layers and the world draw in the page's colours (lib/layers.js, lib/world.js)
+      far: [sk.m('ink', 'tealUp', 0.55), sk.m('ink', 'tealUp', 0.42), sk.m('ocean', 'tealUp', 0.35)],   // words below, a far page's frame, its lines
+      moonC: [mn.k('beige'), mn.k('beigeDim')], think: [sk.k('beigeDim'), sk.k('tealHi')],
+      fall: [lf.m('phosphorDeep', 'tealUp', 0.5), lf.m('phosphorDim', 'tealHi', 0.35), lf.m('phosphorDeep', 'beigeDim', 0.4)],   // leaves in a gust
+      hid: g.m('ink', 'phosphorDeep', 0.55),   // a letter hidden in the grass (only Malifex sees it)
+      refl: wa.m('tealHi', 'beige', 0.25), wade: [wa.k('tealHi'), wa.m('tealHi', 'tealUp', 0.5), wa.k('tealUp'), wa.m('ink', 'ocean', 0.75)],
+    };
+  }
+  const LIFT = [0, 0.2, 0.36, 0.52], LIFTI = [0, 0.08, 0.15, 0.23];
+  const MOSSY = (T, k) => T.map((c) => mix(c, k, 0.55));
+  // which table a brush paints from (a brush keeps its meadow tints too, for the cards)
+  const TOF = { grass: 'T5.grass', short: 'short', tall: 'T5.tall', dry: 'T5.dry', reeds: 'T5.reeds', moss: 'T5.moss', fur: 'T5.fur', soil: 'T5.soil', dug: 'T5.dug',
+    stone: 'T6.stone', rock: 'T6.stone', brick: 'T6.brick', plank: 'plank', pillar: 'T6.pillar', bark: 'T6.bark', moon: 'T6.moon', foliage: 'T6.leaf', twig: 'T5.bark',
+    water: 'T5.water', mist: 'T5.mist', cloud: 'T5.cloud', stars: 'T5.star', deep: 'deep', light: 'T5.light', beam: 'T5.light' };
+
+  // ── a page's grade, resolved: grade('guestbook') → its roles and things as hex, its tables, its light. Unknown or
+  // missing names are the meadow (and `night`, `indoors` are aliases: lib/decisions.js)
+  const GRADES = new Map();
+  function grade(name) {
+    const D = window.WK_DECISIONS || {}, all = D.grades || {}, id = all[name] ? name : (D.gradeAlias || {})[name] || 'meadow';
+    let G = GRADES.get(id);
+    if (G) return G;
+    const src = all[id] || {}, map = src.map || {}, sfc = src.surface || {};
+    const val = (v) => (v == null ? null : Array.isArray(v) ? mix(val(v[0]), val(v[1]), v[2]) : P[v] || v);
+    const look = (s, key) => { for (const n of [s, GROUP[s]]) { const o = n && sfc[n]; if (o && o[key] !== undefined) return o[key]; } return map[key]; };
+    const K = (s) => (key) => { const v = look(s, key); return v != null ? val(v) : P[key] || key; };
+    const T = tables(K), th = src.things || {}, lit = src.lit || {}, roles = src.roles || {};
+    const brush = {}; for (const [n, p] of Object.entries(TOF)) brush[n] = p.split('.').reduce((o, k) => o[k], T);
+    const rgb = (h) => hex(h).map((v) => v / 255);
+    const light = roles.light ? val(roles.light) : null;
+    G = {
+      id, page: src.page || id, chapter: src.chapter, test: src.test || '', roles: Object.fromEntries(Object.entries(roles).map(([k, v]) => [k, val(v)])),
+      T, brush, hues: { red: T.T5.red, bone: T.T5.bone, blue: T.T5.blue, pebble: T.T5.pebble }, moss: new Map(),
+      dark: val(roles.dark) || P.ink,
+      frame: val(th.frame) || P.beigeDim, letters: val(th.letters) || P.beige,
+      // the accent on a thing (lab 7's sign) – unless the page's accent is Harold himself (the couch's duck yellow)
+      accent: roles.accent && val(roles.accent) !== P.yellow ? val(roles.accent) : null,
+      flame: val(th.flame) || P.beige,
+      halo: th.halo === null ? null : th.halo ? th.halo.map(val) : [P.yellowDim, P.beige],
+      motes: th.motes === null ? null : th.motes ? th.motes.map(val) : [P.phosphor, P.phosphorDim],
+      // the GPU's lamp glow (lib/marks.js): the meadow's warm bone, or the page's light; and how strong
+      glow: id === 'meadow' || !light ? null : [rgb(light), rgb(mix(light, 'ink', 0.77))],
+      lit: { ambient: lit.ambient, pools: lit.pools ?? 1, rad: lit.rad ?? 1, glow: lit.glow ?? 1, blink: !!lit.blink },
+    };
+    GRADES.set(id, G);
+    return G;
+  }
+  const NIGHT = grade('meadow').T, T5 = NIGHT.T5, T6 = NIGHT.T6;
 
   // ── the brushes, as data. kind: cover (strokes) · grit · dots · solid · clump · twig · water · air · stars · light · groove
   const KIND = {
@@ -212,17 +276,17 @@
   // ground cover – strokes, combed. grass follows the meadow's map (short, long, trampled, bare)
   brush('grass', { kind: 'cover', label: 'grass', tints: T5.grass, dew: 0.03, vary: true });
   // step 3: the room's ground cover – short, dim, sparse, barely moving; the meadow proper (grass, tall) comes in patches in the light
-  brush('short', { kind: 'cover', label: 'short', glyph: "'", tints: [mix('ink', 'phosphorDeep', 0.5), mix('ink', 'phosphorDeep', 0.75), P.phosphorDeep, mix('phosphorDeep', 'tealUp', 0.35), mix('phosphorDeep', 'tealHi', 0.45)], sp: 6, size: [9, 11], jitter: 0.7, comb: 0.5, wind: 0.3, lift: 1, keep: [0.22, 0.45, 0.7, 0.9, 1] });
+  brush('short', { kind: 'cover', label: 'short', glyph: "'", tints: NIGHT.short, sp: 6, size: [9, 11], jitter: 0.7, comb: 0.5, wind: 0.3, lift: 1, keep: [0.22, 0.45, 0.7, 0.9, 1] });
   brush('tall', { kind: 'cover', label: 'tall', tints: T5.tall, sp: 6, size: [15, 17], segs: 2, wind: 1.3 });
   brush('dry', { kind: 'cover', label: 'dry', tints: T5.dry, sp: 5.5, size: [12, 15], jitter: 0.55, comb: 0.6, wind: 1.1 });
-  brush('reeds', { kind: 'cover', label: 'reeds', tints: T5.reeds, sp: 10, size: [16, 18], segs: 3, jitter: 0.06, comb: 0.3, wind: 0.6, tip: ':', tipTint: P.beigeDim, wet: true });
+  brush('reeds', { kind: 'cover', label: 'reeds', tints: T5.reeds, sp: 10, size: [16, 18], segs: 3, jitter: 0.06, comb: 0.3, wind: 0.6, tip: ':', tipTint: NIGHT.tip, wet: true });
   brush('moss', { kind: 'cover', label: 'moss', glyph: "'", tints: T5.moss, sp: 3.4, size: [9, 11], jitter: 2.6, comb: 0, wind: 0.1, over: true, lift: 1, keep: [0.5, 0.75, 0.9, 1, 1] });
   brush('fur', { kind: 'cover', label: 'fur', glyph: "'", tints: T5.fur, sp: 3, size: [10, 12], jitter: 0.12, comb: 1.8, flow: [60, 50], wind: 0.25, lift: 2 });
   // flowers and pebbles – points over the ground
-  brush('flowers', { kind: 'dots', glyphs: '*o*', hues: [T5.red, T5.bone, T5.blue], density: 0.07, size: 14, lift: 9, with: [['grass', 0.85]] });
+  brush('flowers', { kind: 'dots', glyphs: '*o*', hues: [T5.red, T5.bone, T5.blue], hueN: ['red', 'bone', 'blue'], density: 0.07, size: 14, lift: 9, with: [['grass', 0.85]] });
   // step 3 r2: a second kind – daisies, pale stars in drifts (the flowers brush mixes red, bone and blue)
-  brush('daisies', { kind: 'dots', glyphs: '*.*', hues: [T5.bone], density: 0.11, size: 12, lift: 6, with: [['grass', 0.85]] });
-  brush('scree', { kind: 'dots', glyphs: 'o.,o', hues: [T5.pebble], density: 0.45, size: 11, lift: 2 });
+  brush('daisies', { kind: 'dots', glyphs: '*.*', hues: [T5.bone], hueN: ['bone'], density: 0.11, size: 12, lift: 6, with: [['grass', 0.85]] });
+  brush('scree', { kind: 'dots', glyphs: 'o.,o', hues: [T5.pebble], hueN: ['pebble'], density: 0.45, size: 11, lift: 2 });
   // soil – loose grains that catch the moon, pebbles with their shadows, tufts growing in at the edge
   brush('soil', { kind: 'grit', tints: T5.soil, keep: 0.7, lift: 1 });
   brush('dug', { kind: 'grit', tints: T5.dug, glyphs: ":;%o&;:,.", keep: 0.95, pebble: 0.08, toss: 1.5, tufts: 0.02, lift: 0, gsize: [10, 13] });
@@ -243,7 +307,7 @@
   brush('brick', { kind: 'solid', letters: ".,:;%&#", tints: T6.brick, form: 'block', shapeMarks: true, moss: 0.3, jit: 0.1, weather: 0.26, jointMoss: 0.18 });
   // wood laid as boards (step 3: a bridge's deck): the brick's blocks in shape marks, in bark's tints, no moss
   // its face is boards' grain (= and -), not the brick's weathering, in pale wood – a deck you can play with reads over the dark
-  brush('plank', { kind: 'solid', letters: ".,:;", tints: [mix('ocean', 'beigeDim', 0.6), P.beigeDim, mix('beigeDim', 'beige', 0.35), mix('beigeDim', 'beige', 0.65), P.beige, P.beige], form: 'block', shapeMarks: true, face: true, moss: 0, jit: 0.05, weather: 0, jointMoss: 0, shadowless: true });
+  brush('plank', { kind: 'solid', letters: ".,:;", tints: NIGHT.plank, form: 'block', shapeMarks: true, face: true, moss: 0, jit: 0.05, weather: 0, jointMoss: 0, shadowless: true });
   brush('pillar', { kind: 'solid', letters: ".:;!|[]#", tints: T6.pillar, form: 'pillar', moss: 0.25 });
   brush('bark', { kind: 'solid', letters: ".,:;!|()[]", lettersH: ".,:-_=+#", tints: T6.bark, form: 'trunk', follow: true, moss: 0.2, floor: 0.42 });   // floor: wood is never darker than this, so a trunk in shade still reads as wood   // lettersH: for wood lying down
   brush('moon', { kind: 'solid', letters: STONE_L, tints: T6.moon, form: 'dome', facing: [0.25, -0.1, 0.96], moss: 0, shadowless: true });
@@ -256,7 +320,7 @@
   brush('cloud', { kind: 'air', glyphs: "--_-'", tints: T5.cloud, density: 1.1, drift: 26, lift: 2 });
   brush('stars', { kind: 'stars', tints: T5.star, density: 0.05 });
   // the night below the page (step 2, layer 0): fewer, dimmer, teal – far down, never mistaken for a flower
-  brush('deep', { kind: 'stars', tints: [mix('ink', 'ocean', 0.8), P.ocean, mix('ocean', 'tealUp', 0.6), P.tealUp, mix('tealUp', 'tealHi', 0.5)], density: 0.06 });
+  brush('deep', { kind: 'stars', tints: NIGHT.deep, density: 0.06 });
   brush('light', { kind: 'light', label: 'glow', emits: 0.65, motes: 0.012, tints: T5.light });
   brush('beam', { kind: 'light', emits: 0.55, follow: true, marks: 0.3, tints: T5.light });
 
@@ -275,6 +339,10 @@
   const ORDER = ['grit', 'cover', 'dots', 'solid', 'over', 'twig', 'folInk', 'fol'];
   const CHK = 32;   // live chunks, in px: small, so a passing ring redraws little more than it touches
   function canvas(opt = {}) {
+    // the page's colours (opt.grade, a place's `grade`): every tint below comes from its tables
+    const GD = grade(opt.grade), GT = GD.T, T5 = GT.T5, T6 = GT.T6, WBODY = GT.WBODY, MISTC = GT.MISTC;
+    const TN = (b) => GD.brush[b.name] || b.tints, HU = (b) => (b.hueN ? b.hueN.map((n) => GD.hues[n]) : b.hues);
+    const MOSS = (b) => { let T = GD.moss.get(b.name); if (!T) GD.moss.set(b.name, (T = MOSSY(TN(b), GT.moss))); return T; };
     const tier = typeof opt.tier === 'object' ? opt.tier : TIER[opt.tier || '56K'];
     const det = typeof opt.detail === 'object' ? opt.detail : DETAIL[opt.detail || 'near'];
     const cell = opt.cell || tier.cell;
@@ -647,7 +715,7 @@
           chr = band[Math.floor(hash(r, c, b.id + 3) * band.length)];
         }
         const lit = b.facing ? 0.2 + moon * 0.9 : 0.12 * MK + moon * 0.85 * MK + lampFace(nx, ny, x, y) - 0.25 * S.sh[i];
-        const T = mossy ? (b.mossT || (b.mossT = MOSSY(b.tints))) : b.tints;
+        const T = mossy ? MOSS(b) : TN(b);
         S.ch[i] = chr; S.lit[i] = lit; S.T[i] = T;
         const jm = !chr && (mossy || hash(c, r, 19) < (b.jointMoss ?? 0.2) * (mossL ? 1 + mossL.a[i] : 1));
         push('solid', { x, y, c, r, i, ch: chr, joint: !chr, ink: inkAt(i), sw: L.SW ? L.SW[i] : 0, sx: L.SX ? L.SX[i] : 0,
@@ -681,11 +749,11 @@
       }
       // ground cover: one stroke, ready to stamp (its turned tiles by tint, one per segment)
       const coverItem = (layerName, b, px, py, i, a0, ti, size, segs, sgn, wk) => {
-        const ids = (rg) => { const o = []; for (let j = 0; j < segs; j++) o.push(cid(b.glyph, tintAt(b.tints, ti + rg - (segs - 1 - j) * 0.6, i))); return o; };
+        const ids = (rg) => { const o = []; for (let j = 0; j < segs; j++) o.push(cid(b.glyph, tintAt(TN(b), ti + rg - (segs - 1 - j) * 0.6, i))); return o; };
         const c = Math.floor(px / cw), r = Math.floor(py / ch);
         const gch = b.glyph === "'" ? "'" : Math.abs(a0) > 1 ? '-' : a0 > 0.3 ? '/' : a0 < -0.3 ? '\\' : '|';
         push(layerName, { x: grid ? (c + 0.5) * cw : px, y: grid ? (r + 0.5) * ch : py, i, b, a: a0, gch: grid ? gch : '', ti, segs, wk,
-          ids0: ids(0), ids1: ids(1), c0: tintAt(b.tints, ti, i), c1: tintAt(b.tints, ti + 1, i), size, sgn, wt: -1, wa: 0 });
+          ids0: ids(0), ids1: ids(1), c0: tintAt(TN(b), ti, i), c1: tintAt(TN(b), ti + 1, i), size, sgn, wt: -1, wa: 0 });
       };
       // grit: soil. Pebbles first (each with its shadow: a gap in the grains to its lower right),
       // then the grains themselves, loose, lighter than the grass; ruts and paw prints are pressed in
@@ -700,7 +768,7 @@
           let G2 = null, gw = 0; for (const L of grits) if (L.a[i] > gw) { gw = L.a[i]; G2 = L; }
           if (G2 && gw > 0.05) { gOf[i] = G2.b; gW[i] = gw; }
         }
-        const gItem = (x, y, i, b, chr, ti, sz, ang, u) => push('grit', { x, y, i, b, ch: chr, sz, ang, u, c0: tintAt(b.tints, ti, i), c1: tintAt(b.tints, ti + 1, i) });
+        const gItem = (x, y, i, b, chr, ti, sz, ang, u) => push('grit', { x, y, i, b, ch: chr, sz, ang, u, c0: tintAt(TN(b), ti, i), c1: tintAt(TN(b), ti + 1, i) });
         for (let i = 0; i < N; i++) {
           if (i % cols === 0 && slow()) yield; const b = gOf[i]; if (!b) continue;
           const c = i % cols, r = (i / cols) | 0;
@@ -783,7 +851,7 @@
           // bare ground shows through: a few grains catching the moon
           if (vary && bareK < 0.3 && !grid && !solid && hash(gx, gy, 27) < 0.3) {
             const sb = BRUSHES.soil;
-            push('grit', { x: px, y: py, i, b: sb, ch: hash(gx, gy, 28) < 0.5 ? '.' : ',', sz: 9 * sizeK, ang: 0, u: 0.5, c0: tintAt(sb.tints, st + 1, i), c1: tintAt(sb.tints, st + 2, i) });
+            push('grit', { x: px, y: py, i, b: sb, ch: hash(gx, gy, 28) < 0.5 ? '.' : ',', sz: 9 * sizeK, ang: 0, u: 0.5, c0: tintAt(TN(sb), st + 1, i), c1: tintAt(TN(sb), st + 2, i) });
           }
           tot *= 1 - vl * 0.5;
           if (grid) tot = Math.min(1, tot);
@@ -820,7 +888,7 @@
           let cnt = Math.floor(n); if (hash(c, r, b.id) < n - cnt) cnt++;
           for (let k = 0; k < cnt; k++) {
             const u = hash(c + k * 7, r, b.id + 1), x = grid ? (c + 0.5) * cw : (c + u) * cw, y = grid ? (r + 0.5) * ch : (r + hash(r, c + k, b.id + 2)) * ch;
-            const T = b.hues[Math.floor(hash(r + k, c, b.id + 4) * b.hues.length)];
+            const T = HU(b)[Math.floor(hash(r + k, c, b.id + 4) * b.hues.length)];
             push('dots', { x, y, i, ch: b.glyphs[Math.floor(hash(c, r + k, b.id + 3) * b.glyphs.length)], size: b.size * sizeK, lift: b.lift * sizeK, toss: b.toss, u, c0: tintAt(T, st, i), c1: tintAt(T, st + 1, i) });
           }
         }
@@ -831,7 +899,7 @@
         if (L.a[i] < 0.4 || S.solid[i] >= 0) continue;
         const c = i % cols, r = (i / cols) | 0;
         if (hash(c, r, 39) > (L.b.keep ?? 1)) continue;
-        push('twig', { x: (c + 0.5) * cw, y: (r + 0.5) * ch, i, b: L.b, a: isNaN(L.D[i]) ? 0 : L.D[i], c0: tintAt(L.b.tints, step(S.L[i]) + 2, i), sw: L.SW ? L.SW[i] : 0, sx: L.SX ? L.SX[i] : 0 });
+        push('twig', { x: (c + 0.5) * cw, y: (r + 0.5) * ch, i, b: L.b, a: isNaN(L.D[i]) ? 0 : L.D[i], c0: tintAt(TN(L.b), step(S.L[i]) + 2, i), sw: L.SW ? L.SW[i] : 0, sx: L.SX ? L.SX[i] : 0 });
       }
       // foliage: clumps on ink, small letters by facing, lit by the moon and the lamps; blossom on some crowns
       for (const L of list.filter((L) => L.b.kind === 'clump')) {
@@ -855,10 +923,11 @@
             // (lights 2: a star – every letter a yellow *)
             const star = lt >= 2, bulb = !bloom && lt && (star || hash(c, r + k, 53) < lt * (inner ? 0.3 : 1)), BC = bulb && (star ? P.yellow : BULB[Math.floor(hash(r, c + k, 54) * BULB.length)]);
             const chr = bulb ? (star || hash(r, c, 55) < 0.55 ? '*' : 'o') : bloom ? (hash(r, c, 49) < 0.6 ? '*' : 'o') : band[Math.floor(hash(r, c + k, 44) * band.length)];
-            const T = bloom ? (hash(r, c, 48) < 0.55 ? T5.red : T5.bone) : b.tints, nT = T.length - 0.8, lk = lit + (hash(c, r, 46 + k) - 0.5) * 0.15;
+            const T = bloom ? (hash(r, c, 48) < 0.55 ? T5.red : T5.bone) : TN(b), nT = T.length - 0.8, lk = lit + (hash(c, r, 46 + k) - 0.5) * 0.15;
             if (!k) { S.fol[i] = chr; S.folLit[i] = lit; }
             push('fol', { x: grid ? x : x + (u - 0.5) * cw * 1.3, y: grid ? y : y + (hash(r + k, c, 45) - 0.5) * ch * 0.9, i, b, ch: chr, sw, sx,
               size: grid ? ch : (k ? b.size[0] : b.size[1]) * sizeK * (bulb ? 1.3 : 1), ang: grid ? 0 : (u - 0.5) * 0.6, c0: bulb ? BC : tintAt(T, lk * nT, i), c1: bulb ? BC : tintAt(T, (lk + 0.3) * nT, i) });
+            if (bulb) (S.bulbs || (S.bulbs = [])).push(S.items.fol[S.items.fol.length - 1]);
           }
         }
       }
@@ -887,7 +956,7 @@
           const c = i % cols, r = (i / cols) | 0;
           if (L.a[i] < 0.02 || hash(c, r, 61) > b.density * Math.min(L.a[i], 1.6) * (grid ? 3 : 1)) continue;
           const u = hash(r, c, 62);
-          S.stars.push({ x: (c + 0.5) * cw, y: (r + 0.5) * ch, ch: u < 0.7 ? '.' : u < 0.92 ? '+' : '*', ti: 1 + Math.floor(hash(c, r, 63) * 3.99), ph: hash(c, r, 64), T: b.tints });
+          S.stars.push({ x: (c + 0.5) * cw, y: (r + 0.5) * ch, ch: u < 0.7 ? '.' : u < 0.92 ? '+' : '*', ti: 1 + Math.floor(hash(c, r, 63) * 3.99), ph: hash(c, r, 64), T: TN(b) });
         }
         if (b.kind === 'light') for (let i = 0; i < N; i++) {
           const c = i % cols, r = (i / cols) | 0, w = L.a[i];
@@ -950,7 +1019,7 @@
             g.drawImage(tl.cv, px - tl.d / 2, py - tl.d / 2, tl.d, tl.d);
             if (j < it.segs - 1) { px += Math.sin(aj) * Lp; py -= Math.cos(aj) * Lp; }
           }
-          if (b.tip) W.looseOn(g, px + Math.sin(a * 2) * Lp * 0.7, py - Math.cos(a * 2) * Lp * 0.7, b.tip, b.tipTint, 0, it.size * 0.75, cdpr);
+          if (b.tip) W.looseOn(g, px + Math.sin(a * 2) * Lp * 0.7, py - Math.cos(a * 2) * Lp * 0.7, b.tip, GT.tip, 0, it.size * 0.75, cdpr);
         }
       };
       strokes(lists.cover);
@@ -1003,7 +1072,7 @@
           const hw = (2.4 + Math.min(d, 16) * 0.45) * q.k * cw, dx = Math.abs(it.x - q.x + (ripple ? (v > 0 ? cw : -cw) : 0));
           if (dx < hw && (ripple || (d + sh) % 2 === 0)) glade = Math.max(glade, dx < hw * 0.4 ? 2 : 1);
         }
-        if (glade) { W.looseOn(g, x, y, glade === 2 ? '=' : '-', lift(glade === 2 ? P.beige : P.beigeDim, i), 0, ch, cdpr); continue; }
+        if (glade) { W.looseOn(g, x, y, glade === 2 ? '=' : '-', lift(GT.glade[glade === 2 ? 0 : 1], i), 0, ch, cdpr); continue; }
         const mr = r - 2 * d - 1;
         if (mr >= 0 && (!ripple || hash(c, r + sh, 82) > 0.4)) {
           const mi = mr * cols + clamp(c + (ripple ? (v > 0 ? 1 : -1) : 0), 0, cols - 1);
@@ -1011,10 +1080,10 @@
           if (S.fol[mi]) { W.looseOn(g, x, y, S.fol[mi], lift(tint(T6.leaf, S.folLit[mi] * 5.2 - 1.3), i), 0, ch, cdpr); continue; }
           if (S.cov[mi] && d < 4 && hash(c, r, 81) < 0.55) { W.looseOn(g, x, y, '|', lift(tint(T5.grass, st - 1), i), 0, ch, cdpr); continue; }
         }
-        if (d === 0) { W.looseOn(g, x, y, v > 0.8 ? '=' : '-', lift(tint(it.b.tints, st + 2 + (amt ? 1 : 0)), i), 0, ch, cdpr); continue; }
-        if (ripple) { if (v > 0.2 && hash(c, r + sh, 84) < 0.7) W.looseOn(g, x, y, v > 1.1 ? '=' : '-', lift(tint(it.b.tints, clamp(st + 1 + (v > 1.1 ? 1 : 0) - (d > 8 ? 1 : 0), 0, 4) + (amt ? 1 : 0)), i), 0, ch, cdpr); continue; }
+        if (d === 0) { W.looseOn(g, x, y, v > 0.8 ? '=' : '-', lift(tint(TN(it.b), st + 2 + (amt ? 1 : 0)), i), 0, ch, cdpr); continue; }
+        if (ripple) { if (v > 0.2 && hash(c, r + sh, 84) < 0.7) W.looseOn(g, x, y, v > 1.1 ? '=' : '-', lift(tint(TN(it.b), clamp(st + 1 + (v > 1.1 ? 1 : 0) - (d > 8 ? 1 : 0), 0, 4) + (amt ? 1 : 0)), i), 0, ch, cdpr); continue; }
         // between them, the night sky lies on it: a few dim dashes, fewer deep down
-        if (hash(c, r, 83) < 0.2 - Math.min(d, 12) * 0.01) W.looseOn(g, x, y, hash(c, r, 85) < 0.7 ? '-' : '.', lift(tint(it.b.tints, st + (d < 3 ? 1 : 0)), i), 0, ch, cdpr);
+        if (hash(c, r, 83) < 0.2 - Math.min(d, 12) * 0.01) W.looseOn(g, x, y, hash(c, r, 85) < 0.7 ? '-' : '.', lift(tint(TN(it.b), st + (d < 3 ? 1 : 0)), i), 0, ch, cdpr);
       }
     }
     // the live layers keep their tiles on each mark (two states each), so a frame builds no strings
@@ -1034,13 +1103,13 @@
         if (f < 0.06 || f > 0.94) return;
         const x = C.x + m.x + (f - 0.5) * m.b.drift + wA(C.x + m.x, C.y + m.y, t) * 12, y = C.y + m.y;
         const mid = f > 0.25 && f < 0.75 ? 1 : 0;
-        const tl = tileOn(m, 't' + mid, () => streak(m.ch, m.n, tint(m.b.tints, clamp(m.w - 1 + mid + (step(S.L[m.i]) > 2 ? 1 : 0), 0, 4)), Math.round(ch * (m.w > 1 ? 1 : 0.85)), W.dpr));
+        const tl = tileOn(m, 't' + mid, () => streak(m.ch, m.n, tint(TN(m.b), clamp(m.w - 1 + mid + (step(S.L[m.i]) > 2 ? 1 : 0), 0, 4)), Math.round(ch * (m.w > 1 ? 1 : 0.85)), W.dpr));
         g.drawImage(tl.cv, Math.round(x - tl.w / 2), Math.round(y - tl.h / 2), tl.w, tl.h);
         return;
       }
       if (f < 0.12 || f > 0.88) return;   // sparse marks that drift in, across and out
       const x = C.x + m.x + (f - 0.5) * m.b.drift + wA(C.x + m.x, C.y + m.y, t) * 10, y = C.y + m.y + Math.sin(f * TAU) * 2, mid = f > 0.3 && f < 0.7 ? 1 : 0;
-      const tl = tileOn(m, 't' + mid, () => W.tile(m.ch, tint(m.b.tints, step(S.L[m.i]) + (m.b.lift || 0) + mid - (Math.min(m.w, 1) < 0.6 ? 1 : 0)), ch));
+      const tl = tileOn(m, 't' + mid, () => W.tile(m.ch, tint(TN(m.b), step(S.L[m.i]) + (m.b.lift || 0) + mid - (Math.min(m.w, 1) < 0.6 ? 1 : 0)), ch));
       g.drawImage(tl.cv, Math.round(x - tl.w / 2), Math.round(y - tl.h / 2), tl.w, tl.h);
     }
     function drawAir(g, t) {
@@ -1048,10 +1117,10 @@
       for (const m of S.marks) {
         if (m.b.follow) {
           if ((m.c + Math.floor(t * 8)) % 6 === 0) continue;   // the beam breaks in steps, outward
-          W.looseOn(g, C.x + m.x, C.y + m.y, m.w > 0.9 ? '=' : '-', tint(m.b.tints, m.w > 0.9 ? 4 : 3), (isNaN(m.a) ? Math.PI / 2 : m.a) - Math.PI / 2, ch);
+          W.looseOn(g, C.x + m.x, C.y + m.y, m.w > 0.9 ? '=' : '-', tint(TN(m.b), m.w > 0.9 ? 4 : 3), (isNaN(m.a) ? Math.PI / 2 : m.a) - Math.PI / 2, ch);
         } else {
           const f = ((t / 4) + m.ph) % 1;
-          W.looseOn(g, C.x + m.x, C.y + m.y - f * 18, '.', tint(m.b.tints, f < 0.5 ? 3 : 2), 0, ch);
+          W.looseOn(g, C.x + m.x, C.y + m.y - f * 18, '.', tint(TN(m.b), f < 0.5 ? 3 : 2), 0, ch);
         }
       }
     }
@@ -1250,6 +1319,7 @@
     C.free = () => { GLD = null; GLG = null; if (TILES) memDrop(TILES.flatMap((T) => T.im.filter(Boolean))); TILES = null; S = null; PG = null; WG = null; layers.clear(); frames.clear(); prepGen = -1; };
     C.warmRing = (Wscreen) => { W = Wscreen; if (S && prepGen === gen) warm(); };
     C.bare = (v) => { if (!TILES) return 0; let n = 0; for (const T of TILES) if (inView(T.bb, v, 0) && !T.im.some(Boolean)) n++; return n; };
+    C.trees = [];   // the trees painted into it (lib/tree.js paintG), for their branches (lib/alive.js)
     C.touchGL = () => { if (tr1 < 0) return null; const r = { data: touchRG, r0: tr0, r1: tr1 }; tr0 = 1e9; tr1 = -1; return r; };
     C.drawLive = (Wscreen, t, o = {}) => {
       W = Wscreen; if (!S || prepGen !== gen) return;
@@ -1290,7 +1360,7 @@
           else if (kn === 'cover' || kn === 'over') {
             const b = it.b, L = it.size * 0.55, u = uOf(it), k = b.wind * it.wk, lift = b.lift * sizeK;
             for (let j = 0; j < it.segs; j++) put(1, it.x, it.y, it.a, it.size, glyph(b.glyph, it.size), k, 0, 0, 0, j, L, lift, 0, u, it.sgn, 0, cids[it.ids0[j]].col, cids[it.ids1[j]].col);
-            if (b.tip) put(5, it.x, it.y, it.a, it.size * 0.75, glyph(b.tip, it.size * 0.75), k, 0, 0, 0, it.segs, L, lift, 0, u, it.sgn, 0, b.tipTint, b.tipTint);
+            if (b.tip) put(5, it.x, it.y, it.a, it.size * 0.75, glyph(b.tip, it.size * 0.75), k, 0, 0, 0, it.segs, L, lift, 0, u, it.sgn, 0, GT.tip, GT.tip);
           } else if (kn === 'dots') put(0, it.x, it.y, 0, it.size, glyph(it.ch, it.size), 0, 0, 0, 0, 0, 0, it.lift || 0, it.toss || 0, it.u, 1, 0, it.c0, it.c1);
           else if (kn === 'solid') {
             const sway = sw ? 0 : 0;
@@ -1369,6 +1439,8 @@
     // the air marks on their own, for a stack that draws them in its own layer (lib/layers.js: 6 air)
     C.drawAir = (Wscreen, t) => { if (!S || prepGen !== gen) return; W = Wscreen; W.reset(); drawAir(W.g, t); };
     C.ready = () => !!S && prepGen === gen;
+    // a lit tree's lights, where they hang (lib/layers.js lights them up on a quack)
+    C.bulbs = () => (S && prepGen === gen && S.bulbs) || [];
     // the fields as prepared (texture cells): light, shade, mist steps, holes (1 open, 2 wall), solids, water
     C.fields = () => (S && prepGen === gen ? { L: S.L, sh: S.sh, mist: S.mist, hole: S.hole, solid: S.solid, wet: S.wet, cols, rows, cw, ch, ox: C.x, oy: C.y } : null);
     C.holes = () => (S && prepGen === gen ? S.holePath : null);
@@ -1478,5 +1550,5 @@
     }
   }
 
-  window.WK_BRUSH = { TURN, BRUSHES, TIERS, TIER, DETAIL, T5, T6, MOON, canvas, clumps, ruin, paws, wind, windA, windW, MEM, gust: gustPx, vnoise, mix, step, ramp, ready: fontsSettled };
+  window.WK_BRUSH = { TURN, BRUSHES, TIERS, TIER, DETAIL, T5, T6, MOON, grade, canvas, clumps, ruin, paws, wind, windA, windW, MEM, gust: gustPx, vnoise, mix, step, ramp, ready: fontsSettled };
 })();

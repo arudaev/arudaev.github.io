@@ -1,0 +1,19 @@
+{
+  "place": "market.2",
+  "name": "click here",
+  "idea": "sixty visitors run to wherever HERE lies",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "east": "market-3",
+  "seed": 22,
+  "grade": "bazaar",
+  "extent": [0, 0, 160, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [{"brush": "clear", "rect": [0, 0, 160, 45]}],
+  "live": [{"kind": "market", "at": 0}],
+  "words": [],
+  "actors": [{"who": "harold", "at": [4, 25], "face": "east"}],
+  "exits": [],
+  "walk": {"area": [[0, 25, 39, 28], [39, 13, 121, 27], [121, 25, 138, 28], [138, 22, 160, 28]]}
+}

@@ -97,10 +97,22 @@
     og.drawImage(fig, 0, 0);
     og.globalCompositeOperation = 'source-in'; og.fillStyle = P.ink; og.fillRect(0, 0, cw, chh);
     og.globalCompositeOperation = 'source-over';
+    if (window.WK_ACTORS.fill || pose === 'stand') {   // (Harold in the grass; everybody only in the lab's new places: lib/world.js)
+    // and dark inside too: whatever lies between his lines – they on its left, on its right and below it (his head is open at the top) – is him, not the
+    // grass behind him (it shone through his eye)
+    const m = og.getImageData(0, 0, cw, chh), A = m.data, col1 = new Int32Array(cw).fill(-1), ink = [1, 3, 5].map((i) => parseInt(P.ink.slice(i, i + 2), 16));
+    for (let y = 0; y < chh; y++) for (let x = 0; x < cw; x++) if (A[(y * cw + x) * 4 + 3] > 127) col1[x] = y;
+    for (let y = 0; y < chh; y++) {
+      let l = 0, r1 = cw - 1; while (l < cw && A[(y * cw + l) * 4 + 3] <= 127) l++; while (r1 > l && A[(y * cw + r1) * 4 + 3] <= 127) r1--;
+      for (let x = l; x <= r1; x++) if (y <= col1[x]) { const k = (y * cw + x) * 4; A[k] = ink[0]; A[k + 1] = ink[1]; A[k + 2] = ink[2]; A[k + 3] = 255; }
+    }
+    og.putImageData(m, 0, 0);
+    }
     // the shadow: a slid silhouette on the ground, down and to the right, ragged at its ends (faked as a shape)
     const feetY = (oy - sy) * dpr - y0 + pad, midX = (ox - sx) * dpr - x0 + pad, wpx = Math.min(cw - pad * 2, (SIZE[who.split(':')[0]] || [7])[0] * 8 * dpr + 10 * dpr);
-    og.fillStyle = P.ink; og.fillRect(Math.round(midX - wpx * 0.4 + 6 * dpr), Math.round(feetY - 2 * dpr), Math.round(wpx * 0.85), Math.round(6 * dpr));
-    og.fillRect(Math.round(midX - wpx * 0.4 + 2 * dpr), Math.round(feetY), Math.round(5 * dpr), Math.round(3 * dpr));
+    // (not with his feet in the grass – pose 'stand': there it was a dark bar under him)
+    if (pose !== 'stand') { og.fillStyle = P.ink; og.fillRect(Math.round(midX - wpx * 0.4 + 6 * dpr), Math.round(feetY - 2 * dpr), Math.round(wpx * 0.85), Math.round(6 * dpr));
+    og.fillRect(Math.round(midX - wpx * 0.4 + 2 * dpr), Math.round(feetY), Math.round(5 * dpr), Math.round(3 * dpr)); }
     og.drawImage(fig, 0, 0);
     return { cv: out, ox: midX / dpr, oy: feetY / dpr, w: cw / dpr, h: chh / dpr };
   }
@@ -111,7 +123,7 @@
     return s;
   }
   // every pose of a cast, baked ahead (a room bakes its cast with its layers, so nothing bakes while it plays)
-  const POSES = { harold: ['idle', 'walk'], bug: ['calm', 'run', 'scared', 'dig'], patch: ['calm', 'dance', 'run'], mishka: ['idle'], malifex: ['idle', 'talk', 'blush'], malicat: ['idle'], uniclone: ['idle', 'talk'] };
+  const POSES = { harold: ['idle', 'walk', 'stand'], bug: ['calm', 'run', 'scared', 'dig'], patch: ['calm', 'dance', 'run'], mishka: ['idle'], malifex: ['idle', 'talk', 'blush'], malicat: ['idle'], uniclone: ['idle', 'talk'] };
   // what is still to bake for a cast, one sprite per entry (a room bakes them one a slice)
   const posesOf = (who) => POSES[who] || (who.startsWith('friend:') ? ['idle', 'sit'] : ['idle']);
   function pending(list, W) { const d = scaleOf(W), out = []; for (const who of list) for (const pose of posesOf(who)) for (const fl of [false, true]) for (let f = 0; f < FR; f++) if (!cache.has(who + '|' + pose + '|' + (fl ? 1 : 0) + '|' + f + '|' + d)) out.push([who, pose, fl, f]); return out; }
@@ -125,7 +137,14 @@
     const f = Math.floor((((o.t || 0) % 4) + 4) % 4) % FR;
     const s = sprite(W, who, o.pose || 'idle', !!o.flip, f);
     if (!s) return;
+    if (o.free) {
+      // (alive: on whole device pixels, his place and the sprite's offset rounded apart, so he moves with the camera's own steps;
+      // turned round, a figure's body is on the other side of its feet: it glides over there instead of hopping back)
+      const d = W.dpr || 1, on = (v, q) => Math.round(v * d) / d - Math.round(q * d) / d;
+      if (o.turn) { const T = o.turn, mid = s.w / 2 - s.ox; if (T.flip !== undefined && T.flip !== !!o.flip) { T.e += T.mid - mid; T.t = o.now; } T.flip = !!o.flip; T.mid = mid; const u = Math.min(1, Math.max(0, (o.now - T.t) / 0.3)); if (u >= 1) T.e = 0; x += T.e * (1 - u) * (1 - u); }
+      W.reset(); W.g.drawImage(s.cv, on(x, s.ox), on(y, s.oy), s.w, s.h); return;
+    }
     W.reset(); W.g.drawImage(s.cv, Math.round(x - s.ox), Math.round(y - s.oy), s.w, s.h);
   }
-  window.WK_ACTORS = { SIZE, GAP, draw, sprite, prebake, pending, ready };
+  window.WK_ACTORS = { fill: false, SIZE, GAP, draw, sprite, prebake, pending, ready };
 })();

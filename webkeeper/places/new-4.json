@@ -1,0 +1,28 @@
+{
+  "place": "noon",
+  "name": "opens at",
+  "idea": "two plates say ON and NO; turned round, together, they say when it opens",
+  "seed": 24,
+  "extent": [48, 6, 112, 42],
+  "light": {"ambient": 0.3, "pools": [{"at": [80, 28], "rad": 420}]},
+  "ground": [
+    {"brush": "plank", "block": [56, 25, 104, 38]},
+    {"brush": "plank", "block": [73.5, 12, 86.5, 25]},
+    {"brush": "brick", "block": [56, 22, 73.5, 25]},
+    {"brush": "brick", "block": [86.5, 22, 104, 25]}
+  ],
+  "words": [
+    {"id": "a", "text": "ON", "on": "left", "size": 42, "pitch": 30, "thick": 5, "up": 3, "ink": ["redDim", "red"], "inks": {"noon": ["phosphorDim", "phosphor"]}},
+    {"id": "b", "text": "NO", "on": "right", "size": 42, "pitch": 30, "thick": 5, "up": 3, "ink": ["redDim", "red"], "inks": {"noon": ["phosphorDim", "phosphor"]}}
+  ],
+  "reads": [{"reads": "NOON", "flag": "noon"}],
+  "live": [
+    {"kind": "plate", "id": "left", "px": [608, 480], "r": 31, "secs": 0.7, "edge": 2},
+    {"kind": "plate", "id": "right", "px": [672, 480], "r": 31, "secs": 0.7, "edge": 2},
+    {"kind": "bar", "cells": [75, 24, 85, 25], "needs": "noon", "says": "noon."}
+  ],
+  "scenes": [{"id": "lunch", "free": true, "on": {"flag": "noon"}, "steps": [{"bubble": "harold", "text": "lunch.", "for": 1.4}]}],
+  "actors": [{"who": "harold", "at": [69, 34], "face": "east"}],
+  "exits": [{"cells": [56, 37, 104, 38], "to": "0.2", "arrive": [69, 34]}],
+  "walk": {"area": [[56, 25, 104, 38], [75, 24, 85, 25], [56, 12, 104, 22], [75, 22, 85, 24]]}
+}

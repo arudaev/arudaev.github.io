@@ -1038,6 +1038,21 @@
    "rad": 320
   },
   {
+   "id": "to-the-fair",
+   "thing": "sign",
+   "foot": [
+    87,
+    18
+   ],
+   "board": [
+    82,
+    13,
+    91,
+    15
+   ],
+   "text": "the fair"
+  },
+  {
    "id": "sign",
    "thing": "sign",
    "foot": [
@@ -1186,6 +1201,20 @@
    "to": "0.3",
    "way": "on",
    "open": true
+  },
+  {
+   "cells": [
+    94,
+    17,
+    98,
+    18
+   ],
+   "to": "fair",
+   "file": "new-1",
+   "arrive": [
+    96,
+    21
+   ]
   }
  ],
  "walk": {

@@ -717,5 +717,105 @@
    ],
    "dir": "col"
   }
+ ],
+ "stations": [
+  {
+   "id": "lamp-out",
+   "name": "lamp out",
+   "area": [
+    0,
+    17,
+    46,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    6,
+    30
+   ],
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "solve": "R18U3RLDRLDRLDR"
+  },
+  {
+   "id": "across",
+   "name": "across",
+   "area": [
+    40,
+    17,
+    86,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    44,
+    30
+   ],
+   "streams": [
+    "across"
+   ],
+   "done": {
+    "reach": [
+     78,
+     26,
+     86,
+     34
+    ]
+   },
+   "solve": "R6U6R16L10D12R11L14U5R13L5U5R6L8D13R8L19U5R19U3R11"
+  },
+  {
+   "id": "again",
+   "name": "and across again",
+   "area": [
+    64,
+    17,
+    112,
+    43
+   ],
+   "puzzle": true,
+   "after": "across",
+   "streams": [
+    "again"
+   ],
+   "done": {
+    "reach": [
+     106,
+     26,
+     112,
+     34
+    ]
+   },
+   "solve": "RD7AL3U8R18L17UR17L17D2R17L18U3R18DR12"
+  },
+  {
+   "id": "corners",
+   "name": "light both corners",
+   "area": [
+    106,
+    17,
+    160,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    108,
+    25
+   ],
+   "streams": [
+    "lamp",
+    "post"
+   ],
+   "done": {
+    "flags": [
+     "lamp",
+     "post"
+    ]
+   },
+   "solve": "R6D2R16L11DR11L7U5R2URDLDR5D3L3UR3L17UL2D4R6U7RD7R7U5RD5"
+  }
  ]
 }

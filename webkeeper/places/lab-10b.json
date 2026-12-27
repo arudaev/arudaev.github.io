@@ -1,0 +1,618 @@
+{
+ "place": "lab-10b",
+ "name": "the lab: carrying, the page below",
+ "idea": "the area below lab 10, joined to it at its top edge: the r carried down in Harold's pocket goes into the gap of a dead link (page twelve, 1.8), and a plank too long to carry is pushed whole, a cell a push, across a ditch it then holds Harold up over (chapter 4's OWN) (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "a letter carried down a page; a plank pushed whole",
+ "chapter": 0,
+ "version": 1,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "seed": 1021,
+ "pocket": "walk",
+ "north": "lab-10",
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     122,
+     26
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     64,
+     28
+    ],
+    "rad": 240,
+    "k": 0.65
+   },
+   {
+    "at": [
+     141,
+     6
+    ],
+    "rad": 200,
+    "k": 0.5
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     60,
+     30,
+     6,
+     5
+    ],
+    "k": 0.6
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "page 12 of 12",
+   "more >",
+   "older entries"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -0.5,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    20,
+    30,
+    12,
+    6
+   ],
+   "amt": 0.85,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    110,
+    40,
+    6,
+    1.8
+   ]
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     141,
+     -1
+    ],
+    [
+     141,
+     18
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     44,
+     30
+    ],
+    [
+     80,
+     29.6
+    ],
+    [
+     120,
+     30
+    ],
+    [
+     146,
+     29.6
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     44,
+     30
+    ],
+    [
+     80,
+     29.6
+    ],
+    [
+     120,
+     30
+    ],
+    [
+     146,
+     29.6
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    100,
+    20.5,
+    146,
+    36
+   ],
+   "edge": 1.5
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    100,
+    20.5,
+    146,
+    36
+   ],
+   "amt": 0.35,
+   "edge": 1.5
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    44,
+    20.5,
+    90,
+    38
+   ],
+   "edge": 1.5
+  },
+  {
+   "brush": "ditch",
+   "rect": [
+    57,
+    14,
+    63,
+    47
+   ],
+   "edge": 0.05
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    69,
+    24
+   ],
+   "r": [
+    1.2,
+    0.8
+   ],
+   "seed": 1031,
+   "moss": 0.3
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -0.6
+    ],
+    [
+     134,
+     -0.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1023
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     148,
+     -0.6
+    ],
+    [
+     164,
+     -0.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1024
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     134,
+     -1
+    ],
+    [
+     134,
+     16.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1025
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     148,
+     -1
+    ],
+    [
+     148,
+     16.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1026
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     41,
+     -1
+    ],
+    [
+     41,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1027
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     93,
+     0
+    ],
+    [
+     93,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1028
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     151,
+     0
+    ],
+    [
+     151,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1029
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 1033,
+   "at": [
+    112,
+    15
+   ],
+   "h": 12
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     93,
+     33.4
+    ],
+    [
+     93,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1034
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 1035,
+   "at": [
+    76,
+    47
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     52
+    ],
+    [
+     164,
+     52.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1036
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "page twelve",
+   "at": [
+    112,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "e1",
+   "text": "mo_e",
+   "at": [
+    120,
+    24
+   ],
+   "dir": "row",
+   "entry": "more",
+   "gate": "g1"
+  },
+  {
+   "id": "gate1",
+   "text": "SHUT",
+   "cells": [
+    [
+     92,
+     29
+    ],
+    [
+     93,
+     29
+    ],
+    [
+     92,
+     30
+    ],
+    [
+     93,
+     30
+    ]
+   ],
+   "shut": "g1"
+  },
+  {
+   "id": "s2",
+   "text": "owned, it moves whole",
+   "at": [
+    64,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "plank",
+   "text": "======",
+   "at": [
+    72,
+    24
+   ],
+   "dir": "row",
+   "whole": true
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    140,
+    3
+   ],
+   "face": "east"
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    94,
+    17,
+    150,
+    43
+   ],
+   "as": "harold",
+   "text": "a gap in the link · {A} facing it puts down what you carry",
+   "for": 4
+  },
+  {
+   "area": [
+    42,
+    17,
+    92,
+    43
+   ],
+   "as": "harold",
+   "text": "walk into the plank: it moves whole · on it, it holds you up",
+   "for": 4
+  }
+ ],
+ "exits": [
+  {
+   "edge": "north",
+   "cols": [
+    138,
+    143
+   ],
+   "to": "lab-10",
+   "way": "back"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    138,
+    0,
+    144,
+    17
+   ],
+   [
+    94,
+    17,
+    150,
+    43
+   ],
+   [
+    120,
+    23,
+    121,
+    24
+   ],
+   [
+    92,
+    29,
+    94,
+    31
+   ],
+   [
+    42,
+    17,
+    92,
+    43
+   ]
+  ]
+ },
+ "extent": [
+  0,
+  0,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "twelve",
+   "name": "page twelve",
+   "area": [
+    94,
+    17,
+    150,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    140,
+    18
+   ],
+   "pocket": "r",
+   "learn": "the r from the area above, carried down in the pocket, goes into the dead link's gap: a letter put down on a line's blank is part of the line",
+   "done": {
+    "flags": [
+     "g1"
+    ]
+   },
+   "solve": "L18D5A"
+  },
+  {
+   "id": "plank",
+   "name": "owned, it moves whole",
+   "area": [
+    42,
+    17,
+    92,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    88,
+    30
+   ],
+   "learn": "a plank six cells long moves a cell a push, all of it; across the ditch it holds harold up",
+   "done": {
+    "reach": [
+     44,
+     24,
+     55,
+     36
+    ]
+   },
+   "solve": "L10U7L7DR7DL25"
+  }
+ ]
+}

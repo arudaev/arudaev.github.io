@@ -1,0 +1,19 @@
+{
+  "place": "market.4",
+  "name": "the canal",
+  "idea": "the T falls off OVER THERE, and the crowd lies down as a bridge",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "east": "market-5",
+  "seed": 26,
+  "grade": "bazaar",
+  "extent": [0, 0, 160, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [{"brush": "clear", "rect": [0, 0, 160, 45]}],
+  "live": [{"kind": "market", "at": 2}],
+  "words": [],
+  "actors": [{"who": "harold", "at": [4, 23], "face": "east"}],
+  "exits": [],
+  "walk": {"area": [[0, 13, 160, 27]]}
+}

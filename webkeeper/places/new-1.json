@@ -1,0 +1,36 @@
+{
+  "place": "fair",
+  "name": "the offline fair",
+  "idea": "NO on a round plate, turned by a quack, says ON",
+  "seed": 21,
+  "hint": "{A}: quack",
+  "view": [36, 25],
+  "extent": [16, 0, 144, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [
+    {"brush": "clear", "rect": [16, 0, 144, 45]}
+  ],
+  "words": [
+    {"id": "no", "text": "NO", "on": "gate", "size": 50, "pitch": 36, "thick": 6, "up": 4, "ink": ["redDim", "red"], "inks": {"open": ["phosphorDim", "phosphor"]}},
+    {"id": "on", "text": "ON", "on": "switch", "size": 32, "pitch": 22, "thick": 4, "up": 3, "ink": [["ink", "beigeDim", 0.3], "beigeDim"], "soon": [["ink", "redDim", 0.5], "redDim"], "inks": {"alight": ["phosphorDim", "phosphor"], "fizz": [["ink", "redDim", 0.5], "red"]}}
+  ],
+  "reads": [
+    {"reads": "ON", "of": "no", "flag": "open"},
+    {"reads": "ON", "of": "on", "in": [740, 220, 810, 280], "flag": "lit", "keep": true},
+    {"reads": "NO", "of": "on", "in": [740, 220, 810, 280], "flag": "wrong"}
+  ],
+  "live": [
+    {"kind": "plate", "id": "gate", "px": [640, 572], "r": 64, "secs": 0.75, "edge": 3, "glow": {"red": 0.3, "unless": "open"}, "unless": "lit", "then": {"flag": "lit", "turns": 1}},
+    {"kind": "plate", "id": "ride", "px": [640, 262], "r": 200, "secs": 1.45, "heavy": true, "up": 12, "wide": 40, "dots": 9, "look": "own", "unless": "lit", "runs": {"flag": "lit", "after": 1.3, "rest": 0.24, "push": 0.5, "most": 1.5, "reach": 160}},
+    {"kind": "fair", "ride": "ride", "switch": "switch"},
+    {"kind": "plate", "id": "switch", "on": "ride", "arm": 134, "half": 1, "r": 38, "secs": 0.7, "wide": 26, "dots": 8, "edge": 2, "glow": {"red": 0.3}, "unless": "lit"},
+    {"kind": "fair-cable"},
+    {"kind": "bar", "cells": [75, 30, 85, 31], "needs": "open", "says": "no."},
+    {"kind": "look", "in": [0, 30.375, 160, 45], "at": [80, 31]},
+    {"kind": "look", "at": [80, 13.4], "needs": "lit", "after": 0.9},
+    {"kind": "look", "at": [80, 17.8]}
+  ],
+  "actors": [{"who": "harold", "at": [70, 39], "face": "east"}],
+  "exits": [{"cells": [48, 43, 112, 44], "to": "0.2", "arrive": [70, 39]}],
+  "walk": {"area": [[51, 9, 109, 30], [75, 29, 85, 33], [48, 32, 112, 44]]}
+}

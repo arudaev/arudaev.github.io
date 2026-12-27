@@ -1,0 +1,18 @@
+{
+  "place": "market.5",
+  "name": "the last page",
+  "idea": "NOBODY WAS HERE turns into HAROLD WAS HERE",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "seed": 27,
+  "grade": "bazaar",
+  "extent": [0, 0, 160, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [{"brush": "clear", "rect": [0, 0, 160, 45]}],
+  "live": [{"kind": "market", "at": 3}],
+  "words": [],
+  "actors": [{"who": "harold", "at": [4, 23], "face": "east"}],
+  "exits": [{"edge": "east", "rows": [13, 27], "to": "0.3"}],
+  "walk": {"area": [[0, 13, 160, 27]]}
+}

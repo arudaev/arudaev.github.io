@@ -1,0 +1,974 @@
+{
+ "place": "lab-7",
+ "name": "the lab: colours",
+ "chapter": 0,
+ "idea": "every page's colours on one room (design/couch-games/07-LOOK.md#each-pages-colours): ground, grass, a path, stone, a pool that mirrors the lamp and the tree, mist, a sign with loose letters and Harold; a sign per page along the top paints the whole room in that page's grade when Harold presses A at it",
+ "learn": "which page a screenshot is from",
+ "version": 1,
+ "seed": 707,
+ "grade": "meadow",
+ "grades": true,
+ "fit": [
+  0,
+  11,
+  160,
+  46
+ ],
+ "frame": [
+  80,
+  28
+ ],
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     114,
+     33
+    ],
+    "rad": 260,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.6,
+  "streaks": 0.22,
+  "hollows": [
+   {
+    "rect": [
+     58,
+     30,
+     102,
+     40
+    ],
+    "k": 0.55
+   },
+   {
+    "disc": [
+     140,
+     40,
+     12,
+     3
+    ],
+    "k": 0.4
+   }
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    12,
+    36,
+    11,
+    3
+   ],
+   "amt": 0.75,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    128,
+    41,
+    13,
+    2.6
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    40,
+    20.5,
+    14,
+    2.2
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    112,
+    21,
+    12,
+    2.2
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    26,
+    42,
+    12,
+    2.2
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    116,
+    34,
+    8,
+    2
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    36,
+    39,
+    9,
+    2
+   ]
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    150,
+    22,
+    6,
+    1.6
+   ]
+  },
+  {
+   "brush": "moss",
+   "disc": [
+    52,
+    38,
+    7,
+    1.6
+   ],
+   "amt": 0.55
+  },
+  {
+   "brush": "short",
+   "line": [
+    [
+     -4,
+     25
+    ],
+    [
+     30,
+     25.6
+    ],
+    [
+     60,
+     26.4
+    ],
+    [
+     100,
+     26.2
+    ],
+    [
+     130,
+     25.4
+    ],
+    [
+     164,
+     25
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.7,
+   "edge": 1.4
+  },
+  {
+   "brush": "soil",
+   "line": [
+    [
+     -4,
+     25
+    ],
+    [
+     30,
+     25.6
+    ],
+    [
+     60,
+     26.4
+    ],
+    [
+     100,
+     26.2
+    ],
+    [
+     130,
+     25.4
+    ],
+    [
+     164,
+     25
+    ]
+   ],
+   "width": 3,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     25
+    ],
+    [
+     30,
+     25.6
+    ],
+    [
+     60,
+     26.4
+    ],
+    [
+     100,
+     26.2
+    ],
+    [
+     130,
+     25.4
+    ],
+    [
+     164,
+     25
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     25
+    ],
+    [
+     30,
+     25.6
+    ],
+    [
+     60,
+     26.4
+    ],
+    [
+     100,
+     26.2
+    ],
+    [
+     130,
+     25.4
+    ],
+    [
+     164,
+     25
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    58,
+    30,
+    102,
+    40
+   ],
+   "amt": 0.5,
+   "edge": 1.2
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    60,
+    31,
+    100,
+    39
+   ],
+   "amt": 0.9
+  },
+  {
+   "brush": "water",
+   "rect": [
+    61,
+    32,
+    99,
+    38.4
+   ],
+   "edge": 0.5,
+   "rough": 0.6
+  },
+  {
+   "brush": "reeds",
+   "disc": [
+    62,
+    31.4,
+    4,
+    1.2
+   ],
+   "amt": 0.85
+  },
+  {
+   "brush": "reeds",
+   "disc": [
+    99,
+    38,
+    4,
+    1.2
+   ],
+   "amt": 0.85
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    44,
+    34
+   ],
+   "r": [
+    7,
+    2.6
+   ],
+   "seed": 21,
+   "moss": 0.5
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    140,
+    33
+   ],
+   "r": [
+    5,
+    2
+   ],
+   "seed": 23,
+   "moss": 0.4
+  },
+  {
+   "brush": "scree",
+   "disc": [
+    46,
+    37.4,
+    6,
+    1.2
+   ],
+   "amt": 0.6
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -2.2
+    ],
+    [
+     164,
+     -1.8
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 90
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 712,
+   "at": [
+    24,
+    29
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 752,
+   "at": [
+    82,
+    28.6
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 730,
+   "at": [
+    124,
+    30
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    140,
+    37
+   ],
+   "r": [
+    6,
+    2
+   ],
+   "seed": 31
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 742,
+   "at": [
+    8,
+    10
+   ],
+   "h": 10
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 713,
+   "at": [
+    154,
+    10
+   ],
+   "h": 10
+  }
+ ],
+ "front": [
+  {
+   "brush": "tall",
+   "rect": [
+    -4,
+    45,
+    164,
+    51
+   ],
+   "edge": 1.5,
+   "amt": 0.6
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    8,
+    47
+   ],
+   "r": [
+    9,
+    2.6
+   ],
+   "seed": 36
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    150,
+    47
+   ],
+   "r": [
+    10,
+    3
+   ],
+   "seed": 33
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     52.2
+    ],
+    [
+     164,
+     52
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 91
+  }
+ ],
+ "things": [
+  {
+   "id": "g-couch",
+   "thing": "sign",
+   "foot": [
+    10,
+    18
+   ],
+   "board": [
+    6,
+    14,
+    14,
+    16
+   ],
+   "text": "couch"
+  },
+  {
+   "id": "g-meadow",
+   "thing": "sign",
+   "foot": [
+    24,
+    18
+   ],
+   "board": [
+    20,
+    14,
+    29,
+    16
+   ],
+   "text": "meadow"
+  },
+  {
+   "id": "g-camp",
+   "thing": "sign",
+   "foot": [
+    38,
+    18
+   ],
+   "board": [
+    35,
+    14,
+    42,
+    16
+   ],
+   "text": "camp"
+  },
+  {
+   "id": "g-guestbook",
+   "thing": "sign",
+   "foot": [
+    52,
+    18
+   ],
+   "board": [
+    46,
+    14,
+    58,
+    16
+   ],
+   "text": "guestbook"
+  },
+  {
+   "id": "g-midi",
+   "thing": "sign",
+   "foot": [
+    66,
+    18
+   ],
+   "board": [
+    63,
+    14,
+    70,
+    16
+   ],
+   "text": "midi"
+  },
+  {
+   "id": "g-frames",
+   "thing": "sign",
+   "foot": [
+    80,
+    18
+   ],
+   "board": [
+    76,
+    14,
+    85,
+    16
+   ],
+   "text": "frames"
+  },
+  {
+   "id": "g-bazaar",
+   "thing": "sign",
+   "foot": [
+    94,
+    18
+   ],
+   "board": [
+    90,
+    14,
+    99,
+    16
+   ],
+   "text": "bazaar"
+  },
+  {
+   "id": "g-den",
+   "thing": "sign",
+   "foot": [
+    108,
+    18
+   ],
+   "board": [
+    105,
+    14,
+    111,
+    16
+   ],
+   "text": "den"
+  },
+  {
+   "id": "g-site",
+   "thing": "sign",
+   "foot": [
+    122,
+    18
+   ],
+   "board": [
+    119,
+    14,
+    126,
+    16
+   ],
+   "text": "site"
+  },
+  {
+   "id": "g-sea",
+   "thing": "sign",
+   "foot": [
+    136,
+    18
+   ],
+   "board": [
+    133,
+    14,
+    139,
+    16
+   ],
+   "text": "sea"
+  },
+  {
+   "id": "g-tower",
+   "thing": "sign",
+   "foot": [
+    150,
+    18
+   ],
+   "board": [
+    146,
+    14,
+    154,
+    16
+   ],
+   "text": "tower"
+  },
+  {
+   "id": "sign",
+   "thing": "sign",
+   "foot": [
+    92,
+    30
+   ],
+   "board": [
+    88,
+    26,
+    96,
+    28
+   ],
+   "accent": true
+  },
+  {
+   "id": "lamp",
+   "thing": "lamp",
+   "foot": [
+    70,
+    30
+   ],
+   "rad": 300
+  }
+ ],
+ "words": [
+  {
+   "id": "quack",
+   "text": "QUACK",
+   "at": [
+    90,
+    27
+   ],
+   "dir": "row",
+   "on": "sign"
+  }
+ ],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    54,
+    27
+   ],
+   "face": "east"
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    22,
+    28
+   ],
+   "to": "lab-5",
+   "way": "back"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    19,
+    160,
+    43
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 12
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  57
+ ],
+ "think": [
+  "colours",
+  "#0A1416",
+  "which page is this"
+ ],
+ "scenes": [
+  {
+   "id": "g-couch",
+   "on": {
+    "press": [
+     9,
+     17,
+     11,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the couch's colours",
+   "steps": [
+    {
+     "grade": "couch"
+    }
+   ]
+  },
+  {
+   "id": "g-meadow",
+   "on": {
+    "press": [
+     23,
+     17,
+     25,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the meadow's colours",
+   "steps": [
+    {
+     "grade": "meadow"
+    }
+   ]
+  },
+  {
+   "id": "g-camp",
+   "on": {
+    "press": [
+     37,
+     17,
+     39,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the camp's colours",
+   "steps": [
+    {
+     "grade": "camp"
+    }
+   ]
+  },
+  {
+   "id": "g-guestbook",
+   "on": {
+    "press": [
+     51,
+     17,
+     53,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the guestbook's colours",
+   "steps": [
+    {
+     "grade": "guestbook"
+    }
+   ]
+  },
+  {
+   "id": "g-midi",
+   "on": {
+    "press": [
+     65,
+     17,
+     67,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the midi hall's colours",
+   "steps": [
+    {
+     "grade": "midi"
+    }
+   ]
+  },
+  {
+   "id": "g-frames",
+   "on": {
+    "press": [
+     79,
+     17,
+     81,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the frames canyon's colours",
+   "steps": [
+    {
+     "grade": "frames"
+    }
+   ]
+  },
+  {
+   "id": "g-bazaar",
+   "on": {
+    "press": [
+     93,
+     17,
+     95,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the bazaar's colours",
+   "steps": [
+    {
+     "grade": "bazaar"
+    }
+   ]
+  },
+  {
+   "id": "g-den",
+   "on": {
+    "press": [
+     107,
+     17,
+     109,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the den's colours",
+   "steps": [
+    {
+     "grade": "den"
+    }
+   ]
+  },
+  {
+   "id": "g-site",
+   "on": {
+    "press": [
+     121,
+     17,
+     123,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the building site's colours",
+   "steps": [
+    {
+     "grade": "site"
+    }
+   ]
+  },
+  {
+   "id": "g-sea",
+   "on": {
+    "press": [
+     135,
+     17,
+     137,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the 404 sea's colours",
+   "steps": [
+    {
+     "grade": "sea"
+    }
+   ]
+  },
+  {
+   "id": "g-tower",
+   "on": {
+    "press": [
+     149,
+     17,
+     151,
+     19
+    ]
+   },
+   "once": false,
+   "free": true,
+   "label": "the clocktower's colours",
+   "steps": [
+    {
+     "grade": "tower"
+    }
+   ]
+  }
+ ]
+}

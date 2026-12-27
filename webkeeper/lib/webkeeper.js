@@ -13,6 +13,7 @@
     phosphorDeep: '#0F4A22', beigeDim: '#8A8270', yellowDim: '#B8962C', redDim: '#8C2A33',
     burgundy: '#A23A44',
     brown: '#A0683F', brownDim: '#5E3C25',            // Mishka only
+    missing: '#FF00FF',                               // --missing-tex: the 404 sea's cracks only (lib/decisions.js grades.sea)
   };
   const RAINBOW = ['#E63946', '#F28C28', '#FFE14D', '#33FF66', '#3F7FE0', '#8E44AD'];   // the rainbow only
 

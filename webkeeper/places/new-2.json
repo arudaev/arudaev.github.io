@@ -1,0 +1,19 @@
+{
+  "place": "new.2",
+  "name": "click here",
+  "idea": "sixty visitors run to wherever HERE lies",
+  "seed": 22,
+  "grade": "bazaar",
+  "extent": [20, 0, 140, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [
+    {"brush": "clear", "rect": [20, 0, 140, 45]}
+  ],
+  "live": [
+    {"kind": "crowd"}
+  ],
+  "words": [],
+  "actors": [{"who": "harold", "at": [77, 24], "face": "east"}],
+  "exits": [],
+  "walk": {"area": [[39, 13, 121, 27]]}
+}

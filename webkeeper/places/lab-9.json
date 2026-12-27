@@ -1,0 +1,1624 @@
+{
+ "place": "lab-9",
+ "name": "the lab: the rings",
+ "chapter": 0,
+ "idea": "the six rings and what a quack does on a page: hold A and the ring wheel turns round Harold, a ring every half second, and letting go quacks with it; the wind takes what a quack loosens; the slow ring hangs three ticks; the echo comes again on the next three beats and sends a letter on further down a lane; colour sight grades the letters where a word wants to stand; the blueprint shows faintly what the letters could become; the big ring reaches twice as far and takes apart what you kept; the guide draws a line between two built things and carries a riding letter along it; a quack on the sea lifts a letter out of the water for a click; and two rings that only work in one order (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "hold the quack, choose the ring",
+ "version": 1,
+ "seed": 977,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "deadEnds": true,
+ "clock": {
+  "beat": 96
+ },
+ "rings": [
+  "slow",
+  "echo",
+  "sight",
+  "big",
+  "blueprint",
+  "guide"
+ ],
+ "ring": {
+  "reach": 10
+ },
+ "quack": "unmake",
+ "quacks": [
+  {
+   "area": [
+    0,
+    4,
+    31,
+    20
+   ],
+   "quack": "loosen"
+  },
+  {
+   "area": [
+    33,
+    4,
+    63,
+    20
+   ],
+   "quack": "loosen"
+  },
+  {
+   "area": [
+    65,
+    4,
+    95,
+    20
+   ],
+   "quack": "ride"
+  },
+  {
+   "area": [
+    33,
+    23,
+    63,
+    43
+   ],
+   "quack": "lift",
+   "clock": "click"
+  },
+  {
+   "area": [
+    65,
+    23,
+    95,
+    43
+   ],
+   "quack": "unmake",
+   "clock": "click"
+  },
+  {
+   "area": [
+    97,
+    23,
+    127,
+    43
+   ],
+   "quack": "unmake",
+   "clock": "click"
+  }
+ ],
+ "wind": {
+  "toward": "east",
+  "k": 1,
+  "area": [
+   0,
+   4,
+   63,
+   20
+  ]
+ },
+ "sight": [
+  {
+   "word": "POST",
+   "at": [
+    108,
+    12
+   ],
+   "dir": "row"
+  }
+ ],
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     15,
+     12
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     80,
+     12
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     143,
+     12
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     48,
+     36
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     112,
+     33
+    ],
+    "rad": 230,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": []
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "loading",
+   "buffering",
+   "please wait"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     21
+    ],
+    [
+     40,
+     20.8
+    ],
+    [
+     80,
+     21.2
+    ],
+    [
+     120,
+     20.8
+    ],
+    [
+     164,
+     21
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     21
+    ],
+    [
+     40,
+     20.8
+    ],
+    [
+     80,
+     21.2
+    ],
+    [
+     120,
+     20.8
+    ],
+    [
+     164,
+     21
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    1,
+    9.6,
+    5.2,
+    11.2
+   ],
+   "edge": 0.4
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    1,
+    9.8,
+    5,
+    11
+   ],
+   "amt": 0.5,
+   "edge": 0.4
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    79.6,
+    14.2,
+    90.4,
+    16.4
+   ],
+   "edge": 0.8
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    79.8,
+    14.4,
+    90.2,
+    16
+   ],
+   "amt": 0.35,
+   "edge": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    106,
+    11.2,
+    114,
+    13
+   ],
+   "edge": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    12,
+    24,
+    21,
+    42
+   ],
+   "edge": 0.8
+  },
+  {
+   "brush": "water",
+   "rect": [
+    12.6,
+    24.6,
+    20.4,
+    41.4
+   ],
+   "edge": 0.6
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     36,
+     34.5
+    ],
+    [
+     52.5,
+     34.5
+    ]
+   ],
+   "width": 1.6,
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     36,
+     34.5
+    ],
+    [
+     52.5,
+     34.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     46.5,
+     28
+    ],
+    [
+     46.5,
+     34.5
+    ]
+   ],
+   "width": 1.6,
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     46.5,
+     28
+    ],
+    [
+     46.5,
+     34.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    76.6,
+    26.6,
+    89.4,
+    40.4
+   ],
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     77.5,
+     27.5
+    ],
+    [
+     88.5,
+     27.5
+    ],
+    [
+     88.5,
+     39.5
+    ],
+    [
+     77.5,
+     39.5
+    ],
+    [
+     77.5,
+     27.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    78,
+    28,
+    88,
+    39
+   ],
+   "amt": 0.4,
+   "edge": 0.6
+  },
+  {
+   "brush": "reeds",
+   "rect": [
+    75,
+    24,
+    76.8,
+    42
+   ],
+   "amt": 0.6,
+   "edge": 0.4
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    112.6,
+    26.6,
+    124.4,
+    40.4
+   ],
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     113.5,
+     27.5
+    ],
+    [
+     123.5,
+     27.5
+    ],
+    [
+     123.5,
+     39.5
+    ],
+    [
+     113.5,
+     39.5
+    ],
+    [
+     113.5,
+     27.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    114,
+    28,
+    123,
+    39
+   ],
+   "amt": 0.4,
+   "edge": 0.6
+  },
+  {
+   "brush": "reeds",
+   "rect": [
+    111,
+    24,
+    112.8,
+    42
+   ],
+   "amt": 0.6,
+   "edge": 0.4
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     121.5,
+     28
+    ],
+    [
+     121.5,
+     38.5
+    ]
+   ],
+   "width": 0.7,
+   "edge": 0.3
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     1.6
+    ],
+    [
+     164,
+     1.4
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 903
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31.5,
+     1.6
+    ],
+    [
+     31.5,
+     19.2
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 904
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63.5,
+     1.6
+    ],
+    [
+     63.5,
+     19.2
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 905
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95.5,
+     1.6
+    ],
+    [
+     95.5,
+     19.2
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 906
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127.5,
+     1.6
+    ],
+    [
+     127.5,
+     19.2
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 907
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    3,
+    8.6
+   ],
+   "r": [
+    2.6,
+    0.9
+   ],
+   "seed": 931,
+   "moss": 0.3
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    10.5,
+    10.2
+   ],
+   "r": [
+    0.9,
+    0.6
+   ],
+   "seed": 933,
+   "moss": 0.4
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    52.5,
+    9.6
+   ],
+   "r": [
+    1.4,
+    2.4
+   ],
+   "seed": 941,
+   "moss": 0.4
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    85.5,
+    14
+   ],
+   "r": [
+    5,
+    0.7
+   ],
+   "seed": 951,
+   "moss": 0.3
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    77,
+    15
+   ],
+   "r": [
+    2.2,
+    0.7
+   ],
+   "seed": 952,
+   "moss": 0.3
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     46
+    ],
+    [
+     164,
+     46.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 920
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31.5,
+     24
+    ],
+    [
+     31.5,
+     46
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 914
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63.5,
+     24
+    ],
+    [
+     63.5,
+     46
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 915
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95.5,
+     24
+    ],
+    [
+     95.5,
+     46
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 916
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127.5,
+     24
+    ],
+    [
+     127.5,
+     46
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 917
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    3,
+    12.4
+   ],
+   "r": [
+    2.6,
+    0.9
+   ],
+   "seed": 932,
+   "moss": 0.3
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "the wind takes it",
+   "at": [
+    3,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lamp",
+   "text": "LAMP",
+   "cells": [
+    [
+     1,
+     10
+    ],
+    [
+     7,
+     10
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     9,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "the slow ring",
+   "at": [
+    35,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "rain",
+   "text": "RAIN",
+   "cells": [
+    [
+     50,
+     8
+    ],
+    [
+     47,
+     9
+    ],
+    [
+     50,
+     10
+    ],
+    [
+     50,
+     11
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "the echo",
+   "at": [
+    67,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "door",
+   "text": "DOOR",
+   "cells": [
+    [
+     80,
+     14
+    ],
+    [
+     87,
+     15
+    ],
+    [
+     88,
+     15
+    ],
+    [
+     89,
+     15
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "colour sight",
+   "at": [
+    99,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "post",
+   "text": "PSOT",
+   "cells": [
+    [
+     108,
+     12
+    ],
+    [
+     109,
+     12
+    ],
+    [
+     110,
+     12
+    ],
+    [
+     111,
+     12
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "the blueprint",
+   "at": [
+    131,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "wd",
+   "text": "WINDOOR",
+   "cells": [
+    [
+     140,
+     5
+    ],
+    [
+     142,
+     8
+    ],
+    [
+     138,
+     9
+    ],
+    [
+     140,
+     12
+    ],
+    [
+     143,
+     11
+    ],
+    [
+     141,
+     13
+    ],
+    [
+     145,
+     10
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "the big ring",
+   "at": [
+    2,
+    24
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "wind6",
+   "text": "WIND",
+   "at": [
+    6,
+    34
+   ],
+   "dir": "row",
+   "built": true
+  },
+  {
+   "id": "lamp6",
+   "text": "LAMP",
+   "at": [
+    24,
+    30
+   ],
+   "dir": "col",
+   "built": true
+  },
+  {
+   "id": "s7",
+   "text": "lifted a click",
+   "at": [
+    35,
+    24
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "boat",
+   "text": "BOAT",
+   "cells": [
+    [
+     42,
+     34
+    ],
+    [
+     46,
+     30
+    ],
+    [
+     51,
+     34
+    ],
+    [
+     52,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "text": "the guide",
+   "at": [
+    67,
+    24
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "rain8",
+   "text": "RAIN",
+   "cells": [
+    [
+     82,
+     32
+    ],
+    [
+     77,
+     35
+    ],
+    [
+     82,
+     34
+    ],
+    [
+     82,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "wind8",
+   "text": "WIND",
+   "at": [
+    70,
+    34
+   ],
+   "dir": "row",
+   "built": true
+  },
+  {
+   "id": "lamp8",
+   "text": "LAMP",
+   "at": [
+    83,
+    33
+   ],
+   "dir": "row",
+   "built": true
+  },
+  {
+   "id": "s9",
+   "text": "the guide, then the big ring",
+   "at": [
+    99,
+    24
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "rain9",
+   "text": "RAIN",
+   "cells": [
+    [
+     120,
+     32
+    ],
+    [
+     113,
+     34
+    ],
+    [
+     120,
+     34
+    ],
+    [
+     120,
+     35
+    ]
+   ]
+  },
+  {
+   "id": "post9",
+   "text": "POST",
+   "cells": [
+    [
+     121,
+     28
+    ],
+    [
+     121,
+     29
+    ],
+    [
+     121,
+     30
+    ],
+    [
+     121,
+     31
+    ]
+   ]
+  },
+  {
+   "id": "wind9",
+   "text": "WIND",
+   "at": [
+    106,
+    34
+   ],
+   "dir": "row",
+   "built": true
+  },
+  {
+   "id": "stop9",
+   "text": "STOP",
+   "at": [
+    121,
+    32
+   ],
+   "dir": "col",
+   "built": true
+  }
+ ],
+ "currents": [
+  {
+   "id": "main",
+   "path": [
+    [
+     36,
+     34
+    ],
+    [
+     52,
+     34
+    ]
+   ],
+   "clock": "click"
+  },
+  {
+   "id": "branch",
+   "path": [
+    [
+     46,
+     28
+    ],
+    [
+     46,
+     34
+    ],
+    [
+     52,
+     34
+    ]
+   ],
+   "clock": "click"
+  },
+  {
+   "id": "loop8",
+   "path": [
+    [
+     77,
+     27
+    ],
+    [
+     88,
+     27
+    ],
+    [
+     88,
+     39
+    ],
+    [
+     77,
+     39
+    ]
+   ],
+   "loop": true,
+   "clock": "click"
+  },
+  {
+   "id": "loop9",
+   "path": [
+    [
+     113,
+     27
+    ],
+    [
+     123,
+     27
+    ],
+    [
+     123,
+     39
+    ],
+    [
+     113,
+     39
+    ]
+   ],
+   "loop": true,
+   "clock": "click"
+  },
+  {
+   "id": "drop9",
+   "path": [
+    [
+     121,
+     28
+    ],
+    [
+     121,
+     38
+    ]
+   ],
+   "clock": "click"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "floor",
+   "path": [
+    [
+     80,
+     15
+    ],
+    [
+     89,
+     15
+    ]
+   ],
+   "ride": 4
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    2,
+    21
+   ],
+   "face": "east"
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    20,
+    42
+   ],
+   "to": "lab-8",
+   "way": "back"
+  },
+  {
+   "edge": "east",
+   "rows": [
+    20,
+    22
+   ],
+   "to": "lab-10",
+   "way": "on"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    20,
+    160,
+    23
+   ],
+   [
+    5,
+    5,
+    31,
+    20
+   ],
+   [
+    1,
+    10,
+    5,
+    11
+   ],
+   [
+    33,
+    5,
+    51,
+    20
+   ],
+   [
+    51,
+    13,
+    63,
+    20
+   ],
+   [
+    65,
+    5,
+    95,
+    14
+   ],
+   [
+    65,
+    14,
+    81,
+    15
+   ],
+   [
+    65,
+    15,
+    75,
+    16
+   ],
+   [
+    80,
+    15,
+    90,
+    16
+   ],
+   [
+    65,
+    16,
+    95,
+    20
+   ],
+   [
+    97,
+    5,
+    127,
+    20
+   ],
+   [
+    129,
+    5,
+    158,
+    20
+   ],
+   [
+    0,
+    23,
+    12,
+    43
+   ],
+   [
+    21,
+    27,
+    30,
+    38
+   ],
+   [
+    33,
+    35,
+    63,
+    43
+   ],
+   [
+    56,
+    23,
+    63,
+    35
+   ],
+   [
+    65,
+    23,
+    75,
+    43
+   ],
+   [
+    75,
+    40,
+    89,
+    43
+   ],
+   [
+    78,
+    28,
+    88,
+    39
+   ],
+   [
+    97,
+    23,
+    111,
+    43
+   ],
+   [
+    111,
+    40,
+    124,
+    43
+   ],
+   [
+    114,
+    28,
+    123,
+    39
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "loosen",
+   "name": "the wind takes it",
+   "area": [
+    0,
+    4,
+    31,
+    20
+   ],
+   "puzzle": true,
+   "start": [
+    8,
+    18
+   ],
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "rings": [],
+   "solve": "U6A5"
+  },
+  {
+   "id": "slow",
+   "name": "the slow ring",
+   "area": [
+    33,
+    4,
+    63,
+    20
+   ],
+   "puzzle": true,
+   "start": [
+    40,
+    17
+   ],
+   "done": {
+    "flags": [
+     "rain"
+    ]
+   },
+   "rings": [
+    "slow"
+   ],
+   "solve": "RU5s"
+  },
+  {
+   "id": "echo",
+   "name": "the echo",
+   "area": [
+    65,
+    4,
+    95,
+    20
+   ],
+   "puzzle": true,
+   "start": [
+    70,
+    18
+   ],
+   "done": {
+    "flags": [
+     "door"
+    ]
+   },
+   "rings": [
+    "echo"
+   ],
+   "solve": "R3U5R6De"
+  },
+  {
+   "id": "sight",
+   "name": "colour sight",
+   "area": [
+    97,
+    4,
+    127,
+    20
+   ],
+   "puzzle": true,
+   "start": [
+    104,
+    17
+   ],
+   "done": {
+    "flags": [
+     "post"
+    ]
+   },
+   "rings": [],
+   "solve": "R2U2cU4R2DL2D2R2DRUR3U2L2UL2D"
+  },
+  {
+   "id": "blueprint",
+   "name": "the blueprint",
+   "area": [
+    129,
+    4,
+    158,
+    20
+   ],
+   "puzzle": true,
+   "start": [
+    133,
+    18
+   ],
+   "done": {
+    "flags": [
+     "door",
+     "wind"
+    ]
+   },
+   "rings": [],
+   "solve": "R5U6pUR3UR2U2L2DL2DL3UR2DR3D2R3ULDLD2L2UR3U3L2DR5UL2UL2D2AL4D2RU4"
+  },
+  {
+   "id": "big",
+   "name": "the big ring",
+   "area": [
+    0,
+    23,
+    31,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    4,
+    30
+   ],
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "rings": [
+    "big"
+   ],
+   "solve": "wR2DRU2RD2L4D4R4L4U2R3U2RD"
+  },
+  {
+   "id": "lift",
+   "name": "lifted a click",
+   "area": [
+    33,
+    23,
+    63,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    40,
+    38
+   ],
+   "done": {
+    "flags": [
+     "boat"
+    ]
+   },
+   "rings": [],
+   "solve": "A3UAR2U2A4"
+  },
+  {
+   "id": "guide",
+   "name": "the guide",
+   "area": [
+    65,
+    23,
+    95,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    67,
+    30
+   ],
+   "done": {
+    "flags": [
+     "rain"
+    ]
+   },
+   "rings": [
+    "guide"
+   ],
+   "solve": "A2R6D3RgU5A4"
+  },
+  {
+   "id": "order",
+   "name": "the guide, then the big ring",
+   "area": [
+    97,
+    23,
+    127,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    101,
+    30
+   ],
+   "done": {
+    "flags": [
+     "rain",
+     "post"
+    ]
+   },
+   "rings": [
+    "guide",
+    "big"
+   ],
+   "spell": true,
+   "solve": "AR8D3RgAL5DRARURDwU"
+  }
+ ]
+}

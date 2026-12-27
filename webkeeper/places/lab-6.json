@@ -1,0 +1,1065 @@
+{
+ "place": "lab-6",
+ "name": "the lab: things that move",
+ "chapter": 0,
+ "idea": "one clock for whatever moves by itself: a current that bends, a cell a tick; a loop with a cove off it, the first letter in lying deepest; a stream that only moves when you do (clicks); a belt carrying letters onto a stack, on the beat; a lane a quacked letter rides four cells on the beat, stacking against its wall, last letter first (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "the world keeps time, and waits for you when it should",
+ "version": 1,
+ "seed": 953,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "deadEnds": true,
+ "clock": {
+  "beat": 96
+ },
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     14,
+     27
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     46,
+     27
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     110,
+     27
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     142,
+     27
+    ],
+    "rad": 230,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     46,
+     23,
+     8,
+     4
+    ],
+    "k": 0.6
+   },
+   {
+    "disc": [
+     80,
+     22,
+     6,
+     4
+    ],
+    "k": 0.6
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "loading",
+   "buffering",
+   "please wait"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    14,
+    40,
+    10,
+    2.5
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    110,
+    40,
+    9,
+    2.4
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    142,
+    40,
+    6,
+    1.8
+   ]
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     5.5,
+     20.5
+    ],
+    [
+     20.5,
+     20.5
+    ],
+    [
+     20.5,
+     27.5
+    ]
+   ],
+   "width": 1.6,
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     5.5,
+     20.5
+    ],
+    [
+     20.5,
+     20.5
+    ],
+    [
+     20.5,
+     27.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    38,
+    18.6,
+    54,
+    27.6
+   ],
+   "edge": 0.6
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    39,
+    19,
+    53.5,
+    27
+   ],
+   "amt": 0.5,
+   "edge": 0.6
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     40.5,
+     20.5
+    ],
+    [
+     52.5,
+     20.5
+    ],
+    [
+     52.5,
+     26.5
+    ],
+    [
+     40.5,
+     26.5
+    ],
+    [
+     40.5,
+     20.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     46.5,
+     22.5
+    ],
+    [
+     46.5,
+     25.5
+    ]
+   ],
+   "width": 0.8,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     80,
+     14
+    ],
+    [
+     80,
+     27
+    ]
+   ],
+   "width": 3.4
+  },
+  {
+   "brush": "water",
+   "line": [
+    [
+     80,
+     14
+    ],
+    [
+     80,
+     27
+    ]
+   ],
+   "width": 2,
+   "edge": 0.6
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    97,
+    21,
+    124,
+    27
+   ],
+   "edge": 1
+  },
+  {
+   "brush": "dug",
+   "rect": [
+    97,
+    21,
+    124,
+    27
+   ],
+   "amt": 0.6,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    130,
+    21,
+    152,
+    27
+   ],
+   "edge": 1
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    130,
+    21,
+    152,
+    27
+   ],
+   "amt": 0.35,
+   "edge": 1
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    152,
+    24
+   ],
+   "r": [
+    1.6,
+    1
+   ],
+   "seed": 611,
+   "moss": 0.3
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -2
+    ],
+    [
+     164,
+     -2.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 603
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     -2
+    ],
+    [
+     31,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 604
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     -2
+    ],
+    [
+     63,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 605
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     -2
+    ],
+    [
+     95,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 606
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     -2
+    ],
+    [
+     127,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 607
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 781,
+   "at": [
+    10,
+    15
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 792,
+   "at": [
+    112,
+    14
+   ],
+   "h": 12
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     33.4
+    ],
+    [
+     31,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 614
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     33.4
+    ],
+    [
+     63,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 615
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     33.4
+    ],
+    [
+     95,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 616
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     33.4
+    ],
+    [
+     127,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 617
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 801,
+   "at": [
+    78,
+    47
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     52
+    ],
+    [
+     164,
+     52.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 620
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "the current turns",
+   "at": [
+    3,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "rain",
+   "text": "ANRI",
+   "cells": [
+    [
+     8,
+     21
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     17,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "first in lies deepest",
+   "at": [
+    35,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "boat",
+   "text": "BOAT",
+   "cells": [
+    [
+     47,
+     26
+    ],
+    [
+     49,
+     26
+    ],
+    [
+     52,
+     24
+    ],
+    [
+     52,
+     22
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "it waits for you",
+   "at": [
+    70,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "wind",
+   "text": "DWNI",
+   "cells": [
+    [
+     77,
+     20
+    ],
+    [
+     77,
+     21
+    ],
+    [
+     77,
+     23
+    ],
+    [
+     77,
+     24
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "text": "under construction",
+   "at": [
+    101,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lamp",
+   "text": "PALM",
+   "cells": [
+    [
+     104,
+     25
+    ],
+    [
+     107,
+     25
+    ],
+    [
+     110,
+     25
+    ],
+    [
+     113,
+     25
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "on the beat",
+   "at": [
+    135,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "door",
+   "text": "ORDO",
+   "cells": [
+    [
+     136,
+     23
+    ],
+    [
+     139,
+     23
+    ],
+    [
+     142,
+     23
+    ],
+    [
+     145,
+     23
+    ]
+   ]
+  }
+ ],
+ "currents": [
+  {
+   "id": "turn",
+   "path": [
+    [
+     5,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     20,
+     27
+    ]
+   ]
+  },
+  {
+   "id": "loop",
+   "path": [
+    [
+     40,
+     20
+    ],
+    [
+     52,
+     20
+    ],
+    [
+     52,
+     26
+    ],
+    [
+     40,
+     26
+    ]
+   ],
+   "loop": true,
+   "clock": "click"
+  },
+  {
+   "id": "cove",
+   "path": [
+    [
+     46,
+     25
+    ],
+    [
+     46,
+     22
+    ]
+   ],
+   "clock": "click"
+  },
+  {
+   "id": "belt",
+   "path": [
+    [
+     100,
+     24
+    ],
+    [
+     118,
+     24
+    ]
+   ],
+   "belt": true
+  }
+ ],
+ "streams": [
+  {
+   "id": "wind",
+   "path": [
+    [
+     80,
+     14
+    ],
+    [
+     80,
+     27
+    ]
+   ],
+   "w": 2,
+   "word": "WIND",
+   "at": [
+    78,
+    22
+   ],
+   "dir": "row",
+   "clock": "click"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "floor",
+   "path": [
+    [
+     133,
+     24
+    ],
+    [
+     149,
+     24
+    ]
+   ],
+   "ride": 4
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    2,
+    30
+   ],
+   "face": "east"
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    26,
+    36
+   ],
+   "to": "lab-5",
+   "way": "back"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    17,
+    31,
+    43
+   ],
+   [
+    31,
+    29,
+    33,
+    31
+   ],
+   [
+    33,
+    17,
+    63,
+    43
+   ],
+   [
+    63,
+    29,
+    65,
+    31
+   ],
+   [
+    65,
+    17,
+    95,
+    43
+   ],
+   [
+    95,
+    29,
+    97,
+    31
+   ],
+   [
+    97,
+    17,
+    127,
+    43
+   ],
+   [
+    127,
+    29,
+    129,
+    31
+   ],
+   [
+    129,
+    17,
+    158,
+    43
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "turn",
+   "name": "the current turns",
+   "area": [
+    0,
+    17,
+    31,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    2,
+    30
+   ],
+   "done": {
+    "flags": [
+     "rain"
+    ]
+   },
+   "solve": "R8U9R2DR4ULDL8UR5DRU"
+  },
+  {
+   "id": "loop",
+   "name": "first in lies deepest",
+   "area": [
+    33,
+    17,
+    63,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    36,
+    30
+   ],
+   "done": {
+    "flags": [
+     "boat"
+    ]
+   },
+   "solve": "AR9U4AUA4UAU"
+  },
+  {
+   "id": "click",
+   "name": "it waits for you",
+   "area": [
+    65,
+    17,
+    95,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    68,
+    30
+   ],
+   "streams": [
+    "wind"
+   ],
+   "done": {
+    "flags": [
+     "wind"
+    ]
+   },
+   "solve": "R7U7RU2RD3RD2RA2LU6RA6"
+  },
+  {
+   "id": "belt",
+   "name": "under construction",
+   "area": [
+    97,
+    17,
+    127,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    99,
+    30
+   ],
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "solve": "R4U5R2DR7ULDL5UR2DRU"
+  },
+  {
+   "id": "lane",
+   "name": "on the beat",
+   "area": [
+    129,
+    17,
+    158,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    131,
+    30
+   ],
+   "done": {
+    "flags": [
+     "door"
+    ]
+   },
+   "solve": "R3U7R6URDLDAR4DRUL4U2RDLDAR4DRU"
+  }
+ ]
+}

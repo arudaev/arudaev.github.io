@@ -60,9 +60,18 @@
   }
 
   // ── layer 0 and 1: drawn under the holes' clip
-  const DEEP = mix('ink', 'tealUp', 0.55), FAR = mix('ink', 'tealUp', 0.42), FARL = mix('ocean', 'tealUp', 0.35);
+  const DEEP = mix('ink', 'tealUp', 0.55), FAR = mix('ink', 'tealUp', 0.42), FARL = mix('ocean', 'tealUp', 0.35), HID = mix('ink', 'phosphorDeep', 0.55);
+  // the page's colours (a place's grade, lib/brushes.js grade()): what the layers draw is in them – frames, letters at rest,
+  // a lamp's flame and halo, the fireflies, the night below. GR is the grade of the scene being drawn; every item a scene
+  // hands the world sets it again, since the world sorts several scenes' items together. Without the brushes (a card),
+  // the meadow's
+  const G0 = { letters: P.beige, frame: P.beigeDim, flame: P.beige, halo: [P.yellowDim, P.beige], motes: [P.phosphor, P.phosphorDim], accent: null, lit: { glow: 1, blink: false },
+    T: { far: [DEEP, FAR, FARL], hid: HID } };
+  const gradeOf = (sc) => sc.grade || (sc.grade = window.WK_BRUSH && WK_BRUSH.grade ? WK_BRUSH.grade(sc.place.grade) : G0);
+  let GR = G0;
   function deepWords(W, sc, t) {
     const d = sc.place.deep || {}, cv = sc.D; if (!cv || !d.words) return;
+    const DEEP = gradeOf(sc).T.far[0];
     d.words.forEach((w, k) => {
       const y = cv.y + 8 + hash(k, 3, 91) * (cv.h - 16), x = ((hash(k, 4, 92) * 1400 + t * (5 + k * 2)) % 1460) - 90;
       for (let i = 0; i < w.length; i++) if (w[i] !== ' ') W.loose(Math.round(x + i * 6), Math.round(y), w[i], DEEP, 0, 12);
@@ -72,7 +81,7 @@
     // (made again when the screen's scale changes – a zoom in – so it never draws blurry)
     const pages = (sc.place.deep || {}).pages; if (!pages || (sc._far && sc._far.dpr === W.dpr) || !W.fontReady()) return sc._far;
     const cv = document.createElement('canvas'), dpr = W.dpr; cv.width = 1280 * dpr; cv.height = 720 * dpr;
-    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = cv.getContext('2d'), [, FAR, FARL] = gradeOf(sc).T.far; g.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (const pg of pages) {
       const [c0, r0, c1, r1] = pg.at || pg, x0 = c0 * 8, y0 = r0 * 16, nx = Math.round((c1 - c0) * 8 / 6), ny = Math.round((r1 - r0) * 16 / 12);
       for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
@@ -90,16 +99,62 @@
   // ── layer 4: play
   const inkBox = (W, x, y, w = 9, h = 16) => { W.g.fillStyle = P.ink; W.g.fillRect(Math.round(x - w / 2), Math.round(y - h / 2), w, h); };
   // a big letter: 16 px with a gap of ink round it. Loose ones ride a little above the ground, a dark mark under them
-  const HID = mix('ink', 'phosphorDeep', 0.55);
   function italicAt(W, x, y, ch, col) {
     const t = W.tile(ch, col, 16), d = W.dpr; W.g.setTransform(d, 0, -0.24 * d, d, (x + 0.24 * 8) * d + (W.ox || 0), y * d + (W.oy || 0)); W.g.drawImage(t.cv, -t.w / 2, -t.h / 2, t.w, t.h); W.reset();
   }
   function letter(W, l, col) {
+    // (height: a letter stands a storey up for each it stands on; one grown into a stair, `tall` storeys of face under it)
+    if (l.lv != null && !l.voice && !l.hidden) { heightLetter(W, l, col); return; }
     const y = l.y - (l.z || 0);
-    if (l.hidden) { if (l.reveal) { inkBox(W, l.x, y, 10, 17); W.loose(Math.round(l.x), Math.round(y), l.ch, l.reveal > 1 ? P.phosphor : P.phosphorDim, 0, 16); } else W.loose(Math.round(l.x), Math.round(y), l.ch, HID, 0, 16); return; }
+    if (l.hidden) { if (l.reveal) { inkBox(W, l.x, y, 10, 17); W.loose(Math.round(l.x), Math.round(y), l.ch, l.reveal > 1 ? P.phosphor : P.phosphorDim, 0, 16); } else W.loose(Math.round(l.x), Math.round(y), l.ch, GR.T.hid, 0, 16); return; }
     if (l.voice) { inkBox(W, l.x + 2, y, 11, 17); italicAt(W, Math.round(l.x), Math.round(y), l.ch, col || P.beige); return; }
     if (l.z > 2) { W.g.fillStyle = P.ink; W.g.fillRect(Math.round(l.x - 4), Math.round(l.y + 5), 9, 3); }
-    inkBox(W, l.x, y, 10, 17); W.loose(Math.round(l.x), Math.round(y), l.ch, col || (l.aim ? P.phosphor : l.ok ? P.phosphorDim : l.state === 'loose' ? P.beige : l.wall ? P.redDim : P.beige), l.ang || 0, 16);
+    // (a word in Malifex's hood is his colour while it hovers)
+    inkBox(W, l.x, y, 10, 17);
+    // colour sight (lib/room.js): a letter on its own cell glows green, one the word has elsewhere beige, each in a frame
+    if (l.glow && !col) { const g = W.g, x0 = Math.round(l.x - 6), y0 = Math.round(y - 9); g.fillStyle = l.glow === 'right' ? P.phosphorDim : P.beige; g.fillRect(x0, y0, 12, 1); g.fillRect(x0, y0 + 17, 12, 1); g.fillRect(x0, y0, 1, 18); g.fillRect(x0 + 11, y0, 1, 18); }
+    W.loose(Math.round(l.x), Math.round(y), l.ch, col || (l.tint && !l.aim ? TINT[l.tint] : l.glow === 'right' ? P.phosphor : l.glow === 'close' ? P.beige : l.aim ? P.phosphor : l.hood ? P.phosphorDim : l.ok ? P.phosphorDim : l.state === 'loose' ? GR.letters : l.buried ? TRACK : l.wall ? P.redDim : GR.letters), l.ang || 0, 16);
+  }
+  // ── height (lib/room.js, scenes/chapter-5.md; 07-LOOK.md's height): a raised thing shows a lit top and a face row a
+  // storey, denser and darker; what's in the air keeps its shadow on the ground under it, growing as it comes down
+  const FACE = mix('beigeDim', 'ink', 0.35), DUSK = mix('ink', 'beigeDim', 0.3);
+  function heightLetter(W, l, col) {
+    const n = l.tall || 1, x = Math.round(l.x), base = l.y - (l.z || 0) - l.lv * 16, y = Math.round(base - (n - 1) * 16), g = W.g;
+    // on its way down: the shadow where it will land, small far up and its full width as it gets there
+    if (l.land) { const w = 2 + Math.round(7 * Math.max(0, Math.min(1, l.land.k))); g.fillStyle = P.ink; g.fillRect(x - Math.floor(w / 2), Math.round(l.y - l.land.lv * 16 + 5), w, 3); }
+    for (let k = 0; k < n - 1; k++) { const fy = Math.round(base - k * 16); inkBox(W, x, fy, 10, 17); W.loose(x, fy, '▓', FACE, 0, 16); }
+    inkBox(W, x, y, 10, 17); W.loose(x, y, l.ch, col || (l.glow === 'right' ? P.phosphor : l.aim ? P.phosphor : l.ok ? P.phosphorDim : GR.letters), l.ang || 0, 16);
+    // its top, lit (bright when the next step would climb it rather than push it)
+    g.fillStyle = l.climb ? P.phosphor : col || GR.letters; g.fillRect(x - 4, y - 9, 9, 2);
+  }
+  // a built cell (lib/room.js state().height.cells: [c, r, storeys, the lowest storey whose face shows, top shows]): its
+  // face rows, shade blocks, from the ground up, and its top, sparse and lit
+  function heightCell(W, q) {
+    const [c, r, h, k0, top] = q, x = c * 8 + 4;
+    for (let k = k0; k < h; k++) { const y = (r - k) * 16 + 8; inkBox(W, x, y, 8, 16); W.loose(x, y, '▓', FACE, 0, 16); }
+    if (top) { const y = (r - h) * 16 + 8, k = hash(c, r, 7); inkBox(W, x, y, 8, 16); if (k < 0.7) W.loose(x, y, k < 0.3 ? '.' : k < 0.5 ? ':' : '\'', GR.letters, 0, 16); }
+    // its shadow, down and to the right, where the cell beside it is lower
+    if (q[5]) { const y = (r - q[5][0]) * 16 + 8; W.loose(x + 8, y, '.', DUSK, 0, 16); }
+  }
+  // a lift: its platform where it stands, its posts in the lead colour, and its shadow on the ground under it
+  function heightLift(W, L, c, r) {
+    const x = c * 8 + 4, y = (r - L.lv) * 16 + 8, edge = c === L.cells[0] || c === L.cells[2] - 1;
+    if (L.lv > 0) { W.loose(x, r * 16 + 8, '░', DUSK, 0, 16); }
+    if (edge && r === L.cells[3] - 1) for (let k = 1; k <= L.hi + 1; k++) { const py = (r - k) * 16 + 8; W.loose(x + (c === L.cells[0] ? -3 : 3), py, '│', P.redDim, 0, 16); }
+    inkBox(W, x, y, 8, 16); W.loose(x, y, '═', GR.letters, 0, 16);
+    if (L.lv > 0) { inkBox(W, x, y + 16, 8, 16); W.loose(x, y + 16, '▓', FACE, 0, 16); }
+  }
+  // a crane's hook (lib/room.js cranes): its cable from the top of the screen, the hook `hook` storeys over the stop it
+  // hangs at, in the lead colour, and its shadow on the ground under it; the cab, a box of shade in red dim
+  function heightCrane(W, K) {
+    const x = Math.round(K.c * 8 + 4), yh = Math.round((K.r - K.hook) * 16 + 8);
+    W.loose(x, Math.round(K.r * 16 + 8), '.', DUSK, 0, 16);
+    for (let y = yh - 16; y > -10 * 16; y -= 16) W.loose(x, y, '│', P.redDim, 0, 16);
+    inkBox(W, x, yh, 8, 16); W.loose(x, yh, 'J', P.red, 0, 16);
+  }
+  function heightCab(W, K) {
+    const [c0, r0, c1] = K.cab;
+    for (let c = c0; c < c1; c++) { const x = c * 8 + 4; W.loose(x, (r0 - 1) * 16 + 8, c === c0 ? '┌' : c === c1 - 1 ? '┐' : '─', P.redDim, 0, 16); }
   }
   function shadowUnder(W, x, y, w) {
     const g = W.g; g.fillStyle = P.ink; const x0 = Math.round(x - w * 0.35), y0 = Math.round(y);
@@ -109,14 +164,16 @@
   // Harold and the cast move in whole cells (8 × 16 px), like a text-mode game: the world flows, the figures hop.
   // Their real position stays smooth underneath (walking, touching the grass); only the drawing is snapped.
   const onGrid = (a) => ({ ...a, x: Math.round(a.x / 8) * 8, y: Math.round(a.y / 16) * 16 });
-  function actor(W, who, a0, t) {
-    const a = onGrid(a0);
+  // (alive – lib/alive.js – they are drawn where they are: a hop of a cell against a gliding camera was a tremble)
+  const TURN = { e: 0, t: -9 };   // (Harold turning round, lib/actors.js draw)
+  function actor(W, who, a0, t, free) {
+    const a = free ? { ...a0 } : onGrid(a0), feet = free && who === 'harold';
     // Mishka is the sketch's bear (lib/bear.js), not a grid sprite
     if (who === 'mishka' && window.WK_BEAR) { WK_BEAR.draw(W, a.x, a.y, t, { eats: a0.eats && [(a0.eats[0] + 0.5) * 8 - a0.x, (a0.eats[1] + 1) * 16 - a0.y] }); return; }
     // a poof (Malifex into the cat and back): a burst of stars round him for half a second
     if (a0.poofT != null && t - a0.poofT >= 0 && t - a0.poofT < 0.5) { const k = (t - a0.poofT) / 0.5; for (let j = 0; j < 10; j++) { const an = (j / 10) * Math.PI * 2 + j; W.loose(Math.round(a.x + Math.cos(an) * (10 + 34 * k)), Math.round(a.y - 30 + Math.sin(an) * (8 + 22 * k)), k < 0.5 ? '*' : '.', P.beige, 0, 14); } }
     if (window.WK_ACTORS) {
-      WK_ACTORS.draw(W, who, a.x, a.y, { pose: a.pose || (a.moving ? 'walk' : 'idle'), flip: a.flip, t: a.moving ? t * 2 : t });
+      WK_ACTORS.draw(W, who, a.x, a.y, { pose: feet ? 'stand' : a.pose || (a.moving ? 'walk' : 'idle'), flip: a.flip, t: a.moving && !feet ? t * 2 : t, free, now: t, turn: feet ? TURN : null });
       // what's in Bug's mouth: the slice of pizza he took off the table (a crust, cheese, a spot of tomato)
       if (a0.hold === 'slice') { const x = a.x + (a.flip ? 22 : -22), y = a.y - 30; inkBox(W, x, y, 12, 16); W.loose(x, y, '▼', P.beige, 0, 15); W.loose(x, y - 3, '.', P.red, 0, 14); }
       if (who === 'friend:lex' && a0.eats) lexEats(W, a, a0, t);
@@ -131,24 +188,26 @@
     } });
   }
   function sign(W, th) {
-    const [c0, r0, c1, r1] = th.board, [fc, fr] = th.foot;
-    W.ink(c0, r0, c1 - c0 + 1, r1 - r0 + 1); W.box(c0, r0, c1, r1, P.beigeDim);
-    W.ink(fc, r1); W.put(fc, r1, '┬', P.beigeDim);
-    for (let r = r1 + 1; r <= fr; r++) { W.ink(fc, r); W.put(fc, r, '│', P.beigeDim); }
+    const [c0, r0, c1, r1] = th.board, [fc, fr] = th.foot, col = th.accent && GR.accent ? GR.accent : GR.frame;
+    W.ink(c0, r0, c1 - c0 + 1, r1 - r0 + 1); W.box(c0, r0, c1, r1, col);
+    W.ink(fc, r1); W.put(fc, r1, '┬', col);
+    for (let r = r1 + 1; r <= fr; r++) { W.ink(fc, r); W.put(fc, r, '│', col); }
+    // a sign's own words, written on it (lab 7's signs: a page's name each)
+    if (th.text) W.text(Math.round((c0 + c1 + 1) / 2 - th.text.length / 2), Math.round((r0 + r1) / 2), th.text, GR.letters);
   }
   function lamp(W, th) {
     const [c, foot] = th.foot, head = foot - 4;
-    W.ink(c - 1, head - 1, 3, 2); W.put(c, head - 1, '_', P.beigeDim); W.text(c - 1, head, '(o)', P.beigeDim); W.put(c, head, 'o', P.beige);   // the flame, the brightest beige: duck yellow is Harold's alone (07-LOOK)
-    for (let r = head + 1; r <= foot; r++) { W.ink(c, r); W.put(c, r, '|', P.beigeDim); }
+    W.ink(c - 1, head - 1, 3, 2); W.put(c, head - 1, '_', GR.frame); W.text(c - 1, head, '(o)', GR.frame); W.put(c, head, 'o', GR.flame);   // the flame, the page's light (the meadow's: the brightest beige – duck yellow is Harold's alone, 07-LOOK)
+    for (let r = head + 1; r <= foot; r++) { W.ink(c, r); W.put(c, r, '|', GR.frame); }
   }
   const inHole = (th, c, r) => (th.holes || []).some(([a, b, e, f]) => c >= a && c <= e && r >= b && r <= f);
   // a page of the old web, standing in the meadow like a house: its frame, its lines, a door at its foot
   function page(W, th, S, t) {
-    const [c0, r0, c1, r1] = th.box, open = S.open && S.open.has(th.id), dr = th.door;
+    const [c0, r0, c1, r1] = th.box, open = S.open && S.open.has(th.id), dr = th.door, F = GR.frame;
     for (let r = r0; r <= r1; r++) for (let c = c0; c <= c1; c++) if (!inHole(th, c, r)) W.ink(c, r);
-    for (let c = c0 + 1; c < c1; c++) { if (!inHole(th, c, r0)) W.put(c, r0, '─', P.beigeDim); if (!inHole(th, c, r1)) W.put(c, r1, c === c0 + 1 || c === c1 - 1 ? '─' : '▀', P.beigeDim); }
-    for (let r = r0 + 1; r < r1; r++) { if (!inHole(th, c0, r)) W.put(c0, r, '│', P.beigeDim); if (!inHole(th, c1, r)) W.put(c1, r, '│', P.beigeDim); }
-    W.put(c0, r0, '┌', P.beigeDim); W.put(c1, r0, '┐', P.beigeDim); W.put(c0, r1, '└', P.beigeDim); W.put(c1, r1, '┘', P.beigeDim);
+    for (let c = c0 + 1; c < c1; c++) { if (!inHole(th, c, r0)) W.put(c, r0, '─', F); if (!inHole(th, c, r1)) W.put(c, r1, c === c0 + 1 || c === c1 - 1 ? '─' : '▀', F); }
+    for (let r = r0 + 1; r < r1; r++) { if (!inHole(th, c0, r)) W.put(c0, r, '│', F); if (!inHole(th, c1, r)) W.put(c1, r, '│', F); }
+    W.put(c0, r0, '┌', F); W.put(c1, r0, '┐', F); W.put(c0, r1, '└', F); W.put(c1, r1, '┘', F);
     (th.lines || []).forEach((s, j) => {
       const r = r0 + 2 + j, c = Math.round((c0 + c1) / 2 - s.length / 2), col = s.startsWith('#') ? P.beige : j === 0 ? P.beige : P.beigeDim, txt = s.replace(/^#/, '');
       for (let i = 0; i < txt.length; i++) if (txt[i] !== ' ' && !inHole(th, c + i, r)) W.put(c + i, r, txt[i], col);
@@ -482,7 +541,41 @@
   // a word that stands up as a lamp (LAMP, POST) is drawn as the meadow's own lamps are, so it reads as one at once;
   // the rest are their word book drawing
   const lampOf = (B) => { const d = WK_PLACE.bookOf(B.text); return d && d.draws === 'lamp' ? { foot: [Math.round(B.at[0] + B.text.length / 2 - 0.5), B.at[1]] } : null; };
-  function become(W, B, t) { if (!B.thing || B.age < 0.9) return; const lp = lampOf(B); if (lp) lamp(W, lp); else B.thing.cv.draw(W, t, { air: false, steps: window.WK_SMOOTH ? 120 : undefined }); }
+  function become(W, B, t, sc, S) {
+    if (!B.thing || B.age < 0.9) return; const cv = B.thing.cv; cv.stood = B.age;
+    const lp = lampOf(B); if (lp && !(cv.glh && sc && sc.drawThing)) { lamp(W, lp); return; }
+    const gpu = !!(sc && sc.drawThing && sc.drawThing(W, B)); if (!gpu) cv.draw(W, t, { air: false, steps: window.WK_SMOOTH ? 120 : undefined });
+    W.reset(); if (B.text !== 'TREE') return; treeLights(W, B, S, t);
+    // the tree is whole, and whoever stands behind it is seen whole on its leaves
+    const back = folk(S, t).filter((p) => p.feet < B.thing.feet && p.box[0] < cv.x + cv.w && p.box[0] + p.box[2] > cv.x && p.box[1] + p.box[3] > cv.y);
+    if (gpu && sc.onLeaves) sc.onLeaves(back); else for (const p of back) p.f(W);
+    W.reset();
+  }
+  // everybody in an area as they stand there, to be painted once more where leaves lie over them (lib/world.js onLeaves), the
+  // nearer ones last: their feet, the box they fit in, and the figure itself – whole, without the blades over Harold's feet
+  function folk(S, t) {
+    if (!S) return [];
+    const out = [], H = S.harold, hy = H && H.y - (S.height ? Math.round((H.zv || 0) * 4) * 4 : 0);
+    if (H && !H.gone) out.push({ who: 'harold', feet: H.y, box: [H.x - 48, hy - 72, 96, 92], f: (W) => actor(W, 'harold', { ...H, y: S.alive ? hy + 6 - (H.hop || 0) : hy }, t, S.alive) });
+    for (const a of S.cast || []) if (!a.gone) out.push({ who: a.who, feet: a.y, box: [a.x - 90, a.y - 170, 180, 196], f: (W) => actor(W, a.who, a, t, S.alive) });
+    return out.sort((a, b) => a.feet - b.feet);
+  }
+  // the tree's lights answer a quack: they pop one after another from the foot up to the star – its own lights, its own three
+  // colours, only bigger for a moment – then twinkle and are at rest again
+  const LIGHTS = [P.yellow, P.red, P.beige];
+  function treeLights(W, B, S, t) {
+    const cv = B.thing.cv, L = ((S && S.lit) || []).filter((q) => t - q.t0 < 2.4), bulbs = L.length && cv.bulbs ? cv.bulbs() : []; if (!bulbs.length) return;
+    let y0 = 1e9, y1 = -1e9; for (const b of bulbs) { y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y); }
+    const cx = B.thing.at[0] * 8 + 16;
+    for (const q of L) bulbs.forEach((b, i) => {
+      const u = (y1 - b.y) / Math.max(1, y1 - y0), side = (q.x < cx ? 1 : -1) * (cv.x + b.x - cx) / 120, a = t - q.t0 - (u * 0.55 + side * 0.08 + 0.08); if (a < 0) return;
+      const star = u > 0.93, step = Math.floor(a * 12), own = LIGHTS.indexOf(b.c0); let size = 0, col = b.c0;
+      if (step < 2) size = 1.9; else if (step < 4) size = 1.5;
+      else if (a < 1.7 && hash(i, Math.floor(a * 8), 89) < 0.3 * (1 - a / 1.9)) { size = 1.45; if (!star) col = LIGHTS[(own + 1 + (Math.floor(a * 8) % 2)) % 3]; }
+      if (!size) return; const o = cv.hangs && cv.glh ? cv.hangs(i) : [0, 0];   // (where its branch has it now, lib/alive.js)
+      W.loose(cv.x + b.x + o[0], cv.y + b.y + o[1], '*', col, 0, b.size * size);
+    });
+  }
   const norm = (S) => {
     if (!S.becomes) S.becomes = S.become ? [S.become] : [];
     if (!S.rings) S.rings = S.ring ? [S.ring] : [];
@@ -490,27 +583,60 @@
   };
   // the play layer's items, each with its feet (stage px of the scene) – the world sorts several scenes' together
   function playItems(W, sc, S, t, items = []) {
-    for (const B of S.becomes) if (!B.thing || B.thing.lies) items.push({ feet: -1e9, f: () => become(W, B, t) });
+    const gr = gradeOf(sc), i0 = items.length;
+    for (const B of S.becomes) if (!B.thing || B.thing.lies) items.push({ feet: -1e9, f: () => become(W, B, t, sc, S) });
     if (S.letters.some((l) => l.rail && l.state !== 'word')) items.push({ feet: -1e9 + 1, f: () => tracks(W, S) });
     // a stream's marks (lib/room.js): an x on the water where each letter of the word waiting there will lock in
     if ((S.marks || []).length) items.push({ feet: -1e9 + 2, f: () => { for (const m of S.marks) { inkBox(W, m.x, m.y, 9, 16); W.loose(m.x, m.y, 'x', P.beigeDim, 0, 16); } } });
+    // a line's blanks (lib/room.js): a faint _ where a letter belongs and none is written yet
+    if ((S.blanks || []).length) items.push({ feet: -1e9 + 2, f: () => { for (const m of S.blanks) { inkBox(W, m.x, m.y, 9, 16); W.loose(m.x, m.y, '_', TRACK, 0, 16); } } });
+    // where A would put down the pocket's letter: the letter itself, dim, in the cell Harold faces
+    if (S.drop && S.pocket) items.push({ feet: S.drop.y + 7, f: () => W.loose(Math.round(S.drop.x), Math.round(S.drop.y), S.pocket, TRACK, 0, 16) });
+    // currents, belts and lanes (lib/room.js): the way each cell carries a letter, drawn on it – arrows on the water, a
+    // belt's = marks, a lane's dots (dim where they only say "this is the way")
+    if ((S.flows || []).length) items.push({ feet: -1e9 + 3, f: () => { for (const m of S.flows) { if (!m.dim) inkBox(W, m.x, m.y, 9, 16); W.loose(m.x, m.y, m.ch, m.dim ? TRACK : P.beigeDim, 0, 16); } } });
+    // what moves on a page (lib/room.js tiles): scrolling walls, rails and plates, banners lit and dark, the crowd's
+    // arrows, rests, the scratch, a frame's edges, the round's needle
+    if ((S.tiles || []).length) items.push({ feet: -1e9 + 3, f: () => { for (const m of S.tiles) { if (m.box) inkBox(W, m.x, m.y, 9, 16); if (m.ch !== ' ') W.loose(m.x, m.y, m.ch, TINT[m.col] || TRACK, 0, 16); } } });
+    // the rings (lib/room.js): the guide's contrail between two built things, and the blueprint's words, faint, where
+    // they'd stand (under the letters, so a letter already in its place covers its own ghost)
+    if (S.guide) items.push({ feet: -1e9 + 4, f: () => { for (const m of S.guide) W.loose(m.x, m.y, m.ch, m.dim ? TRACK : P.beigeDim, 0, 16); } });
+    if (S.plan) items.push({ feet: -1e9 + 5, f: () => { for (const w of S.plan) for (const m of w.cells) W.loose(m.x, m.y, m.ch, TRACK, 0, 16); } });
+    // a pad (lib/room.js, the party): a # a cell on the ground, bright while something holds it down
+    if (S.pads) items.push({ feet: -1e9 + 3, f: () => { for (const m of S.pads) { inkBox(W, m.x, m.y, 9, 16); W.loose(m.x, m.y, '#', m.on ? P.phosphorDim : TRACK, 0, 16); } } });
     for (const th of sc.things) items.push({ feet: (th.foot[1] + 1) * 16, f: () => (STILL[th.thing] ? stillThing(W, sc, th, S, t) : (THINGS[th.thing] || (() => 0))(W, th, S, t)) });
     // a thing with a near half (the couch's back, a beanbag's lip) sorts that half again, after whoever sits in it
     for (const th of sc.things) if (th.over != null && THINGS[th.thing]) items.push({ feet: (th.over + 1) * 16, f: () => THINGS[th.thing](W, th, S, t, 'over') });
-    for (const B of S.becomes) if (B.thing && !B.thing.lies) items.push({ feet: B.thing.feet, f: () => become(W, B, t) });
+    for (const B of S.becomes) if (B.thing && !B.thing.lies) items.push({ feet: B.thing.feet, f: () => become(W, B, t, sc, S) });
     // (cells rooms) the two cells under his feet, bracketed: those are Harold, as far as walls and pushes go
-    if (!S.harold.gone && S.harold.feet) { const [fc, fr] = S.harold.feet; items.push({ feet: S.harold.y - 0.5, f: () => { W.g.fillStyle = P.beigeDim; W.g.fillRect(fc * 8, (fr + 1) * 16, 16, 1); W.g.fillRect(fc * 8, (fr + 1) * 16 - 3, 1, 3); W.g.fillRect(fc * 8 + 15, (fr + 1) * 16 - 3, 1, 3); } }); }
-    if (!S.harold.gone) items.push({ feet: S.harold.y, f: () => actor(W, 'harold', S.harold, t) });
-    for (const a of S.cast || []) if (!a.gone) items.push({ feet: a.y, f: () => actor(W, a.who, a, t) });
+    // (height) Harold is drawn a storey up for each he stands on (in quarter storeys, so a drop steps), his shadow under him;
+    // dropping, his shadow waits where he'll land
+    const H = S.height, hz = H ? Math.round((S.harold.zv || 0) * 4) * 4 : 0, hy = S.harold.y - hz;
+    if (!S.harold.gone && S.harold.feet) { const [fc, fr] = S.harold.feet, by = (fr + 1) * 16 - (H ? S.harold.hz * 16 : 0); items.push({ feet: S.harold.y - 0.5, f: () => { W.g.fillStyle = P.beigeDim; W.g.fillRect(fc * 8, by, 16, 1); W.g.fillRect(fc * 8, by - 3, 1, 3); W.g.fillRect(fc * 8 + 15, by - 3, 1, 3); if (H && S.harold.zv > S.harold.hz + 0.3) { W.g.fillStyle = P.ink; W.g.fillRect(fc * 8 - 6, by - 2, 28, 4); } } }); }
+    if (!S.harold.gone) items.push({ feet: S.harold.y, f: () => { if (!S.alive) { actor(W, 'harold', H ? { ...S.harold, y: hy } : S.harold, t); return; } actor(W, 'harold', { ...S.harold, y: hy + 6 - (S.harold.hop || 0) }, t, true); if (!S.harold.over) return; const g = W.g; W.reset(); g.save(); g.beginPath(); g.rect(S.harold.x - 60, S.harold.y - 1 - (S.harold.hop || 0), 120, 60); g.clip(); S.harold.over(); g.restore(); W.reset(); } });   // (alive: his feet are in the grass, and the blades in front of them over them, never over his body)
+    if (H) {
+      for (const q of H.cells) items.push({ feet: (q[1] + 1) * 16 - 2, f: () => heightCell(W, q) });
+      for (const L of H.lifts) for (let r = L.cells[1]; r < L.cells[3]; r++) for (let c = L.cells[0]; c < L.cells[2]; c++) items.push({ feet: (r + 1) * 16 - 1.5, f: () => heightLift(W, L, c, r) });
+      for (const K of H.cranes || []) { items.push({ feet: (K.r + 1) * 16 + 1, f: () => heightCrane(W, K) }); items.push({ feet: K.cab[1] * 16, f: () => heightCab(W, K) }); }
+    }
+    // the letter in Harold's pocket, small, at his side (the side away from where he faces)
+    if (!S.harold.gone && S.pocket) items.push({ feet: S.harold.y + 0.1, f: () => { const x = Math.round(S.harold.x + (S.harold.flip ? -13 : 13)), y = Math.round((H ? hy : S.harold.y) - 14); inkBox(W, x, y, 8, 12); W.loose(x, y, S.pocket, GR.letters, 0, 12); } });
+    for (const a of S.cast || []) if (!a.gone) items.push({ feet: a.y, f: () => actor(W, a.who, a, t, S.alive) });
+    // the clipboard's letter, small, over the unicorn who copied it
+    for (const a of S.cast || []) if (!a.gone && a.clip) items.push({ feet: a.y + 0.1, f: () => { const x = Math.round(a.x), y = Math.round(a.y - 52); inkBox(W, x, y, 8, 12); W.loose(x, y, a.clip, GR.letters, 0, 12); } });
     const onFeet = {}; for (const th of sc.things) onFeet[th.id] = (th.foot[1] + 1) * 16 + 1;
     // (a letter in a station's line – a voice – is drawn over it, not hidden under its ink)
     const said = new Set(); for (const l of S.letters) if (l.voice && l.state !== 'gone') for (const dx of [-8, 0, 8]) said.add(Math.floor((l.x + dx) / 8) + ',' + Math.floor(l.y / 16));
-    for (const l of S.letters) if (l.state !== 'word' && l.state !== 'gone') items.push({ feet: l.voice ? 1e6 : said.has(Math.floor(l.x / 8) + ',' + Math.floor(l.y / 16)) ? 1e6 + 1 : l.on && l.state === 'settled' && onFeet[l.on] ? onFeet[l.on] : l.y + 8, f: () => letter(W, l) });
+    // (height: a built word is its letters – drawn as they stand, each over the one under it)
+    for (const l of S.letters) if ((l.state !== 'word' || (H && !l.voice)) && l.state !== 'gone' && l.state !== 'lies') items.push({ feet: l.voice ? 1e6 : said.has(Math.floor(l.x / 8) + ',' + Math.floor(l.y / 16)) ? 1e6 + 1 : l.on && l.state === 'settled' && onFeet[l.on] ? onFeet[l.on] : l.y + 8 - (H ? 1 - (l.lv || 0) * 0.01 : 0), f: () => letter(W, l) });
+    for (let i = i0; i < items.length; i++) { const f = items[i].f; items[i].f = () => { GR = gr; f(); }; }
     return items;
   }
   // a letter's track on the ground (lib/room.js rails): dim dots where it can go, a + where it belongs; gone once
   // the word has become its thing
   const TRACK = mix('ink', 'beigeDim', 0.55);
+  // (the colours of what moves on a page: a wall's face, a banner's cloth lit, a thumb, a plate's mark – lib/room.js)
+  const TINT = { dim: TRACK, wall: mix('beigeDim', 'ink', 0.5), face: P.redDim, cloth: P.redDim, lit: P.red, mark: P.beigeDim, thumb: P.phosphorDim };
   function tracks(W, S) {
     for (const l of S.letters) {
       if (!l.rail || l.state === 'word' || l.state === 'gone') continue;
@@ -525,10 +651,50 @@
     for (const it of items) { W.reset(); it.f(); }
     sayings(W, S);
   }
+  // who is speaking, in his own colour (the box at the bottom uses it too; a stranger who borrows Harold's place in it has another)
+  const nameCol = (who, name = who) => (who === 'harold' && name !== who ? P.tealHi : who === 'mishka' ? P.brown : who === 'harold' ? P.yellow : P.beige);
+  // where a line goes: over the head of whoever says it, or the nearest free spot above, beside or below him – whole inside the
+  // picture, and never on a letter, on him, or on another line. at: the middle of its lower edge; view and taken: [x0, y0, x1, y1]
+  // heads: the others' – a line nearer to one of them than to him would be read as theirs
+  function spot(w, h, at, up, view, taken, was, heads = []) {
+    const [x, y] = at, body = [x - 28, y + 4, x + 28, y + up], side = w / 2 + 36, tries = [[0, 0]];
+    for (let k = 1; k <= 7; k++) tries.push([0, -16 * k]);
+    for (const s of [-1, 1]) for (let k = -3; k <= 4; k++) tries.push([s * side, 16 * k]);
+    for (let k = 0; k < 4; k++) tries.push([0, up + h + 8 + 16 * k]);
+    const over = (A, B) => Math.max(0, Math.min(A[2], B[2]) - Math.max(A[0], B[0])) * Math.max(0, Math.min(A[3], B[3]) - Math.max(A[1], B[1]));
+    const fit = (v, size, a, b) => (size > b - a ? (a + b - size) / 2 : Math.max(a, Math.min(b - size, v)));
+    let best = null;
+    tries.forEach(([dx, dy], i) => {
+      const x0 = fit(x + dx - w / 2, w, view[0], view[2]), y0 = fit(y + dy - h, h, view[1], view[3]), B = [x0, y0, x0 + w, y0 + h];
+      let on = over(B, body); for (const q of taken) on += over(B, q);
+      const far = ([a, b]) => Math.hypot(Math.max(B[0] - a, 0, a - B[2]), Math.max(B[1] - b, 0, b - B[3])), theirs = heads.some((q) => far(q) < far([x, y + 4]) + 10);
+      const cost = (on ? 1e4 + on : 0) + (theirs ? 4e3 : 0) + Math.hypot(x0 + w / 2 - x, y0 + h - y) - (i === was && !on && !theirs ? 1e3 : 0);   // (it stays where it is as long as that is free)
+      if (!best || cost < best.cost) best = { cost, i, x: x0, y: y0, box: B, theirs };
+    });
+    return best;
+  }
+  const WAS = new WeakMap();
   function sayings(W, S) {
+    if (!S.fresh) {
+      // (alive: what someone says goes with them, not a cell at a time behind them)
+      if (S.alive) { for (const s of S.say || []) { const ox = W.ox, oy = W.oy; W.ox += Math.round((s.x - s.text.length * 4) * W.dpr); W.oy += Math.round((s.y - 8) * W.dpr); W.reset(); W.ink(-1, 0, s.text.length + 2, 1); W.textI(0, 0, s.text, s.col || P.beige); W.ox = ox; W.oy = oy; W.reset(); } return; }
+      for (const s of S.say || []) { const x = Math.round(s.x / 8 - s.text.length / 2), r = Math.round(s.y / 16); W.ink(x - 1, r, s.text.length + 2, 1); W.textI(x, r, s.text, s.col || P.beige); }
+      return;
+    }
+    const k = W.dpr, view = [-W.ox / k + 6, -W.oy / k + 6, (W.canvas.width - W.ox) / k - 6, (W.canvas.height - W.oy) / k - 30], most = Math.max(8, Math.floor((view[2] - view[0]) / 8) - 2), taken = [...(S.taken || [])];
+    if ((S.say || []).length) for (const f of [S.harold, ...(S.cast || [])]) if (f && !f.gone) taken.push([f.x - 24, f.y - ({ malifex: 120, mishka: 88 }[f.who] || 64), f.x + 24, f.y]);   // (nor on anybody's face)
     for (const s of S.say || []) {
-      const x = Math.round(s.x / 8 - s.text.length / 2), r = Math.round(s.y / 16);
-      W.ink(x - 1, r, s.text.length + 2, 1); W.textI(x, r, s.text, s.col || P.beige);
+      const rows = []; let ln = ''; for (const wd of s.text.split(' ')) { if (ln && (ln + ' ' + wd).length > most) { rows.push(ln); ln = wd; } else ln = ln ? ln + ' ' + wd : wd; } rows.push(ln);
+      let n = rows.length + (s.name ? 1 : 0); const len = Math.max(...rows.map((t) => t.length), (s.name || s.full || '').length), w = len * 8 + 16;
+      const seen = s.x > view[0] - 40 && s.x < view[2] + 40 && s.y + s.up > view[1] && s.y < view[3];   // (whoever says it is in the picture: so is the whole line)
+      const heads = [S.harold, ...(S.cast || [])].filter((f) => f && !f.gone && Math.hypot(f.x - s.x, f.y - s.y - s.up) > 6).map((f) => [f.x, f.y - ({ malifex: 124, mishka: 90 }[f.who] || 68)]);
+      let q = seen ? spot(w, n * 16, [s.x, s.y], s.up, view, taken, WAS.get(s.key), heads) : { x: s.x - w / 2, y: s.y - n * 16 };
+      if (q.theirs && !s.name && s.full) { s.name = s.key.name = s.full; n++; q = spot(w, n * 16, [s.x, s.y], s.up, view, taken, q.i, heads); }   // (nowhere better: then at least his name)
+      if (seen) { WAS.set(s.key, q.i); taken.push(q.box); }
+      const ox = W.ox, oy = W.oy, snap = S.alive ? (v) => v : (v, g) => Math.round(v / g) * g;
+      W.ox += Math.round(snap(q.x + 8, 8) * k); W.oy += Math.round(snap(q.y, 16) * k); W.reset(); W.ink(-1, 0, len + 2, n);
+      if (s.name) W.text(0, 0, s.name, nameCol(s.who));
+      rows.forEach((t, i) => W.textI(0, i + (s.name ? 1 : 0), t, s.col || P.beige)); W.ox = ox; W.oy = oy; W.reset();
     }
   }
 
@@ -539,20 +705,21 @@
     // Harold's height: the front grass used to cross his middle) – just round the figure, so it reads as standing in
     // the grass, its blades leaning off him (his feet touch them, brushes.js C.touch), not as a hole carried about
     // (it was twice Harold's size, a clear oval round him wherever he walked)
-    const SZ = { mishka: [56, 62, 52], malifex: [44, 64, 56] };
+    // (head first: a tall figure's face is free too; and a cell only once – cut out twice, for two who stand close, it was back)
+    const SZ = { mishka: [56, 62, 52], malifex: [44, 78, 68], malicat: [40, 44, 30], uniclone: [38, 54, 44], bug: [34, 34, 26], patch: [34, 34, 26] }, seen = new Map();
     for (const h of who) {
-      const [rx, ry, up] = SZ[h.who] || [28, 26, 20], cx = h.x, cy = h.y - up;
+      const [rx, ry, up] = SZ[h.who] || (/^friend:/.test(h.who || '') ? SZ.uniclone : [28, 26, 20]), cx = h.x, cy = h.y - up;
       for (let r = Math.floor((cy - ry - 4) / 16); r <= Math.ceil((cy + ry + 4) / 16); r++) for (let c = Math.floor((cx - rx - 4) / 8); c <= Math.ceil((cx + rx + 4) / 8); c++) {
         const d = Math.hypot((c * 8 + 4 - cx) / rx, (r * 16 + 8 - cy) / ry);
-        if (d < 0.8 || (d < 1.1 && (c + r) % 2)) out.push([c, r, d >= 0.8]);
+        if (d < 0.8 || (d < 1.1 && (c + r) % 2)) { const k = r * 4096 + c, was = seen.get(k); if (!was) { seen.set(k, out[out.push([c, r, d >= 0.8]) - 1]); } else if (d < 0.8) was[2] = false; }
       }
     }
     return out;
   }
 
   // ── layer 6: fireflies
-  const FLY = [P.phosphor, P.phosphorDim];
   function fireflies(W, sc, t) {
+    const FLY = gradeOf(sc).motes; if (!FLY) return;   // (a page without them: the canyon, the den)
     const n = (sc.place.air || {}).fireflies || 0, area = ((sc.place.walk || {}).area || [[0, 0, 160, 45]])[0];
     for (let k = 0; k < n; k++) {
       if ((Math.floor(t * 3) + k * 5) % 7 >= 3) continue;
@@ -564,23 +731,52 @@
 
   // ── layer 7: light
   // the quack ring on the ground: an ellipse 1.8 times as wide as tall (the camera), big o's near, small far out
-  function ring(W, R, t) {
-    const front = (t - R.t0) * R.speed; if (front < 0 || front > R.reach) return;
+  // (alive: it runs on, dimmer, as far as the push you can see in the grass; what it loosens is still inside its reach)
+  // (own: a place with a ground of its own, lib/live.js – the circle ends where the quack does)
+  function ring(W, R, t, alive, own) {
+    const front = (t - R.t0) * R.speed, far = R.reach * (alive && !own ? 1.5 : 1), dim = R.reach * (alive && !own ? 1.05 : own ? 0.92 : 0.8), y0 = R.y + (alive ? 15 : 0); if (front < 0 || front > far) return;
     const rx = front, ry = front / D.camera.ground, n = Math.max(8, Math.round((Math.PI * (rx + ry)) / 9));
-    for (let a = 0; a < n; a++) { const th = (a / n) * Math.PI * 2; W.loose(Math.round(R.x + Math.cos(th) * rx), Math.round(R.y + Math.sin(th) * ry), front < 60 ? 'O' : 'o', front > R.reach * 0.8 ? P.beigeDim : P.beige, 0, 16); }
+    for (let a = 0; a < n; a++) { const th = (a / n) * Math.PI * 2; W.loose(Math.round(R.x + Math.cos(th) * rx), Math.round(y0 + Math.sin(th) * ry), front < 60 ? 'O' : 'o', front > dim ? P.beigeDim : P.beige, 0, 16); }
+  }
+  // the ring wheel while A is held (lib/room.js, 03-GAMEPLAY.md#the-rings): the rings Harold has round him, a glyph each,
+  // the one that's up bright and bracketed, its name over his head (big enough on a phone); the big ring's reach drawn
+  // on the ground as a ring of dots, stepping out in four steps
+  const WHEEL = { slow: ['z', 'the slow ring'], echo: [')', 'the echo'], sight: ['*', 'colour sight'], big: ['O', 'the big ring'], blueprint: ['#', 'the blueprint'], guide: ['/', 'the guide'],
+    // (Malifex's orders turn on the same wheel, round him)
+    carry: ['^', 'carry'], guard: ['!', 'guard'], wait: ['.', 'wait'], bridge: ['=', 'bridge'], copy: ['c', 'copy'], paste: ['v', 'paste'], follow: ['>', 'follow'] };
+  function wheel(W, S, t) {
+    const n = S.list.length, cx = S.x, cy = S.y - 18;
+    S.list.forEach((k, j) => {
+      const a = -Math.PI / 2 + (j / n) * Math.PI * 2, x = Math.round(cx + Math.cos(a) * 46), y = Math.round(cy + Math.sin(a) * 26), on = j === S.k, g = k ? WHEEL[k][0] : 'o';
+      inkBox(W, x, y, on ? 26 : 10, 17);
+      if (on) { W.loose(x - 9, y, '[', P.beige, 0, 16); W.loose(x + 9, y, ']', P.beige, 0, 16); }
+      W.loose(x, y, g, on ? P.beige : P.beigeDim, 0, 16);
+    });
+    const name = S.kind ? WHEEL[S.kind][1] : 'quack', c = Math.round(S.x / 8 - name.length / 2), r = Math.round((S.y - 84) / 16);
+    W.ink(c - 1, r, name.length + 2, 1); W.textI(c, r, name, P.beige);
+    if (S.kind === 'big') {
+      const f = S.reach * Math.min(1, (Math.floor((S.t % 0.5) * 8) + 1) / 4), rx = f, ry = f / D.camera.ground, m = Math.max(12, Math.round((Math.PI * (rx + ry)) / 14));
+      for (let a = 0; a < m; a++) { const th = (a / m) * Math.PI * 2; W.loose(Math.round(S.x + Math.cos(th) * rx), Math.round(S.y + Math.sin(th) * ry), '.', P.beige, 0, 16); }
+    }
   }
   const FLASH = [P.phosphor, P.phosphorDim, mix('phosphorDim', 'beige', 0.6)];
   function light(W, sc, S, t) {
-    for (const R of S.rings) ring(W, R, t);
+    GR = gradeOf(sc);
+    // a page whose lamps blink (the bazaar's): on and off in steps, never steady; a page with no pools (the canyon's
+    // screen light) has no halos either
+    const halo = GR.halo && !(GR.lit.blink && Math.floor(t * 2.5) % 2) ? GR.halo : null;
+    for (const R of S.rings) ring(W, R, t, S.alive, S.own);
+    if (S.wheel) wheel(W, S.wheel, t);
     // a word settling into what it says: its letters flash in three steps, then the thing is there
-    for (const B of S.becomes) if (B.age < 0.9) { const col = FLASH[Math.min(2, Math.floor(B.age / 0.3))]; for (const l of B.letters || []) letter(W, { ...l, z: 0, ang: 0, state: 'settled' }, col); }
+    for (const B of S.becomes) if (B.age < 0.9) { const col = FLASH[Math.min(2, Math.floor(B.age / 0.3))]; for (const l of B.letters || []) if (l.size) { for (let z = 4; z > 0; z -= 1.5) W.loose(l.x, l.y + z, l.ch, P.ink, 0, l.size); W.loose(l.x, l.y, l.ch, col, 0, l.size); } else letter(W, { ...l, z: 0, ang: 0, state: 'settled' }, col); }
     for (const th of sc.things) if (th.thing === 'lighthouse') beam(W, th, t);
     for (const th of [...sc.things, ...S.becomes.filter((B) => B.age >= 0.9).map(lampOf).filter(Boolean).map((q) => ({ thing: 'lamp', ...q }))]) if (th.thing === 'lamp') {
       const [c, foot] = th.foot, x = (c + 0.5) * 8, y = (foot - 4.5) * 16;
-      for (let k = 0; k < 2; k++) { const a = (window.WK_SMOOTH ? t * 12 : Math.floor(t * 12)) * 0.9 + k * Math.PI + k; W.loose(Math.round(x + Math.cos(a) * 16), Math.round(y + Math.sin(a * 1.3) * 9), k ? ',' : "'", P.beigeDim, 0, 12); }
+      for (let k = 0; k < 2; k++) { const a = (window.WK_SMOOTH ? t * 12 : Math.floor(t * 12)) * 0.9 + k * Math.PI + k; W.loose(Math.round(x + Math.cos(a) * 16), Math.round(y + Math.sin(a * 1.3) * 9), k ? ',' : "'", GR.frame, 0, 12); }
       // a halo round the flame, in two stepped rings that turn slowly, so a lamp is seen from across the meadow
+      if (!halo) continue;
       const hy = (foot - 3.5) * 16, sp = (window.WK_SMOOTH ? t * 4 : Math.floor(t * 4)) * 0.21;
-      for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + (k % 2 ? sp : -sp), rr = k % 2 ? 15 : 24; W.loose(Math.round(x + Math.cos(a) * rr), Math.round(hy + Math.sin(a) * rr * 0.55), k % 2 ? '.' : "'", k % 3 ? P.yellowDim : P.beige, 0, 12); }
+      for (let k = 0; k < 12; k++) { const a = (k / 12) * Math.PI * 2 + (k % 2 ? sp : -sp), rr = k % 2 ? 15 : 24; W.loose(Math.round(x + Math.cos(a) * rr), Math.round(hy + Math.sin(a) * rr * 0.55), k % 2 ? '.' : "'", k % 3 ? halo[0] : halo[1], 0, 12); }
     }
   }
 
@@ -706,6 +902,6 @@
     }
   }
 
-  window.WK_LAYERS = { LAYERS, FIELDS, MASKS, fogField, draw, overlay, revealCells, THINGS, letter, actor, off, farImage,
-    playItems, play, sayings, light, ring, fireflies, deepLayers, deepWords, farPages, norm, mix };
+  window.WK_LAYERS = { LAYERS, FIELDS, MASKS, fogField, gradeOf, draw, overlay, revealCells, folk, THINGS, letter, actor, off, farImage,
+    playItems, play, sayings, spot, nameCol, light, ring, fireflies, deepLayers, deepWords, farPages, norm, mix };
 })();

@@ -1,0 +1,1704 @@
+{
+ "place": "0.2",
+ "name": "the landing",
+ "chapter": 0,
+ "idea": "walk: the key art's meadow at night; THREE lies on the path, as tall as harold. quack its H out and it says TREE, and a lit fir stands there; the same H before EARTH makes HEARTH, and a fire burns. (0.2-landing.json is the landing before it)",
+ "learn": "it's alive",
+ "version": 2,
+ "seed": 202,
+ "grade": "night",
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     118,
+     -3
+    ],
+    "rad": 340,
+    "k": 0.75
+   },
+   {
+    "at": [
+     30,
+     20
+    ],
+    "rad": 200,
+    "k": 0.95
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.6,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     100,
+     38,
+     18,
+     4.5
+    ],
+    "k": 0.55
+   },
+   {
+    "disc": [
+     -14,
+     44,
+     20,
+     6
+    ],
+    "k": 0.45
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.6
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -36,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    -30.4,
+    28.7,
+    12.9,
+    2.8
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    106.1,
+    21.8,
+    9.5,
+    3
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    111.9,
+    37.3,
+    14.8,
+    2.8
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    58.7,
+    8.2,
+    8.3,
+    3.3
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    5.8,
+    -3.9,
+    15.5,
+    2.3
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    -2.9,
+    7.7,
+    15,
+    2.3
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    133.4,
+    25.4,
+    10.4,
+    3.1
+   ],
+   "amt": 0.5,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    60.2,
+    37.8,
+    11.6,
+    2.9
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    80.8,
+    -2.6,
+    12.1,
+    2.8
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    35.9,
+    28.7,
+    9.6,
+    1.8
+   ]
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    -5.4,
+    39.3,
+    9.5,
+    2.3
+   ]
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    -3.7,
+    22.4,
+    8.2,
+    1.6
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    43.9,
+    21.3,
+    8.7,
+    2.6
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    142.6,
+    10.2,
+    9,
+    2.3
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    76.7,
+    46.7,
+    8.3,
+    2.2
+   ]
+  },
+  {
+   "brush": "grass",
+   "disc": [
+    118,
+    2,
+    34,
+    7
+   ],
+   "amt": 0.5,
+   "edge": 2
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    110,
+    6,
+    16,
+    4
+   ],
+   "amt": 0.7
+  },
+  {
+   "brush": "scree",
+   "disc": [
+    120,
+    3,
+    11,
+    1.6
+   ],
+   "amt": 0.8
+  },
+  {
+   "brush": "soil",
+   "disc": [
+    100,
+    38,
+    18,
+    4.8
+   ],
+   "amt": 0.45,
+   "edge": 1.6
+  },
+  {
+   "brush": "clear",
+   "disc": [
+    100,
+    38,
+    15.5,
+    3.9
+   ],
+   "amt": 0.8
+  },
+  {
+   "brush": "water",
+   "disc": [
+    100,
+    38,
+    15,
+    3.6
+   ],
+   "edge": 0.8
+  },
+  {
+   "brush": "reeds",
+   "disc": [
+    86,
+    37.6,
+    4,
+    2.4
+   ],
+   "amt": 0.85,
+   "edge": 1.2
+  },
+  {
+   "brush": "reeds",
+   "disc": [
+    114,
+    38.8,
+    4.4,
+    2.2
+   ],
+   "amt": 0.85,
+   "edge": 1.2
+  },
+  {
+   "brush": "reeds",
+   "disc": [
+    104,
+    35,
+    5,
+    1.2
+   ],
+   "amt": 0.85,
+   "edge": 1.2
+  },
+  {
+   "brush": "moss",
+   "disc": [
+    88,
+    41.24,
+    6,
+    1
+   ],
+   "amt": 0.6
+  },
+  {
+   "brush": "short",
+   "line": [
+    [
+     -36,
+     38
+    ],
+    [
+     -12,
+     34
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     26,
+     24.4
+    ],
+    [
+     40,
+     22.6
+    ],
+    [
+     58,
+     24
+    ],
+    [
+     80,
+     28.4
+    ],
+    [
+     110,
+     29.4
+    ],
+    [
+     140,
+     29
+    ],
+    [
+     164,
+     29
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.7,
+   "edge": 1.4
+  },
+  {
+   "brush": "soil",
+   "line": [
+    [
+     -36,
+     38
+    ],
+    [
+     -12,
+     34
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     26,
+     24.4
+    ],
+    [
+     40,
+     22.6
+    ],
+    [
+     58,
+     24
+    ],
+    [
+     80,
+     28.4
+    ],
+    [
+     110,
+     29.4
+    ],
+    [
+     140,
+     29
+    ],
+    [
+     164,
+     29
+    ]
+   ],
+   "width": 3,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -36,
+     38
+    ],
+    [
+     -12,
+     34
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     26,
+     24.4
+    ],
+    [
+     40,
+     22.6
+    ],
+    [
+     58,
+     24
+    ],
+    [
+     80,
+     28.4
+    ],
+    [
+     110,
+     29.4
+    ],
+    [
+     140,
+     29
+    ],
+    [
+     164,
+     29
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -36,
+     38
+    ],
+    [
+     -12,
+     34
+    ],
+    [
+     8,
+     29
+    ],
+    [
+     26,
+     24.4
+    ],
+    [
+     40,
+     22.6
+    ],
+    [
+     58,
+     24
+    ],
+    [
+     80,
+     28.4
+    ],
+    [
+     110,
+     29.4
+    ],
+    [
+     140,
+     29
+    ],
+    [
+     164,
+     29
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "short",
+   "line": [
+    [
+     66,
+     25.6
+    ],
+    [
+     82,
+     22
+    ],
+    [
+     96,
+     17
+    ],
+    [
+     106,
+     11
+    ],
+    [
+     113,
+     5
+    ],
+    [
+     117,
+     2
+    ]
+   ],
+   "width": 4.8,
+   "amt": 0.7,
+   "edge": 1.4
+  },
+  {
+   "brush": "soil",
+   "line": [
+    [
+     66,
+     25.6
+    ],
+    [
+     82,
+     22
+    ],
+    [
+     96,
+     17
+    ],
+    [
+     106,
+     11
+    ],
+    [
+     113,
+     5
+    ],
+    [
+     117,
+     2
+    ]
+   ],
+   "width": 2.4,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     66,
+     25.6
+    ],
+    [
+     82,
+     22
+    ],
+    [
+     96,
+     17
+    ],
+    [
+     106,
+     11
+    ],
+    [
+     113,
+     5
+    ],
+    [
+     117,
+     2
+    ]
+   ],
+   "width": 1.5999999999999999,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     66,
+     25.6
+    ],
+    [
+     82,
+     22
+    ],
+    [
+     96,
+     17
+    ],
+    [
+     106,
+     11
+    ],
+    [
+     113,
+     5
+    ],
+    [
+     117,
+     2
+    ]
+   ],
+   "width": 4.8,
+   "amt": 0.8
+  },
+  {
+   "brush": "light",
+   "disc": [
+    96,
+    35,
+    12,
+    3
+   ],
+   "amt": 0.42,
+   "edge": 4
+  },
+  {
+   "brush": "light",
+   "disc": [
+    20,
+    38,
+    10,
+    2.6
+   ],
+   "amt": 0.36,
+   "edge": 4
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    70,
+    40
+   ],
+   "r": [
+    9.8,
+    3.2
+   ],
+   "seed": 3,
+   "moss": 0.5
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    128,
+    1
+   ],
+   "r": [
+    5,
+    1.6
+   ],
+   "seed": 4,
+   "moss": 0.4
+  },
+  {
+   "brush": "moss",
+   "disc": [
+    62,
+    41,
+    10,
+    2
+   ],
+   "amt": 0.6
+  },
+  {
+   "stamp": "ruin",
+   "c0": 1,
+   "c1": 20,
+   "foot": 21,
+   "h": 6.4,
+   "door": {
+    "c": 10.5,
+    "w": 7,
+    "h": 4.800000000000001
+   },
+   "breach": 19,
+   "breachW": 2,
+   "seed": 31,
+   "fallen": 2
+  },
+  {
+   "stamp": "ruin",
+   "c0": 87,
+   "c1": 105,
+   "foot": 16,
+   "h": 6.4,
+   "door": {
+    "c": 96,
+    "w": 8,
+    "h": 4.800000000000001
+   },
+   "breach": 104,
+   "breachW": 2,
+   "seed": 44,
+   "fallen": 2
+  },
+  {
+   "stamp": "ruin",
+   "c0": 104,
+   "c1": 119,
+   "foot": 23,
+   "h": 6.4,
+   "door": {
+    "c": 111.5,
+    "w": 7,
+    "h": 4.8
+   },
+   "breach": 118,
+   "breachW": 2,
+   "seed": 61,
+   "fallen": 1
+  },
+  {
+   "stamp": "ruin",
+   "c0": 124,
+   "c1": 139,
+   "foot": 23,
+   "h": 6.4,
+   "door": {
+    "c": 131.5,
+    "w": 7,
+    "h": 4.8
+   },
+   "breach": 138,
+   "breachW": 2,
+   "seed": 62,
+   "fallen": 1
+  },
+  {
+   "stamp": "ruin",
+   "c0": 144,
+   "c1": 159,
+   "foot": 23,
+   "h": 6.4,
+   "door": {
+    "c": 151.5,
+    "w": 7,
+    "h": 4.8
+   },
+   "breach": 158,
+   "breachW": 2,
+   "seed": 63,
+   "fallen": 1
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 739,
+   "at": [
+    50,
+    12
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 726,
+   "at": [
+    58,
+    10
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 701,
+   "at": [
+    66,
+    13
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 740,
+   "at": [
+    116,
+    15
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 727,
+   "at": [
+    150,
+    16
+   ],
+   "h": 16
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -36,
+     -2
+    ],
+    [
+     40,
+     -2.6
+    ],
+    [
+     100,
+     -1.8
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 81
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 710,
+   "at": [
+    -20,
+    4
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 741,
+   "at": [
+    8,
+    3
+   ],
+   "h": 11
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 754,
+   "at": [
+    80,
+    4
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 728,
+   "at": [
+    -28,
+    20
+   ],
+   "h": 15
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 711,
+   "at": [
+    -16,
+    32
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -6,
+     -4
+    ],
+    [
+     -6,
+     54
+    ]
+   ],
+   "r": [
+    4,
+    1.6
+   ],
+   "seed": 82
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    25,
+    16.4
+   ],
+   "r": [
+    4,
+    1.6
+   ],
+   "seed": 4
+  }
+ ],
+ "front": [
+  {
+   "brush": "tall",
+   "rect": [
+    -36,
+    44.5,
+    164,
+    51
+   ],
+   "edge": 1.5,
+   "amt": 0.6
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 700,
+   "at": [
+    12,
+    41
+   ],
+   "h": 18
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 752,
+   "at": [
+    78,
+    47
+   ],
+   "h": 15
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 729,
+   "at": [
+    140,
+    49
+   ],
+   "h": 15
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    6,
+    47
+   ],
+   "r": [
+    12,
+    3.4
+   ],
+   "seed": 11
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    150,
+    48
+   ],
+   "r": [
+    10,
+    3
+   ],
+   "seed": 12
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    98,
+    47
+   ],
+   "r": [
+    7,
+    2.2
+   ],
+   "seed": 13
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    106,
+    48
+   ],
+   "r": [
+    5,
+    1.8
+   ],
+   "seed": 14
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -36,
+     52.4
+    ],
+    [
+     164,
+     52
+    ]
+   ],
+   "r": [
+    4.4,
+    1.8
+   ],
+   "seed": 80
+  }
+ ],
+ "things": [
+  {
+   "id": "lamp",
+   "thing": "lamp",
+   "foot": [
+    41,
+    20
+   ],
+   "rad": 320
+  },
+  {
+   "id": "to-the-fair",
+   "thing": "sign",
+   "foot": [
+    84,
+    20
+   ],
+   "board": [
+    79,
+    15,
+    88,
+    17
+   ],
+   "text": "the fair"
+  },
+  {
+   "id": "lighthouse",
+   "thing": "lighthouse",
+   "foot": [
+    118,
+    1
+   ]
+  },
+  {
+   "id": "to-noon",
+   "thing": "sign",
+   "foot": [
+    24,
+    23
+   ],
+   "board": [
+    20,
+    18,
+    28,
+    20
+   ],
+   "text": "lunch"
+  },
+  {
+   "id": "open-1",
+   "thing": "sign",
+   "foot": [
+    111,
+    18
+   ],
+   "board": [
+    101,
+    15,
+    120,
+    17
+   ],
+   "text": "keeper, apparently"
+  },
+  {
+   "id": "open-2",
+   "thing": "sign",
+   "foot": [
+    131,
+    18
+   ],
+   "board": [
+    126,
+    15,
+    136,
+    17
+   ],
+   "text": "back soon"
+  },
+  {
+   "id": "open-3",
+   "thing": "sign",
+   "foot": [
+    151,
+    18
+   ],
+   "board": [
+    145,
+    15,
+    157,
+    17
+   ],
+   "text": "we are help"
+  },
+  {
+   "id": "to-the-openings",
+   "thing": "sign",
+   "foot": [
+    39,
+    30
+   ],
+   "board": [
+    32,
+    25,
+    46,
+    27
+   ],
+   "text": "three doors →"
+  }
+ ],
+ "words": [
+  {
+   "id": "three",
+   "text": "THREE",
+   "px": [
+    416,
+    648
+   ],
+   "loose": 1,
+   "stays": true,
+   "size": 50,
+   "pitch": 30,
+   "thick": 6,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ],
+   "out": [
+    520,
+    500
+   ]
+  },
+  {
+   "id": "earth",
+   "text": "EARTH",
+   "px": [
+    696,
+    492
+   ],
+   "size": 50,
+   "pitch": 30,
+   "thick": 6,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    35,
+    34.5
+   ],
+   "face": "east"
+  },
+  {
+   "who": "mishka",
+   "id": "mishka",
+   "at": [
+    23.5,
+    33
+   ],
+   "face": "east",
+   "talk": {
+    "first": [
+     {
+      "who": "mishka",
+      "text": "hm-hm-hmm. that way – {dir}. {goal}."
+     }
+    ],
+    "again": [
+     [
+      {
+       "who": "mishka",
+       "text": "hm. pum-pa-rum, pum-pa-rum, / the duck goes in, the bear stays home, / whatever happens, here's the rule: / the crisps stay with the bear. pum."
+      }
+     ],
+     [
+      {
+       "who": "harold",
+       "text": "how do i move the letters?"
+      },
+      {
+       "who": "mishka",
+       "text": "hm-hm. quack, they come loose. push, they go. wait, they stay."
+      },
+      {
+       "who": "mishka",
+       "text": "like crisps."
+      },
+      {
+       "who": "harold",
+       "text": "that's not how crisps work."
+      },
+      {
+       "who": "mishka",
+       "text": "hm. it's how my crisps work."
+      }
+     ],
+     [
+      {
+       "who": "mishka",
+       "text": "hm-hm-hmm. that way – {dir}. {goal}."
+      }
+     ],
+     [
+      {
+       "who": "harold",
+       "text": "you're eating the crisps."
+      },
+      {
+       "who": "mishka",
+       "text": "hm-hm. i'm keeping them."
+      }
+     ],
+     [
+      {
+       "who": "mishka",
+       "text": "hm. bear with me."
+      },
+      {
+       "who": "mishka",
+       "text": "...that's all. i just like saying it."
+      }
+     ]
+    ]
+   }
+  },
+  {
+   "who": "bug",
+   "id": "bug",
+   "at": [
+    150,
+    -6
+   ],
+   "hidden": true
+  }
+ ],
+ "events": [],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    28,
+    32
+   ],
+   "to": "0.1",
+   "way": "back",
+   "needs": "never",
+   "wait": "the couch is back the way you fell – no way up"
+  },
+  {
+   "edge": "east",
+   "rows": [
+    26,
+    32
+   ],
+   "to": "0.3",
+   "way": "on",
+   "open": true
+  },
+  {
+   "cells": [
+    92,
+    17,
+    100,
+    18
+   ],
+   "to": "fair",
+   "file": "new-1",
+   "arrive": [
+    96,
+    21
+   ]
+  },
+  {
+   "cells": [
+    7,
+    22,
+    14,
+    23
+   ],
+   "to": "noon",
+   "file": "new-4",
+   "arrive": [
+    11,
+    25
+   ]
+  },
+  {
+   "cells": [
+    108,
+    24,
+    115,
+    25
+   ],
+   "to": "open-1",
+   "file": "open-1",
+   "arrive": [
+    111,
+    27
+   ]
+  },
+  {
+   "cells": [
+    128,
+    24,
+    135,
+    25
+   ],
+   "to": "open-2",
+   "file": "open-2",
+   "arrive": [
+    131,
+    27
+   ]
+  },
+  {
+   "cells": [
+    148,
+    24,
+    155,
+    25
+   ],
+   "to": "open-3",
+   "file": "open-3",
+   "arrive": [
+    151,
+    27
+   ]
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    17,
+    160,
+    43
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 16
+ },
+ "extent": [
+  -40,
+  -10,
+  160,
+  57
+ ],
+ "think": [
+  "/home",
+  "where is everyone",
+  "who let the dog in"
+ ],
+ "scenes": [
+  {
+   "id": "landed",
+   "on": "arrive",
+   "free": true,
+   "steps": [
+    {
+     "do": {
+      "do": "hide",
+      "who": "mishka"
+     }
+    },
+    {
+     "bubble": "harold",
+     "text": "plop.",
+     "for": 1.4
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "do": {
+      "do": "show",
+      "who": "mishka"
+     }
+    },
+    {
+     "sound": "poof"
+    },
+    {
+     "bubble": "mishka",
+     "text": "plop.",
+     "for": 1.2
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "bubble": "mishka",
+     "text": "hm-hm. i kept your seat.",
+     "for": 2.6
+    }
+   ]
+  },
+  {
+   "id": "fir",
+   "free": true,
+   "on": {
+    "flag": "tree"
+   },
+   "steps": [
+    {
+     "wait": 1.4
+    },
+    {
+     "bubble": "mishka",
+     "text": "hm!",
+     "for": 1.4
+    }
+   ]
+  },
+  {
+   "id": "fire",
+   "free": true,
+   "on": {
+    "flag": "hearth"
+   },
+   "steps": [
+    {
+     "wait": 1.2
+    },
+    {
+     "bubble": "harold",
+     "text": "warm.",
+     "for": 1.6
+    }
+   ]
+  }
+ ],
+ "remade": 3,
+ "quiet": true,
+ "hint": "{A}: quack",
+ "reads": [
+  {
+   "reads": "TREE",
+   "flag": "tree",
+   "becomes": "TREE",
+   "at": [
+    50,
+    40
+   ]
+  },
+  {
+   "reads": "HEARTH",
+   "flag": "hearth",
+   "becomes": "HEARTH"
+  }
+ ],
+ "live": [
+  {
+   "kind": "slide",
+   "in": [
+    20,
+    18,
+    114,
+    44
+   ]
+  },
+  {
+   "kind": "fire",
+   "needs": "hearth",
+   "of": "HEARTH"
+  },
+  {
+   "kind": "look",
+   "of": "HEARTH",
+   "needs": "hearth",
+   "after": 0.3,
+   "for": 3.5
+  },
+  {
+   "kind": "look",
+   "in": [
+    34,
+    24,
+    70,
+    44
+   ],
+   "at": [
+    52,
+    29.5
+   ],
+   "needs": "tree",
+   "after": 1.6,
+   "far": 27,
+   "low": 4
+  },
+  {
+   "kind": "look",
+   "in": [
+    26,
+    28,
+    62,
+    44
+   ],
+   "at": [
+    46,
+    36
+   ],
+   "needs": "tree",
+   "for": 1.6
+  },
+  {
+   "kind": "look",
+   "in": [
+    26,
+    28,
+    62,
+    44
+   ],
+   "at": [
+    46,
+    36
+   ],
+   "unless": "tree"
+  },
+  {
+   "kind": "look",
+   "in": [
+    101,
+    24,
+    121,
+    31
+   ],
+   "at": [
+    111,
+    20.1
+   ]
+  },
+  {
+   "kind": "look",
+   "in": [
+    121,
+    24,
+    141,
+    31
+   ],
+   "at": [
+    131,
+    20.1
+   ]
+  },
+  {
+   "kind": "look",
+   "in": [
+    141,
+    24,
+    161,
+    31
+   ],
+   "at": [
+    151,
+    20.1
+   ]
+  },
+  {
+   "kind": "doorway",
+   "in": [
+    7,
+    17.2,
+    14,
+    22
+   ],
+   "tints": [
+    "ink",
+    [
+     "beigeDim",
+     "redDim",
+     0.25
+    ],
+    "beige"
+   ],
+   "far": 4
+  },
+  {
+   "kind": "doorway",
+   "in": [
+    92,
+    12.2,
+    100,
+    17
+   ],
+   "tints": [
+    "ink",
+    "redDim",
+    [
+     "red",
+     "beige",
+     0.25
+    ]
+   ],
+   "far": 4
+  },
+  {
+   "kind": "doorway",
+   "in": [
+    108,
+    19.2,
+    115,
+    24
+   ],
+   "tints": [
+    "ink",
+    [
+     "redDim",
+     "beigeDim",
+     0.5
+    ],
+    "beige"
+   ],
+   "far": 3
+  },
+  {
+   "kind": "doorway",
+   "in": [
+    128,
+    19.2,
+    135,
+    24
+   ],
+   "tints": [
+    "ink",
+    "tealUp",
+    "beige"
+   ],
+   "far": 3
+  },
+  {
+   "kind": "doorway",
+   "in": [
+    148,
+    19.2,
+    155,
+    24
+   ],
+   "tints": [
+    "ink",
+    "phosphorDim",
+    "beige"
+   ],
+   "far": 3
+  }
+ ]
+}

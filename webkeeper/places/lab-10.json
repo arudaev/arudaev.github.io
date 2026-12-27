@@ -1,0 +1,992 @@
+{
+ "place": "lab-10",
+ "name": "the lab: carrying",
+ "idea": "chapter 1's pages run down the screen: this area joins the one below it at its bottom edge. What Harold carries goes with him: a letter walked into goes in his pocket (proposed) and A puts it down; letters written white on white are pushed blind and count where they land; Malifex's hood thrown onto a built word carries it whole, and only the duck's quack lets it down (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "what's yours goes with you; what you can't see still counts",
+ "chapter": 0,
+ "version": 1,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "seed": 1001,
+ "pocket": "walk",
+ "blind": true,
+ "hoodWord": true,
+ "south": "lab-10b",
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     14,
+     26
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     70,
+     28
+    ],
+    "rad": 240,
+    "k": 0.65
+   },
+   {
+    "at": [
+     118,
+     26
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     141,
+     38
+    ],
+    "rad": 200,
+    "k": 0.55
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     14,
+     26,
+     8,
+     4
+    ],
+    "k": 0.6
+   },
+   {
+    "disc": [
+     70,
+     30,
+     7,
+     5
+    ],
+    "k": 0.6
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "ctrl+x",
+   "ctrl+v",
+   "save as"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    45.5
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    20,
+    40,
+    9,
+    2.4
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    126,
+    40,
+    5,
+    1.6
+   ]
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     134,
+     30
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     134,
+     30
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    4,
+    19.5,
+    38,
+    37
+   ],
+   "edge": 1.5
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    4,
+    19.5,
+    38,
+    37
+   ],
+   "amt": 0.35,
+   "edge": 1.5
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    44,
+    20.5,
+    90,
+    38
+   ],
+   "edge": 1.5
+  },
+  {
+   "brush": "ditch",
+   "rect": [
+    66,
+    14,
+    73.6,
+    47
+   ],
+   "edge": 0.05
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    96,
+    20.5,
+    148,
+    36
+   ],
+   "edge": 1.5
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    96,
+    20.5,
+    148,
+    36
+   ],
+   "amt": 0.35,
+   "edge": 1.5
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     98,
+     37
+    ],
+    [
+     112,
+     37
+    ]
+   ],
+   "width": 1.6,
+   "amt": 0.7
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     141,
+     30
+    ],
+    [
+     141,
+     46
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -2
+    ],
+    [
+     164,
+     -2.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1003
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     41,
+     -2
+    ],
+    [
+     41,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1004
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     93,
+     -2
+    ],
+    [
+     93,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1005
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     151,
+     -2
+    ],
+    [
+     151,
+     20.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1006
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     96,
+     35.6
+    ],
+    [
+     108,
+     35.6
+    ]
+   ],
+   "r": [
+    2.6,
+    1
+   ],
+   "seed": 1007
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 1011,
+   "at": [
+    30,
+    15
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 1012,
+   "at": [
+    122,
+    14
+   ],
+   "h": 12
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     151,
+     28.4
+    ],
+    [
+     151,
+     47
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1019
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     41,
+     33.4
+    ],
+    [
+     41,
+     47
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1014
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     93,
+     33.4
+    ],
+    [
+     93,
+     47
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1015
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     96,
+     39.4
+    ],
+    [
+     114,
+     39.4
+    ]
+   ],
+   "r": [
+    2.6,
+    1
+   ],
+   "seed": 1016
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     46.4
+    ],
+    [
+     134,
+     46.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1017
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     148,
+     46.6
+    ],
+    [
+     164,
+     46.4
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1018
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "white on white, pushed",
+   "at": [
+    6,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "e1",
+   "text": "i ____ this page",
+   "at": [
+    6,
+    20
+   ],
+   "dir": "row",
+   "entry": "i love this page",
+   "gate": "g1"
+  },
+  {
+   "id": "h1",
+   "text": "l",
+   "at": [
+    8,
+    22
+   ],
+   "dir": "row",
+   "hidden": true
+  },
+  {
+   "id": "h2",
+   "text": "v",
+   "at": [
+    12,
+    22
+   ],
+   "dir": "row",
+   "hidden": true
+  },
+  {
+   "id": "h3",
+   "text": "o",
+   "at": [
+    10,
+    23
+   ],
+   "dir": "row",
+   "hidden": true
+  },
+  {
+   "id": "h4",
+   "text": "e",
+   "at": [
+    11,
+    24
+   ],
+   "dir": "row",
+   "hidden": true
+  },
+  {
+   "id": "gate1",
+   "text": "SHUT",
+   "cells": [
+    [
+     40,
+     29
+    ],
+    [
+     41,
+     29
+    ],
+    [
+     40,
+     30
+    ],
+    [
+     41,
+     30
+    ]
+   ],
+   "shut": "g1"
+  },
+  {
+   "id": "s2",
+   "text": "the hood takes a word",
+   "at": [
+    44,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "bridg",
+   "text": "BRIDG",
+   "at": [
+    48,
+    30
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "e",
+   "text": "E",
+   "at": [
+    56,
+    35
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s3",
+   "text": "in your pocket",
+   "at": [
+    98,
+    18
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "e3",
+   "text": "hold on to _t",
+   "at": [
+    100,
+    22
+   ],
+   "dir": "row",
+   "entry": "hold on to it",
+   "gate": "g3"
+  },
+  {
+   "id": "i",
+   "text": "i",
+   "at": [
+    98,
+    37
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "r",
+   "text": "r",
+   "at": [
+    128,
+    31
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "gate3",
+   "text": "SHUT",
+   "cells": [
+    [
+     140,
+     38
+    ],
+    [
+     141,
+     38
+    ],
+    [
+     140,
+     39
+    ],
+    [
+     141,
+     39
+    ]
+   ],
+   "shut": "g3"
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    2,
+    30
+   ],
+   "face": "east"
+  },
+  {
+   "who": "malifex",
+   "id": "malifex",
+   "at": [
+    26,
+    33
+   ],
+   "face": "west"
+  },
+  {
+   "who": "uniclone",
+   "id": "uni",
+   "at": [
+    30,
+    31
+   ],
+   "face": "west"
+  },
+  {
+   "who": "uniclone",
+   "id": "uni1",
+   "at": [
+    30,
+    35
+   ],
+   "face": "west"
+  }
+ ],
+ "events": [
+  {
+   "at": 0,
+   "do": "flag",
+   "set": "met"
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    0,
+    17,
+    40,
+    43
+   ],
+   "as": "harold",
+   "say": "...there are. in white. on white.",
+   "who": "malifex",
+   "text": "{B}: look as malifex · walk into what you can't see to push it",
+   "for": 4.4
+  },
+  {
+   "area": [
+    0,
+    17,
+    40,
+    43
+   ],
+   "as": "malifex",
+   "text": "only you can see them · {B}: the duck pushes",
+   "for": 4
+  },
+  {
+   "area": [
+    42,
+    17,
+    92,
+    43
+   ],
+   "as": "harold",
+   "text": "spell it, then {B}: malifex",
+   "for": 4
+  },
+  {
+   "area": [
+    42,
+    17,
+    92,
+    43
+   ],
+   "as": "malifex",
+   "text": "{A} facing a word: throw the hood onto it",
+   "for": 4
+  },
+  {
+   "area": [
+    94,
+    17,
+    150,
+    43
+   ],
+   "as": "harold",
+   "text": "walk into a letter: it's yours · {A} facing an empty cell: put it down",
+   "for": 4.4
+  },
+  {
+   "area": [
+    134,
+    36,
+    150,
+    45
+   ],
+   "as": "harold",
+   "text": "the page goes on down",
+   "for": 3
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    26,
+    36
+   ],
+   "to": "lab-9",
+   "way": "back"
+  },
+  {
+   "edge": "south",
+   "cols": [
+    138,
+    143
+   ],
+   "to": "lab-10b",
+   "way": "on",
+   "open": true
+  },
+  {
+   "edge": "east",
+   "rows": [
+    23,
+    25
+   ],
+   "to": "lab-11",
+   "way": "on",
+   "open": true
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    21,
+    40,
+    43
+   ],
+   [
+    8,
+    20,
+    12,
+    21
+   ],
+   [
+    40,
+    29,
+    42,
+    31
+   ],
+   [
+    42,
+    17,
+    92,
+    43
+   ],
+   [
+    92,
+    29,
+    94,
+    31
+   ],
+   [
+    94,
+    23,
+    150,
+    35
+   ],
+   [
+    111,
+    22,
+    112,
+    23
+   ],
+   [
+    98,
+    37,
+    113,
+    38
+   ],
+   [
+    111,
+    35,
+    113,
+    37
+   ],
+   [
+    138,
+    35,
+    144,
+    38
+   ],
+   [
+    140,
+    38,
+    142,
+    40
+   ],
+   [
+    138,
+    40,
+    144,
+    45
+   ],
+   [
+    150,
+    23,
+    160,
+    26
+   ]
+  ]
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  45
+ ],
+ "stations": [
+  {
+   "id": "white",
+   "name": "white on white, pushed",
+   "area": [
+    0,
+    17,
+    40,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    2,
+    30
+   ],
+   "learn": "letters only malifex sees are pushed by the duck, blind, and count in the line where they land (proposed: see-and-push)",
+   "done": {
+    "flags": [
+     "g1"
+    ]
+   },
+   "solve": "R5U9R6DL2RD3L3U3R2ULDL2URD4RU4"
+  },
+  {
+   "id": "hood",
+   "name": "the hood takes a word",
+   "area": [
+    42,
+    17,
+    92,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    44,
+    30
+   ],
+   "put": {
+    "malifex": [
+     46,
+     26
+    ]
+   },
+   "learn": "a word too long to push across: malifex carries it whole in his hood, and only the duck's quack lets it down (proposed: the hood, second version)",
+   "done": {
+    "flags": [
+     "bridge"
+    ],
+    "reach": [
+     76,
+     24,
+     90,
+     36
+    ]
+   },
+   "solve": "R2DR8D4RL2U4ABLAR19BAR23"
+  },
+  {
+   "id": "pocket",
+   "name": "in your pocket",
+   "area": [
+    94,
+    17,
+    150,
+    45
+   ],
+   "puzzle": true,
+   "start": [
+    96,
+    30
+   ],
+   "learn": "a letter no push can get out is yours to carry: walk into it, then A facing the line's blank (proposed: the pocket)",
+   "done": {
+    "flags": [
+     "g3"
+    ]
+   },
+   "solve": "R15D7L13R13U3R15U3RL16U8A"
+  }
+ ]
+}

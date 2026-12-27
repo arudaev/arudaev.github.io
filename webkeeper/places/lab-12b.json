@@ -1,0 +1,1193 @@
+{
+ "place": "lab-12b",
+ "name": "the lab: pages that move, below",
+ "idea": "the area under lab 12, joined to it at its top edge: a window that CLOSE shuts (4.2); a time round of four bars that skips back, riders and Harold with it, what was pushed staying (2.3); a train that rides over a rest of three and holds there as a word (2.5, the rest scenes/OPEN.md proposes); a scratch that throws a rider back four cells, so the letter is pushed in (2.6); a frame showing its own room, a letter pushed in coming out of the copy and shoving the row there – last in, first out (3.4) (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "the page loops, rests and skips – and what you push stays",
+ "chapter": 0,
+ "version": 1,
+ "seed": 1251,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "own": true,
+ "clock": {
+  "beat": 96
+ },
+ "ring": {
+  "reach": 12
+ },
+ "north": "lab-12",
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     18,
+     25
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     46,
+     25
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     86,
+     24
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     110,
+     24
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     140,
+     25
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     153,
+     6
+    ],
+    "rad": 200,
+    "k": 0.5
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     81,
+     23,
+     4,
+     5
+    ],
+    "k": 0.6
+   },
+   {
+    "disc": [
+     138,
+     23,
+     4,
+     5
+    ],
+    "k": 0.6
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "95%",
+   "99%",
+   "and on and on",
+   "_self"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -0.5,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    16,
+    18,
+    31,
+    28.6
+   ],
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    16,
+    18,
+    21,
+    27.6
+   ],
+   "amt": 0.4,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    22,
+    18,
+    31,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    50,
+    18,
+    63,
+    28.6
+   ],
+   "edge": 0.2
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    53,
+    22.6,
+    57,
+    23.8
+   ],
+   "amt": 0.5,
+   "edge": 0.1
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    36,
+    19,
+    49.6,
+    27
+   ],
+   "amt": 0.35,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    80,
+    18,
+    95,
+    28.6
+   ],
+   "edge": 0.2
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    83,
+    18,
+    95,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    99,
+    21,
+    120,
+    26
+   ],
+   "edge": 1
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    99,
+    21,
+    120,
+    26
+   ],
+   "amt": 0.35,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    130,
+    18,
+    141,
+    28.6
+   ],
+   "edge": 0.2
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    130,
+    18,
+    136,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.3
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     153,
+     -1
+    ],
+    [
+     153,
+     18
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -0.6
+    ],
+    [
+     146,
+     -0.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1253
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     160,
+     -0.6
+    ],
+    [
+     164,
+     -0.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1254
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     146,
+     -1
+    ],
+    [
+     146,
+     16.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1255
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     16.6
+    ],
+    [
+     31,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1256
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     16.6
+    ],
+    [
+     63,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1257
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     16.6
+    ],
+    [
+     95,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1258
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     16.6
+    ],
+    [
+     127,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1259
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     33.4
+    ],
+    [
+     31,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1264
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     33.4
+    ],
+    [
+     63,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1265
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     33.4
+    ],
+    [
+     95,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1266
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     33.4
+    ],
+    [
+     127,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1267
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     52
+    ],
+    [
+     164,
+     52.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1268
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "close it",
+   "at": [
+    3,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lose",
+   "text": "LOSE",
+   "at": [
+    17,
+    20
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "c",
+   "text": "C",
+   "at": [
+    8,
+    25
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s2",
+   "text": "what you push stays",
+   "at": [
+    35,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lamp",
+   "text": "LAMP",
+   "at": [
+    47,
+    26
+   ],
+   "dir": "row",
+   "cells": [
+    [
+     47,
+     26
+    ],
+    [
+     48,
+     20
+    ],
+    [
+     49,
+     25
+    ],
+    [
+     49,
+     21
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "a rest of three",
+   "at": [
+    67,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "bridg",
+   "text": "BRIDG",
+   "at": [
+    74,
+    23
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "e",
+   "text": "E",
+   "at": [
+    79,
+    25
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s4",
+   "text": "the scratch",
+   "at": [
+    99,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "ind",
+   "text": "IND",
+   "at": [
+    115,
+    23
+   ],
+   "dir": "row",
+   "bolt": true
+  },
+  {
+   "id": "w",
+   "text": "W",
+   "at": [
+    104,
+    23
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s5",
+   "text": "_self",
+   "at": [
+    131,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "door",
+   "text": "DOOR",
+   "at": [
+    141,
+    21
+   ],
+   "dir": "col"
+  }
+ ],
+ "windows": [
+  {
+   "id": "g",
+   "face": [
+    17,
+    22,
+    21,
+    25
+   ],
+   "title": [
+    16,
+    21,
+    20
+   ],
+   "close": "CLOSE"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "bar",
+   "path": [
+    [
+     38,
+     23
+    ],
+    [
+     56,
+     23
+    ]
+   ],
+   "ride": 4
+  },
+  {
+   "id": "hall",
+   "path": [
+    [
+     70,
+     23
+    ],
+    [
+     92,
+     23
+    ]
+   ],
+   "ride": 4
+  },
+  {
+   "id": "groove",
+   "path": [
+    [
+     100,
+     23
+    ],
+    [
+     113,
+     23
+    ]
+   ],
+   "ride": 4
+  }
+ ],
+ "skip": {
+  "area": [
+   33,
+   17,
+   63,
+   43
+  ],
+  "beats": 16,
+  "to": "quacked",
+  "needle": [
+   36,
+   60,
+   20
+  ]
+ },
+ "rests": [
+  [
+   50,
+   18,
+   53,
+   29
+  ],
+  [
+   80,
+   18,
+   83,
+   29
+  ]
+ ],
+ "scratch": [
+  [
+   111,
+   23
+  ]
+ ],
+ "portals": [
+  {
+   "in": [
+    140,
+    21
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "out": [
+    130,
+    27
+   ],
+   "outDir": [
+    1,
+    0
+   ]
+  },
+  {
+   "in": [
+    140,
+    22
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "out": [
+    130,
+    27
+   ],
+   "outDir": [
+    1,
+    0
+   ]
+  },
+  {
+   "in": [
+    140,
+    23
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "out": [
+    130,
+    27
+   ],
+   "outDir": [
+    1,
+    0
+   ]
+  },
+  {
+   "in": [
+    140,
+    24
+   ],
+   "dir": [
+    -1,
+    0
+   ],
+   "out": [
+    130,
+    27
+   ],
+   "outDir": [
+    1,
+    0
+   ]
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    152,
+    3
+   ],
+   "face": "east"
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    0,
+    17,
+    31,
+    43
+   ],
+   "as": "harold",
+   "text": "on a window, words do what they say",
+   "for": 4
+  },
+  {
+   "area": [
+    33,
+    17,
+    63,
+    43
+   ],
+   "as": "harold",
+   "text": "every four bars the room skips back · riders go back, what you pushed stays",
+   "for": 4.4
+  },
+  {
+   "area": [
+    65,
+    17,
+    95,
+    43
+   ],
+   "as": "harold",
+   "text": "quacked, letters ride the lane · alone on the rest, a letter drops through",
+   "for": 4.4
+  },
+  {
+   "area": [
+    97,
+    17,
+    127,
+    43
+   ],
+   "as": "harold",
+   "text": "the scratch throws back whatever rides over it",
+   "for": 4
+  },
+  {
+   "area": [
+    129,
+    17,
+    158,
+    43
+   ],
+   "as": "harold",
+   "text": "push a letter into the frame: it comes out of the room in it",
+   "for": 4
+  }
+ ],
+ "exits": [
+  {
+   "edge": "north",
+   "cols": [
+    150,
+    155
+   ],
+   "to": "lab-12",
+   "way": "back"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    150,
+    0,
+    156,
+    17
+   ],
+   [
+    0,
+    17,
+    16,
+    18
+   ],
+   [
+    33,
+    17,
+    50,
+    29
+   ],
+   [
+    65,
+    17,
+    80,
+    29
+   ],
+   [
+    97,
+    17,
+    127,
+    29
+   ],
+   [
+    141,
+    17,
+    158,
+    29
+   ],
+   [
+    0,
+    18,
+    21,
+    23
+   ],
+   [
+    22,
+    18,
+    31,
+    23
+   ],
+   [
+    83,
+    18,
+    95,
+    28
+   ],
+   [
+    130,
+    18,
+    136,
+    28
+   ],
+   [
+    0,
+    23,
+    31,
+    24
+   ],
+   [
+    53,
+    23,
+    57,
+    24
+   ],
+   [
+    0,
+    24,
+    21,
+    28
+   ],
+   [
+    22,
+    24,
+    31,
+    28
+   ],
+   [
+    0,
+    28,
+    16,
+    29
+   ],
+   [
+    0,
+    29,
+    158,
+    43
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "extent": [
+  0,
+  0,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "close",
+   "name": "close it",
+   "area": [
+    0,
+    17,
+    31,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    2,
+    30
+   ],
+   "reads": [
+    "CLOSE"
+   ],
+   "learn": "the window's title reads LOSE, one letter short: a c in its margin makes CLOSE, and the window folds away (4.2)",
+   "done": {
+    "flags": [
+     "close"
+    ],
+    "reach": [
+     22,
+     18,
+     31,
+     28
+    ]
+   },
+   "solve": "R4U5R8DRU5R4D2R3"
+  },
+  {
+   "id": "skip",
+   "name": "what you push stays",
+   "area": [
+    33,
+    17,
+    63,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    35,
+    30
+   ],
+   "learn": "a ride is four cells and the rest three, so a letter rides over it into the outline only from the bank's edge; every four bars the round ends and harold and whatever is riding jump back – a rider to where it was quacked (proposed: scenes chapter 2, open question 3) – and what was pushed stays (2.3)",
+   "done": {
+    "flags": [
+     "lamp"
+    ],
+    "at": [
+     53,
+     18,
+     57,
+     29
+    ]
+   },
+   "word": {
+    "text": "LAMP",
+    "at": [
+     53,
+     23
+    ]
+   },
+   "solve": "R10U4R2DRU2L2U5RURD2LD2ARALD3RULU2ARALU2RDLDARALD2RULUA"
+  },
+  {
+   "id": "rest",
+   "name": "a rest of three",
+   "area": [
+    65,
+    17,
+    95,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    67,
+    30
+   ],
+   "learn": "a ride is four cells: the six letters of BRIDGE, lined up nose to tail and quacked once, ride over the rest and hold as a word; a letter left alone on it drops back (2.5 – the book's rest of six can't be crossed: this is the rest of three scenes/OPEN.md proposes)",
+   "done": {
+    "reach": [
+     83,
+     18,
+     95,
+     28
+    ]
+   },
+   "solve": "R11U6A2R5"
+  },
+  {
+   "id": "scratch",
+   "name": "the scratch",
+   "area": [
+    97,
+    17,
+    127,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    99,
+    30
+   ],
+   "learn": "whatever rides over the scratch skips back four cells, so the w never gets past riding: push it over (2.6)",
+   "done": {
+    "flags": [
+     "wind"
+    ]
+   },
+   "solve": "LU7AR14"
+  },
+  {
+   "id": "self",
+   "name": "_self",
+   "area": [
+    129,
+    17,
+    158,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    148,
+    30
+   ],
+   "weight": 1,
+   "learn": "pushed into the frame, a letter comes out of the room in the frame – on the far bank – and shoves the row there on: the first in ends up last, so DOOR fed in from the top arrives ROOD (3.4)",
+   "done": {
+    "flags": [
+     "door"
+    ],
+    "at": [
+     130,
+     18,
+     136,
+     28
+    ]
+   },
+   "solve": "L6U6LRU2LRDLRU2L"
+  }
+ ]
+}

@@ -1,0 +1,1269 @@
+{
+ "place": "lab-12",
+ "name": "the lab: pages that move",
+ "idea": "pages that move on the room's clock: walls that scroll a row every few beats and wait while Harold stands in them, carrying a letter in a hole (3.1); two thumbs that scroll three linked walls opposite ways, and a letter on a plate that jams one (3.2); a banner solid only on its lit beats, held lit by NOW (4.1); the cursor tide, every lone letter drifting a cell a beat to the nearest CLICK HERE, the sign pushed like a crate and a clicked one dead to the crowd (4.3, 4.4); a window that moves whole once its title reads OWN (4.2) (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "the page moves on the beat, and waits for you when you stand in it",
+ "chapter": 0,
+ "version": 1,
+ "seed": 1201,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "own": true,
+ "clock": {
+  "beat": 96
+ },
+ "ring": {
+  "reach": 6
+ },
+ "south": "lab-12b",
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     16,
+     25
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     50,
+     25
+    ],
+    "rad": 230,
+    "k": 0.65
+   },
+   {
+    "at": [
+     80,
+     25
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     112,
+     24
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     146,
+     25
+    ],
+    "rad": 230,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": [
+   {
+    "disc": [
+     16,
+     23,
+     8,
+     4
+    ],
+    "k": 0.6
+   },
+   {
+    "disc": [
+     82,
+     23,
+     6,
+     4
+    ],
+    "k": 0.6
+   }
+  ]
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "scroll",
+   "click here",
+   "you have won"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    45.5
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     30
+    ],
+    [
+     40,
+     29.6
+    ],
+    [
+     80,
+     30
+    ],
+    [
+     120,
+     29.6
+    ],
+    [
+     164,
+     30
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    11,
+    18,
+    21,
+    28.6
+   ],
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    45,
+    18,
+    58,
+    28.6
+   ],
+   "edge": 0.3
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    87,
+    28,
+    95,
+    28.8
+   ],
+   "edge": 0.2
+  },
+  {
+   "brush": "ditch",
+   "rect": [
+    77,
+    18,
+    87,
+    29
+   ],
+   "edge": 0.05
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    146,
+    18,
+    158,
+    28.6
+   ],
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    146,
+    18,
+    150,
+    27.6
+   ],
+   "amt": 0.4,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    151,
+    18,
+    158,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    21,
+    18,
+    31,
+    28.6
+   ],
+   "amt": 0.35,
+   "edge": 0.6
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    58,
+    18,
+    63,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.4
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    87,
+    18,
+    95,
+    27.6
+   ],
+   "amt": 0.35,
+   "edge": 0.4
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    97,
+    17.4,
+    127,
+    22.8
+   ],
+   "edge": 0.2
+  },
+  {
+   "brush": "dug",
+   "rect": [
+    98,
+    23,
+    127,
+    28.6
+   ],
+   "amt": 0.45,
+   "edge": 0.6
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    108,
+    18,
+    115,
+    19.8
+   ],
+   "amt": 0.4,
+   "edge": 0.2
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    111,
+    20,
+    112,
+    22.8
+   ],
+   "amt": 0.4,
+   "edge": 0.1
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -2
+    ],
+    [
+     164,
+     -2.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1203
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     -2
+    ],
+    [
+     31,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1204
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     -2
+    ],
+    [
+     63,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1205
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     -2
+    ],
+    [
+     95,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1206
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     -2
+    ],
+    [
+     127,
+     26.6
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1207
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31,
+     33.4
+    ],
+    [
+     31,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1214
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63,
+     33.4
+    ],
+    [
+     63,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1215
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95,
+     33.4
+    ],
+    [
+     95,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1216
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127,
+     33.4
+    ],
+    [
+     127,
+     52
+    ]
+   ],
+   "r": [
+    3.4,
+    1.4
+   ],
+   "seed": 1217
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     46.4
+    ],
+    [
+     146,
+     46.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1218
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     160,
+     46.6
+    ],
+    [
+     164,
+     46.4
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1219
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "the walls scroll",
+   "at": [
+    3,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lam",
+   "text": "LAM",
+   "at": [
+    25,
+    20
+   ],
+   "dir": "col"
+  },
+  {
+   "id": "p",
+   "text": "P",
+   "at": [
+    18,
+    19
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s2",
+   "text": "one push, two walls",
+   "at": [
+    35,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "x",
+   "text": "X",
+   "at": [
+    39,
+    18
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s3",
+   "text": "lit, it holds",
+   "at": [
+    67,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "won",
+   "text": "WON",
+   "at": [
+    72,
+    23
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s4",
+   "text": "they all go one way",
+   "at": [
+    99,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "rin",
+   "text": "R IN",
+   "at": [
+    110,
+    19
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "a",
+   "text": "A",
+   "at": [
+    101,
+    23
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "here",
+   "text": "$",
+   "at": [
+    106,
+    26
+   ],
+   "dir": "row",
+   "attract": true
+  },
+  {
+   "id": "paid",
+   "text": "$",
+   "at": [
+    111,
+    18
+   ],
+   "dir": "row",
+   "attract": true,
+   "bolt": true
+  },
+  {
+   "id": "s5",
+   "text": "yours to move",
+   "at": [
+    131,
+    17
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "now",
+   "text": "NOW",
+   "at": [
+    146,
+    20
+   ],
+   "dir": "row"
+  }
+ ],
+ "walls": [
+  {
+   "id": "a",
+   "cells": [
+    13,
+    18,
+    16,
+    28
+   ],
+   "hole": [
+    8
+   ],
+   "every": 2,
+   "dir": -1
+  },
+  {
+   "id": "b",
+   "cells": [
+    16,
+    18,
+    19,
+    28
+   ],
+   "hole": [
+    1
+   ],
+   "every": 3,
+   "dir": 1
+  },
+  {
+   "id": "w1",
+   "label": 1,
+   "cells": [
+    46,
+    18,
+    49,
+    28
+   ],
+   "hole": [
+    4
+   ],
+   "plates": [
+    [
+     37,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "w2",
+   "label": 2,
+   "cells": [
+    50,
+    18,
+    53,
+    28
+   ],
+   "hole": [
+    7
+   ],
+   "plates": [
+    [
+     37,
+     18
+    ],
+    [
+     42,
+     28
+    ]
+   ]
+  },
+  {
+   "id": "w3",
+   "label": 3,
+   "cells": [
+    54,
+    18,
+    57,
+    28
+   ],
+   "hole": [
+    3
+   ],
+   "plates": [
+    [
+     42,
+     18
+    ]
+   ]
+  }
+ ],
+ "thumbs": [
+  {
+   "id": "t1",
+   "rail": [
+    37,
+    19,
+    27
+   ],
+   "at": 22,
+   "front": "w1",
+   "back": "w2"
+  },
+  {
+   "id": "t2",
+   "rail": [
+    42,
+    19,
+    27
+   ],
+   "at": 24,
+   "front": "w2",
+   "back": "w3"
+  }
+ ],
+ "blinks": [
+  {
+   "id": "won",
+   "cells": [
+    68,
+    22,
+    87,
+    25
+   ],
+   "text": 23,
+   "on": 1,
+   "off": 1,
+   "hold": "NOW",
+   "fall": [
+    70,
+    27
+   ]
+  }
+ ],
+ "tides": [
+  {
+   "area": [
+    98,
+    18,
+    127,
+    29
+   ],
+   "still": [
+    [
+     100,
+     23,
+     102,
+     24
+    ],
+    [
+     108,
+     19,
+     115,
+     20
+    ]
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "id": "f",
+   "face": [
+    146,
+    22,
+    150,
+    25
+   ],
+   "title": [
+    146,
+    150,
+    20
+   ],
+   "own": "OWN"
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    2,
+    30
+   ],
+   "face": "east"
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    0,
+    17,
+    31,
+    43
+   ],
+   "as": "harold",
+   "text": "the walls scroll on the beat · stand in one and it waits for you",
+   "for": 4
+  },
+  {
+   "area": [
+    33,
+    17,
+    63,
+    43
+   ],
+   "as": "harold",
+   "text": "walk into a thumb: two walls move",
+   "for": 4
+  },
+  {
+   "area": [
+    65,
+    17,
+    95,
+    43
+   ],
+   "as": "harold",
+   "text": "lit, the banner holds you up · dark, it doesn't",
+   "for": 4
+  },
+  {
+   "area": [
+    97,
+    17,
+    127,
+    43
+   ],
+   "as": "harold",
+   "text": "the crowd drags what's loose to the nearest $ · push one, or quack it",
+   "for": 4.4
+  },
+  {
+   "area": [
+    129,
+    17,
+    158,
+    43
+   ],
+   "as": "harold",
+   "text": "it won't move: it isn't yours",
+   "for": 4
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    23,
+    25
+   ],
+   "to": "lab-11",
+   "way": "back"
+  },
+  {
+   "edge": "south",
+   "cols": [
+    150,
+    155
+   ],
+   "to": "lab-12b",
+   "way": "on",
+   "open": true
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    17,
+    11,
+    23
+   ],
+   [
+    21,
+    17,
+    31,
+    23
+   ],
+   [
+    33,
+    17,
+    45,
+    23
+   ],
+   [
+    65,
+    17,
+    87,
+    18
+   ],
+   [
+    129,
+    17,
+    146,
+    18
+   ],
+   [
+    13,
+    18,
+    19,
+    23
+   ],
+   [
+    46,
+    18,
+    49,
+    23
+   ],
+   [
+    50,
+    18,
+    53,
+    23
+   ],
+   [
+    54,
+    18,
+    57,
+    23
+   ],
+   [
+    58,
+    18,
+    63,
+    23
+   ],
+   [
+    65,
+    18,
+    95,
+    28
+   ],
+   [
+    108,
+    18,
+    115,
+    20
+   ],
+   [
+    129,
+    18,
+    150,
+    23
+   ],
+   [
+    151,
+    18,
+    158,
+    23
+   ],
+   [
+    111,
+    20,
+    112,
+    23
+   ],
+   [
+    0,
+    23,
+    31,
+    24
+   ],
+   [
+    33,
+    23,
+    63,
+    24
+   ],
+   [
+    97,
+    23,
+    127,
+    29
+   ],
+   [
+    129,
+    23,
+    158,
+    24
+   ],
+   [
+    0,
+    24,
+    11,
+    29
+   ],
+   [
+    13,
+    24,
+    19,
+    28
+   ],
+   [
+    21,
+    24,
+    31,
+    29
+   ],
+   [
+    33,
+    24,
+    45,
+    29
+   ],
+   [
+    46,
+    24,
+    49,
+    28
+   ],
+   [
+    50,
+    24,
+    53,
+    28
+   ],
+   [
+    54,
+    24,
+    57,
+    28
+   ],
+   [
+    58,
+    24,
+    63,
+    28
+   ],
+   [
+    129,
+    24,
+    150,
+    28
+   ],
+   [
+    151,
+    24,
+    158,
+    28
+   ],
+   [
+    65,
+    28,
+    87,
+    29
+   ],
+   [
+    129,
+    28,
+    146,
+    29
+   ],
+   [
+    0,
+    29,
+    158,
+    43
+   ],
+   [
+    150,
+    43,
+    156,
+    45
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  45
+ ],
+ "stations": [
+  {
+   "id": "scroll",
+   "name": "the walls scroll",
+   "area": [
+    0,
+    17,
+    31,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    2,
+    30
+   ],
+   "learn": "two walls scroll a row every few beats, one up and one down, and a letter rides in a hole: wait till a hole lines up with the ledge, stand in it – it waits for you – and push the p out to its lamp",
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "solve": "R22U9W2R2U3LRDLRDLWU3L2DL2D11L12U6R3W2R9URU4RDL2D4R"
+  },
+  {
+   "id": "thumbs",
+   "name": "one push, two walls",
+   "area": [
+    33,
+    17,
+    63,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    35,
+    30
+   ],
+   "learn": "a thumb pushed a notch scrolls two walls opposite ways, so the holes are always one off; a letter on a wall's plate holds it still (3.2)",
+   "done": {
+    "reach": [
+     58,
+     18,
+     63,
+     28
+    ]
+   },
+   "solve": "R5U12LDL3D3R4D3RUL2U6LR2D6RUR17"
+  },
+  {
+   "id": "blink",
+   "name": "lit, it holds",
+   "area": [
+    65,
+    17,
+    95,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    67,
+    30
+   ],
+   "reads": [
+    "NOW"
+   ],
+   "learn": "the banner is solid only on its lit beats, too long to cross in one; its letters move on a lit beat (a push on a dark one waits for it), and NOW keeps it lit (4.1, proposed: the push waits)",
+   "done": {
+    "flags": [
+     "now"
+    ],
+    "reach": [
+     87,
+     18,
+     95,
+     28
+    ]
+   },
+   "solve": "R3U8RDLDR3DRUL2UR2U2RDR14"
+  },
+  {
+   "id": "tide",
+   "name": "they all go one way",
+   "area": [
+    97,
+    17,
+    127,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    99,
+    30
+   ],
+   "weight": 1,
+   "learn": "every lone letter on the floor drifts a cell a beat to the nearest $ and stops beside it; push the $ like a crate, and a quack clicks one: clicked, it pulls nothing (4.3, 4.4)",
+   "done": {
+    "flags": [
+     "rain"
+    ]
+   },
+   "solve": "U7R2D3A"
+  },
+  {
+   "id": "own",
+   "name": "yours to move",
+   "area": [
+    129,
+    17,
+    158,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    131,
+    30
+   ],
+   "reads": [
+    "OWN"
+   ],
+   "learn": "a window moves whole once its title reads OWN, and what's written on it moves too (4.2; in a place with own, nothing moves whole till it's owned)",
+   "done": {
+    "reach": [
+     151,
+     18,
+     158,
+     28
+    ]
+   },
+   "solve": "R13U9R2UL2URDR2UL2UR2L2U2RDURDL2D4R6"
+  }
+ ]
+}

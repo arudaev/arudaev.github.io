@@ -1,0 +1,19 @@
+{
+  "place": "market.3",
+  "name": "the pop-up yard",
+  "idea": "sixty pointers lift a window with a duck on it, and a quack throws him",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "east": "market-4",
+  "seed": 25,
+  "grade": "bazaar",
+  "extent": [0, 0, 160, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [{"brush": "clear", "rect": [0, 0, 160, 45]}],
+  "live": [{"kind": "market", "at": 1}],
+  "words": [],
+  "actors": [{"who": "harold", "at": [4, 25], "face": "east"}],
+  "exits": [],
+  "walk": {"area": [[0, 22, 3, 28], [3, 13, 160, 27]]}
+}

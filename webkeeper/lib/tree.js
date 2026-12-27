@@ -252,7 +252,7 @@
   function paint(cv, tree, c, foot, o = {}) { const g = paintG(cv, tree, c, foot, o); while (!g.next().done); return tree; }
   // the same, yielding every few strokes (step 3 r2: the world paints the area ahead in slices of a few ms)
   function* paintG(cv, tree, c, foot, o = {}) {
-    let n = 0;
+    let n = 0; if (cv.trees) cv.trees.push({ tree, c, foot });
     const girth = o.girth ?? 1.7, leaf = o.leaf ?? 1, H = tree.height || 1;
     const X = (x) => c + x * 2, Y = (y) => foot + y, swayX = (c + 0.5) * cv.cw;
     const sway = (y) => Math.pow(Math.max(0, Math.min(1, -y / H)), 1.6);

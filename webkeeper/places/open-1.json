@@ -1,0 +1,1151 @@
+{
+ "place": "open-1",
+ "name": "keeper, apparently",
+ "idea": "a very good C for the couch, a marshmallow nearly perfect, a fire that is gone, and a badge with two letters in each other's place",
+ "seed": 31,
+ "grade": "night",
+ "quiet": true,
+ "afresh": true,
+ "hint": "{A}: quack",
+ "extent": [
+  -6,
+  6,
+  150,
+  46
+ ],
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     70,
+     28
+    ],
+    "rad": 260,
+    "k": 0.35
+   },
+   {
+    "at": [
+     112,
+     20
+    ],
+    "rad": 240,
+    "k": 0.45
+   },
+   {
+    "at": [
+     84,
+     27
+    ],
+    "rad": 200,
+    "k": 0.95
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.2,
+  "banks": 0.5,
+  "streaks": 0.2
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -6,
+    8,
+    150,
+    46
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    30,
+    19,
+    9,
+    2.6
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    62,
+    40,
+    12,
+    2.6
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    20,
+    38,
+    8,
+    1.6
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    88,
+    37,
+    8,
+    2
+   ]
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    70,
+    24,
+    9,
+    2.6
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "moss",
+   "disc": [
+    112,
+    22,
+    12,
+    2
+   ],
+   "amt": 0.5
+  },
+  {
+   "brush": "short",
+   "line": [
+    [
+     8,
+     32
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     44,
+     32
+    ],
+    [
+     70,
+     33
+    ],
+    [
+     88,
+     30
+    ],
+    [
+     102,
+     26
+    ],
+    [
+     112,
+     24
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.7,
+   "edge": 1.4
+  },
+  {
+   "brush": "soil",
+   "line": [
+    [
+     8,
+     32
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     44,
+     32
+    ],
+    [
+     70,
+     33
+    ],
+    [
+     88,
+     30
+    ],
+    [
+     102,
+     26
+    ],
+    [
+     112,
+     24
+    ]
+   ],
+   "width": 2.4,
+   "edge": 1
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     8,
+     32
+    ],
+    [
+     24,
+     33
+    ],
+    [
+     44,
+     32
+    ],
+    [
+     70,
+     33
+    ],
+    [
+     88,
+     30
+    ],
+    [
+     102,
+     26
+    ],
+    [
+     112,
+     24
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "trample",
+   "disc": [
+    70,
+    30,
+    12,
+    3.4
+   ],
+   "amt": 0.9
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    92,
+    36
+   ],
+   "r": [
+    4.5,
+    1.7
+   ],
+   "seed": 14,
+   "moss": 0.35
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -6,
+     17.5
+    ],
+    [
+     40,
+     16.6
+    ],
+    [
+     84,
+     17
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 81
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 739,
+   "at": [
+    24,
+    17
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 726,
+   "at": [
+    62,
+    16.5
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 701,
+   "at": [
+    84,
+    17
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 740,
+   "at": [
+    142,
+    18
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -3,
+     16
+    ],
+    [
+     -3,
+     42
+    ]
+   ],
+   "r": [
+    4,
+    1.6
+   ],
+   "seed": 82
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     143,
+     16
+    ],
+    [
+     143,
+     42
+    ]
+   ],
+   "r": [
+    4,
+    1.6
+   ],
+   "seed": 83
+  }
+ ],
+ "front": [
+  {
+   "brush": "tall",
+   "rect": [
+    -6,
+    41.5,
+    150,
+    45
+   ],
+   "edge": 1.5,
+   "amt": 0.6
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    8,
+    43
+   ],
+   "r": [
+    9,
+    2.8
+   ],
+   "seed": 11
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    128,
+    43
+   ],
+   "r": [
+    9,
+    2.8
+   ],
+   "seed": 12
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -6,
+     45
+    ],
+    [
+     150,
+     44.8
+    ]
+   ],
+   "r": [
+    4.4,
+    1.8
+   ],
+   "seed": 80
+  }
+ ],
+ "things": [
+  {
+   "id": "copies",
+   "thing": "sign",
+   "foot": [
+    18,
+    25
+   ],
+   "board": [
+    13,
+    20,
+    22,
+    22
+   ],
+   "text": "my shed"
+  },
+  {
+   "id": "to-counter",
+   "thing": "sign",
+   "foot": [
+    83,
+    22
+   ],
+   "board": [
+    77,
+    17,
+    88,
+    19
+   ],
+   "text": "lost it?"
+  }
+ ],
+ "words": [
+  {
+   "id": "c",
+   "text": "C",
+   "px": [
+    186,
+    570
+   ],
+   "size": 44,
+   "pitch": 27,
+   "thick": 6,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ]
+  },
+  {
+   "id": "ouch",
+   "text": "OUCH",
+   "px": [
+    295,
+    446
+   ],
+   "stays": true,
+   "size": 44,
+   "pitch": 27,
+   "thick": 6,
+   "ink": [
+    "redDim",
+    [
+     "red",
+     "beige",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "hearth",
+   "text": "HEARTH",
+   "px": [
+    560,
+    478
+   ],
+   "stays": true,
+   "size": 50,
+   "pitch": 30,
+   "thick": 6,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ]
+  },
+  {
+   "id": "badge",
+   "text": "PEEKER",
+   "px": [
+    900,
+    400
+   ],
+   "stays": true,
+   "size": 44,
+   "pitch": 29,
+   "thick": 5,
+   "ink": [
+    [
+     "ink",
+     "brownDim",
+     0.8
+    ],
+    [
+     "brown",
+     "beige",
+     0.45
+    ]
+   ],
+   "inks": {
+    "keeper": [
+     "phosphorDim",
+     "phosphor"
+    ]
+   }
+  }
+ ],
+ "reads": [
+  {
+   "reads": "COUCH",
+   "flag": "couch",
+   "keep": true
+  },
+  {
+   "reads": "EARTH",
+   "flag": "earth",
+   "keep": true
+  },
+  {
+   "reads": "KEEPER",
+   "flag": "keeper",
+   "of": "badge",
+   "keep": true
+  }
+ ],
+ "live": [
+  {
+   "kind": "slide",
+   "id": "words",
+   "in": [
+    8,
+    18,
+    136,
+    40
+   ]
+  },
+  {
+   "kind": "open1couch",
+   "px": [
+    281,
+    446
+   ],
+   "sid": [
+    54,
+    28
+   ]
+  },
+  {
+   "kind": "open1hearth",
+   "px": [
+    560,
+    478
+   ]
+  },
+  {
+   "kind": "open1mallow",
+   "px": [
+    560,
+    478
+   ]
+  },
+  {
+   "kind": "open1hatch",
+   "px": [
+    900,
+    352
+   ]
+  },
+  {
+   "kind": "open1badge",
+   "px": [
+    900,
+    400
+   ]
+  },
+  {
+   "kind": "look",
+   "in": [
+    8,
+    20,
+    50,
+    40
+   ],
+   "at": [
+    33,
+    31.2
+   ],
+   "unless": "couch"
+  },
+  {
+   "kind": "look",
+   "in": [
+    8,
+    20,
+    50,
+    40
+   ],
+   "at": [
+    33,
+    28
+   ],
+   "needs": "couch",
+   "for": 4.5
+  },
+  {
+   "kind": "look",
+   "in": [
+    50,
+    20,
+    86,
+    40
+   ],
+   "at": [
+    69.5,
+    27.5
+   ],
+   "needs": "couch"
+  },
+  {
+   "kind": "look",
+   "in": [
+    97,
+    18,
+    130,
+    34
+   ],
+   "at": [
+    112,
+    20.5
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    14,
+    31.5
+   ],
+   "face": "east"
+  },
+  {
+   "who": "friend:sid",
+   "id": "sid",
+   "at": [
+    54,
+    28
+   ],
+   "face": "west"
+  },
+  {
+   "who": "mishka",
+   "id": "mishka",
+   "at": [
+    83,
+    30.5
+   ],
+   "face": "west"
+  },
+  {
+   "who": "malifex",
+   "id": "malifex",
+   "at": [
+    90,
+    33.5
+   ],
+   "face": "west"
+  },
+  {
+   "who": "friend:grace",
+   "id": "grace",
+   "at": [
+    96,
+    20.6
+   ],
+   "face": "east"
+  }
+ ],
+ "events": [],
+ "exits": [
+  {
+   "cells": [
+    8,
+    27,
+    10,
+    36
+   ],
+   "to": "0.2",
+   "way": "back",
+   "arrive": [
+    14,
+    31.5
+   ]
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    8,
+    18,
+    136,
+    40
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "scenes": [
+  {
+   "id": "start",
+   "on": {
+    "enter": [
+     -6,
+     6,
+     150,
+     46
+    ]
+   },
+   "free": true,
+   "steps": [
+    {
+     "do": {
+      "do": "appear",
+      "who": "grace",
+      "route": [
+       [
+        96,
+        20.6
+       ],
+       [
+        129,
+        20.6
+       ],
+       [
+        129,
+        19
+       ],
+       [
+        96,
+        19
+       ],
+       [
+        96,
+        20.6
+       ]
+      ],
+      "speed": 15,
+      "loop": true
+     }
+    },
+    {
+     "wait": 0.5
+    },
+    {
+     "bubble": "harold",
+     "text": "one marshmallow. then bed.",
+     "for": 2.6
+    },
+    {
+     "wait": 3
+    },
+    {
+     "bubble": "sid",
+     "text": "IT SAID OUCH AGAIN.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "bubble": "harold",
+     "text": "i've got a very good C.",
+     "for": 3.4
+    }
+   ]
+  },
+  {
+   "id": "sat",
+   "free": true,
+   "on": {
+    "flag": "couch"
+   },
+   "steps": [
+    {
+     "wait": 1.1
+    },
+    {
+     "bubble": "sid",
+     "text": "IT'S GONE QUIET.",
+     "for": 2.2
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "bubble": "harold",
+     "text": "now. marshmallow.",
+     "for": 2.4
+    }
+   ]
+  },
+  {
+   "id": "dark",
+   "free": true,
+   "on": {
+    "flag": "dark"
+   },
+   "steps": [
+    {
+     "wait": 1.1
+    },
+    {
+     "bubble": "sid",
+     "text": "WHO DID THAT",
+     "for": 1.8
+    },
+    {
+     "wait": 2.1
+    },
+    {
+     "bubble": "harold",
+     "text": "it was nearly perfect.",
+     "for": 2.4
+    },
+    {
+     "do": {
+      "do": "walk",
+      "who": "mishka",
+      "to": [
+       [
+        80.5,
+        27.4
+       ]
+      ],
+      "speed": 9
+     }
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "set": "planted"
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "bubble": "harold",
+     "text": "mishka. what are you doing.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "bubble": "mishka",
+     "text": "hm-hm. it says earth.",
+     "for": 3
+    },
+    {
+     "wait": 3.2
+    },
+    {
+     "bubble": "harold",
+     "text": "i want my fire back.",
+     "for": 2.6
+    }
+   ]
+  },
+  {
+   "id": "mice",
+   "free": true,
+   "needs": "planted",
+   "on": {
+    "enter": [
+     80,
+     20,
+     100,
+     40
+    ]
+   },
+   "steps": [
+    {
+     "bubble": "malifex",
+     "text": "...your shed is loud.",
+     "for": 2.2
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "bubble": "harold",
+     "text": "that's mice.",
+     "for": 1.6
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "bubble": "malifex",
+     "text": "...they rattle.",
+     "for": 1.8
+    },
+    {
+     "wait": 2
+    },
+    {
+     "bubble": "harold",
+     "text": "they're big.",
+     "for": 1.6
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "needs": "earth",
+   "on": {
+    "enter": [
+     97,
+     22,
+     128,
+     30
+    ]
+   },
+   "steps": [
+    {
+     "say": "grace",
+     "text": "lost?",
+     "name": "grace"
+    },
+    {
+     "say": "harold",
+     "text": "an H. iron. about like this."
+    },
+    {
+     "set": "met"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "free": true,
+   "on": {
+    "flag": "met"
+   },
+   "steps": [
+    {
+     "wait": 0.8
+    },
+    {
+     "bubble": "harold",
+     "text": "is your name race?",
+     "for": 2
+    },
+    {
+     "wait": 2.3
+    },
+    {
+     "bubble": "grace",
+     "text": "it's what's left of it.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.7
+    },
+    {
+     "bubble": "grace",
+     "text": "i own a rowing boat.",
+     "for": 2.2
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "bubble": "harold",
+     "text": "in a rowing boat, you sit.",
+     "for": 2.2
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "bubble": "harold",
+     "text": "oh, shit.",
+     "for": 1.6
+    },
+    {
+     "wait": 1.6
+    },
+    {
+     "bubble": "grace",
+     "text": "visitors need a badge.",
+     "for": 2.2
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "set": "badge"
+    },
+    {
+     "wait": 1.8
+    },
+    {
+     "bubble": "harold",
+     "text": "that bothers me.",
+     "for": 2.2
+    }
+   ]
+  },
+  {
+   "id": "kept",
+   "on": {
+    "flag": "keeper"
+   },
+   "steps": [
+    {
+     "wait": 1.2
+    },
+    {
+     "do": {
+      "do": "appear",
+      "who": "grace",
+      "route": [
+       [
+        106,
+        20.6
+       ],
+       [
+        118,
+        20.6
+       ]
+      ],
+      "speed": 13,
+      "loop": true
+     }
+    },
+    {
+     "say": "grace",
+     "text": "put the letters back.",
+     "name": "grace"
+    }
+   ]
+  },
+  {
+   "id": "case",
+   "on": {
+    "flag": "tried"
+   },
+   "steps": [
+    {
+     "wait": 1.3
+    },
+    {
+     "say": "grace",
+     "text": "no. it's a keeper. it keeps. so it's your case now.",
+     "name": "grace"
+    },
+    {
+     "say": "grace",
+     "text": "one thief. 388 letters. the newest is a C, off the clock shop. it says LOCK now.",
+     "name": "grace"
+    },
+    {
+     "set": "signed"
+    }
+   ]
+  },
+  {
+   "id": "taste",
+   "free": true,
+   "on": {
+    "flag": "signed"
+   },
+   "steps": [
+    {
+     "wait": 0.6
+    },
+    {
+     "bubble": "harold",
+     "text": "what kind of C?",
+     "for": 2
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "bubble": "grace",
+     "text": "he never takes an ugly one.",
+     "for": 2.8
+    },
+    {
+     "wait": 3.2
+    },
+    {
+     "bubble": "harold",
+     "text": "...",
+     "for": 1.8
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "title": [
+      "keeper, apparently",
+      "a duck helps to look for a thief"
+     ]
+    },
+    {
+     "set": "end"
+    },
+    {
+     "wait": 0.5
+    },
+    {
+     "set": "home"
+    }
+   ]
+  }
+ ],
+ "think": [
+  "one marshmallow",
+  "copies",
+  "mice"
+ ]
+}

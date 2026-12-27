@@ -851,5 +851,82 @@
   -10,
   160,
   57
+ ],
+ "stations": [
+  {
+   "id": "ditch",
+   "name": "the ditch",
+   "area": [
+    20,
+    17,
+    56,
+    43
+   ],
+   "puzzle": true,
+   "done": {
+    "flags": [
+     "bridge"
+    ]
+   }
+  },
+  {
+   "id": "keep-out",
+   "name": "keep out",
+   "area": [
+    60,
+    17,
+    84,
+    43
+   ],
+   "puzzle": true
+  },
+  {
+   "id": "stop-post",
+   "name": "stop / post",
+   "area": [
+    84,
+    17,
+    100,
+    43
+   ],
+   "puzzle": true,
+   "done": {
+    "flags": [
+     "post"
+    ]
+   }
+  },
+  {
+   "id": "hollow",
+   "name": "the dark hollow",
+   "area": [
+    92,
+    17,
+    128,
+    43
+   ],
+   "puzzle": true,
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   }
+  },
+  {
+   "id": "rain",
+   "name": "rain",
+   "area": [
+    128,
+    17,
+    160,
+    43
+   ],
+   "puzzle": true,
+   "done": {
+    "flags": [
+     "rain"
+    ]
+   }
+  }
  ]
 }

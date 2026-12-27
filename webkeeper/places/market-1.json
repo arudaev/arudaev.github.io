@@ -1,0 +1,19 @@
+{
+  "place": "market.1",
+  "name": "the lane",
+  "idea": "one letter falls off WHERE, and twenty-two pointers run to the same spot",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "east": "market-2",
+  "seed": 23,
+  "grade": "bazaar",
+  "extent": [0, 0, 160, 45],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [{"brush": "clear", "rect": [0, 0, 160, 45]}],
+  "live": [{"kind": "market", "at": -1}],
+  "words": [],
+  "actors": [{"who": "harold", "at": [16, 23], "face": "east"}],
+  "exits": [{"edge": "west", "rows": [13, 27], "to": "0.3", "arrive": [18, 23]}],
+  "walk": {"area": [[1, 13, 160, 27]]}
+}

@@ -1,0 +1,1162 @@
+{
+ "place": "lab-8",
+ "name": "the lab: height",
+ "chapter": 0,
+ "idea": "storeys, seen from Harold's eye: every cell has a stack and Harold stands on top of it \u2013 he climbs one and never two, drops any height; a push moves what's level with his feet, and what won't move he climbs; a letter pushed off an edge falls till it lands; a built word is one rigid piece; up costs letters; a lift on the clock; one foot over the edge; a crane (design/couch-games/scenes/chapter-5.md, H1\u2013H7; 04-PUZZLES.md#the-lab)",
+ "learn": "up costs letters, down is free",
+ "version": 1,
+ "seed": 977,
+ "grade": "site",
+ "cells": true,
+ "step": true,
+ "deadEnds": true,
+ "height": {
+  "oneFoot": true,
+  "climb": true,
+  "rideUp": true
+ },
+ "clock": {
+  "beat": 80
+ },
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "light": {
+  "ambient": 0.32,
+  "pools": [
+   {
+    "at": [
+     8,
+     32
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     30,
+     32
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     50,
+     30
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     70,
+     29
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     88,
+     34
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     112,
+     34
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     140,
+     32
+    ],
+    "rad": 220,
+    "k": 0.6
+   },
+   {
+    "at": [
+     130,
+     8
+    ],
+    "rad": 220,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.18,
+  "banks": 0.3,
+  "streaks": 0.15,
+  "hollows": []
+ },
+ "deep": {
+  "stars": 0.4,
+  "words": [
+   "under construction",
+   "coming soon"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "soil",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.7,
+   "edge": 3,
+   "rough": 2
+  },
+  {
+   "brush": "scree",
+   "rect": [
+    -4,
+    22,
+    164,
+    41
+   ],
+   "amt": 0.35,
+   "edge": 2,
+   "rough": 2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     42.6
+    ],
+    [
+     164,
+     42.6
+    ]
+   ],
+   "width": 3,
+   "amt": 0.7
+  },
+  {
+   "brush": "dug",
+   "rect": [
+    70,
+    25,
+    74,
+    32
+   ],
+   "amt": 0.7,
+   "edge": 0.5
+  },
+  {
+   "brush": "dug",
+   "rect": [
+    141,
+    31,
+    145,
+    34
+   ],
+   "amt": 0.8,
+   "edge": 0.5
+  },
+  {
+   "brush": "brick",
+   "rect": [
+    66,
+    32,
+    74,
+    41
+   ],
+   "amt": 0.6,
+   "edge": 0.4
+  },
+  {
+   "brush": "brick",
+   "rect": [
+    84,
+    36,
+    95,
+    41
+   ],
+   "amt": 0.6,
+   "edge": 0.4
+  },
+  {
+   "brush": "brick",
+   "rect": [
+    130,
+    34,
+    150,
+    41
+   ],
+   "amt": 0.6,
+   "edge": 0.4
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     -2
+    ],
+    [
+     164,
+     -2.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 803
+  }
+ ],
+ "front": [],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "climb one, drop any",
+   "at": [
+    1,
+    14
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "crate",
+   "text": "B",
+   "cells": [
+    [
+     26,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "up",
+   "text": "UP",
+   "cells": [
+    [
+     29,
+     30
+    ],
+    [
+     30,
+     30
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "text": "push at your own level",
+   "at": [
+    22,
+    16
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "ok",
+   "text": "OK",
+   "cells": [
+    [
+     49,
+     27
+    ],
+    [
+     48,
+     29
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "text": "it falls till it lands",
+   "at": [
+    43,
+    14
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "step4",
+   "text": "STEP",
+   "cells": [
+    [
+     66,
+     28
+    ],
+    [
+     67,
+     28
+    ],
+    [
+     68,
+     28
+    ],
+    [
+     69,
+     28
+    ]
+   ],
+   "built": true
+  },
+  {
+   "id": "s4",
+   "text": "all of a piece",
+   "at": [
+    62,
+    16
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "pest",
+   "text": "PEST",
+   "cells": [
+    [
+     89,
+     34
+    ],
+    [
+     90,
+     34
+    ],
+    [
+     91,
+     34
+    ],
+    [
+     92,
+     34
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "text": "up costs letters",
+   "at": [
+    83,
+    14
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "o",
+   "text": "O",
+   "cells": [
+    [
+     110,
+     39
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "text": "the lift",
+   "at": [
+    106,
+    16
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "pets",
+   "text": "PETS",
+   "cells": [
+    [
+     136,
+     32
+    ],
+    [
+     137,
+     32
+    ],
+    [
+     138,
+     32
+    ],
+    [
+     139,
+     32
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "text": "one foot over the edge",
+   "at": [
+    129,
+    14
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "step8",
+   "text": "STEP",
+   "cells": [
+    [
+     115,
+     8
+    ],
+    [
+     116,
+     8
+    ],
+    [
+     117,
+     8
+    ],
+    [
+     118,
+     8
+    ]
+   ],
+   "built": true
+  },
+  {
+   "id": "s8",
+   "text": "the crane",
+   "at": [
+    122,
+    2
+   ],
+   "dir": "row",
+   "voice": true
+  }
+ ],
+ "heights": [
+  [
+   10,
+   30,
+   11,
+   34,
+   1
+  ],
+  [
+   11,
+   30,
+   12,
+   34,
+   2
+  ],
+  [
+   12,
+   30,
+   13,
+   34,
+   3
+  ],
+  [
+   10,
+   36,
+   11,
+   39,
+   1
+  ],
+  [
+   11,
+   36,
+   12,
+   39,
+   3
+  ],
+  [
+   13,
+   24,
+   16,
+   41,
+   4
+  ],
+  [
+   35,
+   24,
+   41,
+   41,
+   2
+  ],
+  [
+   25,
+   34,
+   27,
+   36,
+   1
+  ],
+  [
+   44,
+   24,
+   46,
+   31,
+   1
+  ],
+  [
+   46,
+   24,
+   51,
+   31,
+   2
+  ],
+  [
+   53,
+   24,
+   60,
+   41,
+   3
+  ],
+  [
+   61,
+   24,
+   81,
+   25,
+   7
+  ],
+  [
+   61,
+   25,
+   62,
+   34,
+   7
+  ],
+  [
+   62,
+   25,
+   70,
+   32,
+   3
+  ],
+  [
+   62,
+   32,
+   66,
+   33,
+   2
+  ],
+  [
+   62,
+   33,
+   66,
+   34,
+   1
+  ],
+  [
+   74,
+   25,
+   81,
+   41,
+   5
+  ],
+  [
+   82,
+   32,
+   95,
+   33,
+   6
+  ],
+  [
+   95,
+   32,
+   104,
+   41,
+   4
+  ],
+  [
+   105,
+   29,
+   114,
+   30,
+   6
+  ],
+  [
+   114,
+   24,
+   127,
+   41,
+   4
+  ],
+  [
+   114,
+   39,
+   118,
+   41,
+   0
+  ],
+  [
+   122,
+   24,
+   127,
+   41,
+   6
+  ],
+  [
+   128,
+   30,
+   150,
+   31,
+   6
+  ],
+  [
+   128,
+   31,
+   134,
+   33,
+   6
+  ],
+  [
+   130,
+   33,
+   131,
+   34,
+   1
+  ],
+  [
+   131,
+   33,
+   132,
+   34,
+   2
+  ],
+  [
+   132,
+   33,
+   133,
+   34,
+   3
+  ],
+  [
+   133,
+   33,
+   134,
+   34,
+   4
+  ],
+  [
+   134,
+   31,
+   141,
+   34,
+   4
+  ],
+  [
+   145,
+   31,
+   150,
+   34,
+   5
+  ],
+  [
+   114,
+   6,
+   120,
+   10,
+   3
+  ],
+  [
+   144,
+   6,
+   150,
+   10,
+   5
+  ]
+ ],
+ "lifts": [
+  {
+   "id": "lift",
+   "cells": [
+    114,
+    39,
+    118,
+    41
+   ],
+   "lo": 0,
+   "hi": 4,
+   "wait": 8
+  }
+ ],
+ "cranes": [
+  {
+   "id": "crane",
+   "cab": [
+    126,
+    5,
+    130,
+    7
+   ],
+   "stops": [
+    [
+     115,
+     8
+    ],
+    [
+     140,
+     8
+    ]
+   ],
+   "hook": 6
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    126,
+    5,
+    129,
+    6
+   ],
+   "text": "{A}: work the crane"
+  }
+ ],
+ "sets": [
+  [
+   141,
+   31,
+   145,
+   34
+  ]
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    3,
+    32
+   ],
+   "face": "east"
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    24,
+    43
+   ],
+   "to": "lab-7",
+   "way": "back"
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    42,
+    160,
+    44
+   ],
+   [
+    0,
+    24,
+    20,
+    41
+   ],
+   [
+    16,
+    41,
+    20,
+    42
+   ],
+   [
+    21,
+    24,
+    41,
+    41
+   ],
+   [
+    21,
+    41,
+    25,
+    42
+   ],
+   [
+    39,
+    41,
+    41,
+    42
+   ],
+   [
+    42,
+    24,
+    60,
+    41
+   ],
+   [
+    42,
+    41,
+    46,
+    42
+   ],
+   [
+    58,
+    41,
+    60,
+    42
+   ],
+   [
+    62,
+    25,
+    81,
+    32
+   ],
+   [
+    62,
+    32,
+    66,
+    34
+   ],
+   [
+    61,
+    34,
+    66,
+    41
+   ],
+   [
+    74,
+    32,
+    81,
+    41
+   ],
+   [
+    61,
+    41,
+    65,
+    42
+   ],
+   [
+    79,
+    41,
+    81,
+    42
+   ],
+   [
+    82,
+    33,
+    84,
+    41
+   ],
+   [
+    84,
+    33,
+    95,
+    36
+   ],
+   [
+    95,
+    32,
+    104,
+    41
+   ],
+   [
+    82,
+    41,
+    84,
+    42
+   ],
+   [
+    101,
+    41,
+    103,
+    42
+   ],
+   [
+    105,
+    30,
+    114,
+    41
+   ],
+   [
+    114,
+    24,
+    127,
+    41
+   ],
+   [
+    105,
+    41,
+    107,
+    42
+   ],
+   [
+    125,
+    41,
+    127,
+    42
+   ],
+   [
+    128,
+    33,
+    130,
+    42
+   ],
+   [
+    130,
+    33,
+    134,
+    34
+   ],
+   [
+    134,
+    31,
+    150,
+    34
+   ],
+   [
+    150,
+    24,
+    160,
+    42
+   ],
+   [
+    156,
+    12,
+    158,
+    24
+   ],
+   [
+    112,
+    4,
+    160,
+    12
+   ]
+  ]
+ },
+ "air": {
+  "fireflies": 0
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "climb",
+   "name": "climb one, drop any",
+   "learn": "up one at a time, never two; down is free, any height",
+   "area": [
+    0,
+    24,
+    20,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    3,
+    32
+   ],
+   "done": {
+    "reach": [
+     16,
+     24,
+     20,
+     41
+    ]
+   },
+   "solve": "R13"
+  },
+  {
+   "id": "level",
+   "name": "push at your own level",
+   "learn": "you push what's level with your feet; what won't move, you climb (H4, proposed)",
+   "area": [
+    21,
+    24,
+    41,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    22,
+    38
+   ],
+   "done": {
+    "reach": [
+     35,
+     24,
+     41,
+     41
+    ]
+   },
+   "solve": "R6U8R7"
+  },
+  {
+   "id": "fall",
+   "name": "it falls till it lands",
+   "learn": "pushed off an edge, a letter falls onto whatever is under it",
+   "area": [
+    42,
+    24,
+    60,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    43,
+    38
+   ],
+   "done": {
+    "reach": [
+     53,
+     24,
+     60,
+     41
+    ]
+   },
+   "solve": "RU8R3U2LUR7"
+  },
+  {
+   "id": "rigid",
+   "name": "all of a piece",
+   "learn": "a built word stands while any of it rests on something, and falls whole",
+   "area": [
+    61,
+    24,
+    81,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    62,
+    38
+   ],
+   "done": {
+    "reach": [
+     74,
+     25,
+     81,
+     41
+    ]
+   },
+   "solve": "R2U10R10"
+  },
+  {
+   "id": "pile",
+   "name": "up costs letters",
+   "learn": "a pile is one short; four letters can be a flight of stairs",
+   "area": [
+    82,
+    32,
+    104,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    84,
+    34
+   ],
+   "done": {
+    "reach": [
+     95,
+     32,
+     104,
+     41
+    ],
+    "flags": [
+     "step"
+    ]
+   },
+   "solve": "R3URDLDR2LU2RDLDR3L2U2RDURDLDR5"
+  },
+  {
+   "id": "lift",
+   "name": "the lift",
+   "learn": "the lift waits a long while at each end; what stands on it rides",
+   "area": [
+    105,
+    24,
+    127,
+    41
+   ],
+   "puzzle": true,
+   "start": [
+    106,
+    38
+   ],
+   "done": {
+    "reach": [
+     122,
+     24,
+     127,
+     41
+    ]
+   },
+   "solve": "R3DLDR7WR3UR2DR2"
+  },
+  {
+   "id": "foot",
+   "name": "one foot over the edge",
+   "learn": "one foot on the rim is enough to stand (proposed \u2013 oneFoot)",
+   "area": [
+    134,
+    31,
+    150,
+    34
+   ],
+   "puzzle": true,
+   "start": [
+    134,
+    33
+   ],
+   "done": {
+    "reach": [
+     145,
+     31,
+     150,
+     34
+    ],
+    "flags": [
+     "step"
+    ]
+   },
+   "solve": "R3UR3ULDLUDL4UR2DR2URU2LR2LD2LUL2URL3R4DRUR6"
+  },
+  {
+   "id": "crane",
+   "name": "the crane",
+   "learn": "the hook carries a built word whole to its other stop and sets it down where its shadow is",
+   "area": [
+    112,
+    4,
+    160,
+    24
+   ],
+   "puzzle": true,
+   "start": [
+    156,
+    20
+   ],
+   "done": {
+    "reach": [
+     144,
+     6,
+     150,
+     10
+    ]
+   },
+   "solve": "U9L28U5AR10D2R6"
+  }
+ ]
+}

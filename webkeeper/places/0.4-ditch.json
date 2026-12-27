@@ -1100,6 +1100,9 @@
   ],
   "note": "he dug the trench running south, dug deeper at its end, then climbed out and ran on east – his prints lead to 0.5"
  },
+ "live": [
+  { "kind": "way-ship", "px": [64, 620], "ice": [68, 27], "flag": "ship" }
+ ],
  "exits": [
   {
    "edge": "west",
@@ -1118,7 +1121,8 @@
    ],
    "to": "0.5",
    "way": "on"
-  }
+  },
+  { "cells": [2, 37, 14, 39], "needs": "ship", "to": "new.3", "file": "new-3", "arrive": [7, 34] }
  ],
  "walk": {
   "area": [

@@ -1,0 +1,24 @@
+{
+  "place": "new.3",
+  "name": "the frozen page",
+  "idea": "the quack cuts out the ice he stands on, and it floats off with him",
+  "view": [36, 25],
+  "quiet": true,
+  "unsaved": true,
+  "seed": 23,
+  "extent": [0, 0, 160, 154],
+  "light": {"ambient": 0.2, "pools": []},
+  "ground": [
+    {"brush": "clear", "rect": [0, 0, 160, 154]}
+  ],
+  "live": [
+    {"kind": "ice"}
+  ],
+  "words": [],
+  "actors": [{"who": "harold", "at": [54, 22], "face": "east"}],
+  "exits": [
+    {"edge": "west", "rows": [18, 24], "to": "0.4", "arrive": [54, 22]},
+    {"edge": "east", "rows": [126, 134], "to": "0.4"}
+  ],
+  "walk": {"area": []}
+}

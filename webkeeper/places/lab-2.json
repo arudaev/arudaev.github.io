@@ -498,5 +498,23 @@
   -10,
   160,
   57
+ ],
+ "stations": [
+  {
+   "id": "thief",
+   "name": "the thief",
+   "area": [
+    0,
+    17,
+    160,
+    43
+   ],
+   "puzzle": true,
+   "done": {
+    "flags": [
+     "asleep"
+    ]
+   }
+  }
  ]
 }

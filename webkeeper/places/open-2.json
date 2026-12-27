@@ -1,0 +1,57 @@
+{
+  "place": "open-2",
+  "name": "back soon",
+  "quiet": true,
+  "afresh": true,
+  "clear": [[71, 28.2, 91, 30]],
+  "idea": "whoever passes the sign holds something. OLD without its H; the lamp's ON, turned, is NO",
+  "seed": 52,
+  "grade": "night",
+  "extent": [-10, -4, 176, 52],
+  "light": {"ambient": 0.3, "pools": [{"at": [78, 28], "rad": 330, "k": 0.9}, {"at": [31, 12], "rad": 200, "k": 0.5}]},
+  "fog": {"far": 0.2, "banks": 0.5, "streaks": 0.2},
+  "deep": {"stars": 0.6},
+  "ground": [
+    {"brush": "grass", "rect": [-10, -4, 176, 52], "amt": 0.95, "edge": 3, "rough": 2.2},
+    {"brush": "tall", "disc": [44, 37, 13, 3], "amt": 0.7, "edge": 2.5},
+    {"brush": "tall", "disc": [124, 33, 12, 3], "amt": 0.75, "edge": 2.5},
+    {"brush": "plank", "block": [84, 20, 102, 26]},
+    {"brush": "brick", "block": [82, 17, 104, 20]},
+    {"brush": "brick", "block": [80, 20, 84, 24]},
+    {"brush": "brick", "block": [102, 20, 105, 23]}
+  ],
+  "mid": [
+    {"stamp": "tree", "kind": "young", "seed": 739, "at": [118, 22], "h": 13},
+    {"stamp": "tree", "kind": "wide", "seed": 726, "at": [58, 9], "h": 14},
+    {"stamp": "tree", "kind": "oak", "seed": 701, "at": [138, 13], "h": 14},
+    {"stamp": "tree", "kind": "young", "seed": 744, "at": [6, 14], "h": 13}
+  ],
+  "front": [
+    {"stamp": "tree", "kind": "old", "seed": 752, "at": [22, 47], "h": 15},
+    {"stamp": "tree", "kind": "wide", "seed": 733, "at": [132, 49], "h": 15}
+  ],
+  "words": [
+    {"id": "on", "text": "ON", "on": "lamp", "size": 46, "pitch": 30, "thick": 5, "ink": ["redDim", ["beige", "red", 0.25]], "inks": {"free": [["ink", "beigeDim", 0.3], "beigeDim"]}},
+    {"id": "hold", "text": "HOLD", "on": "sign", "size": 46, "pitch": 30}
+  ],
+  "reads": [
+    {"reads": "ONHOLD", "flag": "hold"},
+    {"reads": "NOHOLD", "flag": "free", "keep": true},
+    {"reads": "OLD", "flag": "old"},
+    {"reads": "ON", "flag": "lit"}
+  ],
+  "live": [
+    {"kind": "plate", "id": "lamp", "px": [545, 498], "r": 31, "secs": 0.7, "edge": 2, "unless": "free"},
+    {"kind": "openDoorstep", "id": "sign", "word": "hold", "px": [598, 498], "bed": [566, 560], "lamp": [545, 498], "ida": [696, 424], "wall": [667, 378], "far": [-90, 150], "tree": [944, 360], "hut": [1010, 456], "walls": [[82, 17, 104, 20], [80, 20, 84, 24], [102, 20, 105, 23]], "crumbs": [[232, 196], [330, 300], [470, 440], [640, 560], [820, 520], [1040, 470]], "look": {"near": [80, 27], "last": [79, 24]}, "end": 2.6}
+  ],
+  "scenes": [
+    {"id": "in", "free": true, "on": "arrive", "steps": [{"wait": 0.7}, {"bubble": "harold", "text": "mishka?", "for": 1.5}, {"wait": 2.2}, {"bubble": "harold", "text": "the pizza needs ten minutes.", "for": 2.4}]},
+    {"id": "ask", "label": "ask her", "on": {"press": [87, 26, 92, 28]}, "needs": "tried", "unless": "free", "steps": [{"say": "harold", "text": "how long have you been holding that?"}, {"say": "ida", "text": "it was only meant to be a second. what day is it?"}, {"say": "harold", "text": "friday."}, {"say": "ida", "text": "which one."}, {"set": "asked"}]},
+    {"id": "who", "label": "ask her", "on": {"press": [87, 26, 92, 28]}, "needs": "asked", "unless": "free", "steps": [{"say": "harold", "text": "who are you holding it for?"}, {"say": "ida", "text": "he was a duck."}, {"say": "harold", "text": "there are a lot of ducks."}, {"say": "ida", "text": "are there."}]},
+    {"id": "end", "on": {"flag": "pulled"}, "steps": [{"title": ["somebody at the other end had pulled it.", "twice, the way you'd pull a bell."]}, {"set": "home"}]}
+  ],
+  "actors": [{"who": "harold", "at": [31, 11], "face": "east"}],
+  "exits": [{"cells": [24, 8, 38, 9], "to": "0.2", "arrive": [31, 11]}],
+  "air": {"fireflies": 10},
+  "walk": {"area": [[18, 8, 132, 41]]}
+}

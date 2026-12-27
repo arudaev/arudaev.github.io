@@ -3,6 +3,7 @@
 //   WK_SOUND.letter(ch)        a letter hops or settles: a soft wooden tock, pitched by its letter
 //   WK_SOUND.word(text)        a word becomes its thing: its letters as a little tune, then a chord
 //   WK_SOUND.quack()           Harold's quack (Voyager's: a nasal sawtooth that drops, pulsed twice)
+//   WK_SOUND.lights()          a lit tree's lights answering a quack: bells up to the star
 //   WK_SOUND.yip()             Bug, quacked head on: a puppy's yip, up and down
 //   WK_SOUND.meow(pitch)       a real cat's shy mew, one of two 8-bit samples (sounds/mew-1.wav, mew-2.wav): Mishka at the end of a hum (quacked at, or now and then on his own)
 //   WK_SOUND.poof()            Malifex turning back from the cat
@@ -16,7 +17,7 @@
 // Letters are notes on a pentatonic scale (A = C4, then D E G A, C5…, two octaves round), so any order of letters
 // sounds pleasant and a word is a tune of its own: spelling is hearing.
 (() => {
-  const S = { ctx: null, master: null, on: true, play: true, last: 0, n: 0 };
+  const S = { ctx: null, master: null, on: true, play: true, last: 0, n: 0, bpm: 150 };
   const PENTA = [0, 2, 4, 7, 9];
   const freqOf = (ch) => {
     const i = (String(ch).toUpperCase().charCodeAt(0) - 65 + 260) % 10;   // A..J, K..T, U..Z round two octaves
@@ -121,7 +122,7 @@
   // pulse 2 rolls, the triangle bounces and the drums keep time under – as long as the chords last
   function nes(MEL, HALF) {
     if (!fx()) return;
-    const n = (k) => 523.25 * Math.pow(2, k / 12), q = 0.2, L = 0.4;   // C5 + semitones; a quaver at 150 bpm; L: its level
+    const n = (k) => 523.25 * Math.pow(2, k / 12), q = 30 / S.bpm, L = 0.4;   // C5 + semitones; a quaver (0.2 s at the theme's own 150 bpm, or the room's beat); L: its level
     let at = 0;
     for (const [k, d] of MEL) { chip(0.25, n(k), q * d * 0.92, 0.07 * L, at, { vib: d >= 3, decay: d >= 3 ? 0.45 : 0.6 }); at += q * d; }
     // the chords, rolled a note every two frames
@@ -136,7 +137,14 @@
 
   const W = {
     get on() { return S.on; }, set on(v) { S.on = !!v; },
-    set play(v) { S.play = !!v; },
+    get play() { return S.play; }, set play(v) { S.play = !!v; },
+    // the game's own audio, for a place that brings sounds of its own (lib/live.js tone()); null until the first key or touch
+    get ctx() { return S.ctx; }, get master() { return S.master; },
+    // the tempo the theme is played at: its own 150 a minute, or the beat of a room that has one (lib/room.js's clock –
+    // lib/world.js sets it as Harold comes into an area)
+    get tempo() { return S.bpm; }, set tempo(v) { S.bpm = Math.max(40, Math.min(240, +v || 150)); },
+    // a tick of a room's clock that moved something: a soft hat, the first of four a little louder
+    beat(accent) { if (!fx()) return; knock(2400, accent ? 0.03 : 0.016); if (accent) knock(160, 0.05); },
     letter(ch) {
       if (!fx() || !/[a-z]/i.test(ch)) return;
       // many letters settling at once (a wall loosened) make a patter, not a roar: at most a dozen a second
@@ -160,6 +168,15 @@
       const p = 1 + (Math.random() - 0.5) * 0.12;
       voice('sawtooth', 620 * p, 300 * p, 0.09, 0.22, 0, { lp: 1800, q: 4 });
       voice('square', 540 * p, 240 * p, 0.12, 0.14, 0.07, { lp: 1500, q: 4 });
+    },
+    // a tree's lights answering a quack: small bells running up with them, and the star's chord at the top. Each quack takes
+    // the next chord of four (home, away, further, back), so quacking on makes a tune
+    lights() {
+      if (!fx()) return;
+      const bell = (f, at, v, d) => { voice('sine', f, f, d, v, at, { lp: 9000 }); voice('sine', f * 2.76, f * 2.76, d * 0.4, v * 0.22, at, { lp: 9000 }); };
+      const root = 523.25 * Math.pow(2, [0, 5, 7, 0][S.lights = ((S.lights ?? -1) + 1) % 4] / 12), n = (s) => root * Math.pow(2, s / 12);
+      [0, 4, 7, 12, 16, 19].forEach((s, i) => bell(n(s), 0.09 + i * 0.085, 0.045, 0.5));
+      [12, 16, 19, 24].forEach((s, i) => bell(n(s), 0.64 + i * 0.012, 0.035, 1.6));
     },
     yip() {
       if (!fx()) return;

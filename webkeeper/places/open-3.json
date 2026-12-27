@@ -1,0 +1,1280 @@
+{
+ "place": "open-3",
+ "name": "we are help",
+ "idea": "a tin that won't open, a sign that says too much, and feet that go by themselves",
+ "seed": 303,
+ "grade": "night",
+ "swap": false,
+ "afresh": true,
+ "extent": [
+  -20,
+  -4,
+  176,
+  54
+ ],
+ "light": {
+  "ambient": 0.34,
+  "pools": [
+   {
+    "at": [
+     29,
+     27
+    ],
+    "rad": 520,
+    "k": 0.95
+   },
+   {
+    "at": [
+     96,
+     31
+    ],
+    "rad": 300,
+    "k": 0.7
+   },
+   {
+    "at": [
+     128,
+     33
+    ],
+    "rad": 300,
+    "k": 0.45
+   }
+  ]
+ },
+ "lights": [
+  {
+   "needs": "hung",
+   "dim": [
+    0.72,
+    0.75,
+    0.88
+   ],
+   "secs": 1.6
+  },
+  {
+   "needs": "night",
+   "dim": [
+    0.36,
+    0.4,
+    0.56
+   ],
+   "secs": 0.8
+  },
+  {
+   "needs": "morning",
+   "dim": [
+    1.1,
+    1.12,
+    1.22
+   ],
+   "secs": 0.8
+  }
+ ],
+ "deep": {
+  "stars": 0.6
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -20,
+    -3,
+    176,
+    53
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    10,
+    19,
+    12,
+    2.6
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    47,
+    37,
+    10,
+    2.6
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    84,
+    22,
+    10,
+    2.4
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    140,
+    24,
+    14,
+    2.6
+   ],
+   "amt": 0.8,
+   "edge": 2.5
+  },
+  {
+   "brush": "tall",
+   "disc": [
+    112,
+    44,
+    14,
+    2.4
+   ],
+   "amt": 0.7,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    22,
+    37,
+    11,
+    2.6
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    128,
+    42,
+    12,
+    2.6
+   ],
+   "amt": 0.6,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    40,
+    20,
+    9,
+    2.2
+   ],
+   "amt": 0.5,
+   "edge": 2.5
+  },
+  {
+   "brush": "dry",
+   "disc": [
+    98,
+    26,
+    10,
+    2.2
+   ],
+   "amt": 0.5,
+   "edge": 2.5
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    16,
+    31,
+    9,
+    2.4
+   ]
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    41,
+    28,
+    8,
+    2
+   ]
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    118,
+    25,
+    9,
+    2
+   ]
+  },
+  {
+   "brush": "daisies",
+   "disc": [
+    142,
+    41,
+    9,
+    2.4
+   ]
+  },
+  {
+   "brush": "soil",
+   "disc": [
+    99,
+    33,
+    9,
+    2.2
+   ],
+   "amt": 0.6,
+   "edge": 1.8
+  },
+  {
+   "brush": "clear",
+   "disc": [
+    99,
+    33,
+    6,
+    1.4
+   ],
+   "amt": 0.8
+  },
+  {
+   "brush": "short",
+   "line": [
+    [
+     66,
+     40
+    ],
+    [
+     84,
+     38
+    ],
+    [
+     100,
+     37.4
+    ],
+    [
+     124,
+     37
+    ],
+    [
+     146,
+     36.4
+    ],
+    [
+     172,
+     36
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.7,
+   "edge": 1.4
+  },
+  {
+   "brush": "soil",
+   "line": [
+    [
+     66,
+     40
+    ],
+    [
+     84,
+     38
+    ],
+    [
+     100,
+     37.4
+    ],
+    [
+     124,
+     37
+    ],
+    [
+     146,
+     36.4
+    ],
+    [
+     172,
+     36
+    ]
+   ],
+   "width": 3,
+   "edge": 1
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     66,
+     40
+    ],
+    [
+     84,
+     38
+    ],
+    [
+     100,
+     37.4
+    ],
+    [
+     124,
+     37
+    ],
+    [
+     146,
+     36.4
+    ],
+    [
+     172,
+     36
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     66,
+     40
+    ],
+    [
+     84,
+     38
+    ],
+    [
+     100,
+     37.4
+    ],
+    [
+     124,
+     37
+    ],
+    [
+     146,
+     36.4
+    ],
+    [
+     172,
+     36
+    ]
+   ],
+   "width": 5.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "light",
+   "disc": [
+    29,
+    30,
+    18,
+    5
+   ],
+   "amt": 0.5,
+   "edge": 4
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 726,
+   "at": [
+    -8,
+    14
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 701,
+   "at": [
+    20,
+    8
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 739,
+   "at": [
+    44,
+    10
+   ],
+   "h": 13
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 754,
+   "at": [
+    64,
+    18
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 710,
+   "at": [
+    69,
+    30
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 728,
+   "at": [
+    88,
+    12
+   ],
+   "h": 14
+  },
+  {
+   "stamp": "tree",
+   "kind": "young",
+   "seed": 741,
+   "at": [
+    114,
+    10
+   ],
+   "h": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "wide",
+   "seed": 727,
+   "at": [
+    146,
+    14
+   ],
+   "h": 15
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    8,
+    25
+   ],
+   "r": [
+    6,
+    2.2
+   ],
+   "seed": 4
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    60,
+    40
+   ],
+   "r": [
+    7,
+    2.4
+   ],
+   "seed": 13
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -20,
+     3
+    ],
+    [
+     60,
+     2.4
+    ],
+    [
+     120,
+     3
+    ],
+    [
+     176,
+     2.6
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 81
+  }
+ ],
+ "front": [
+  {
+   "brush": "tall",
+   "rect": [
+    -20,
+    45.5,
+    176,
+    52
+   ],
+   "edge": 1.5,
+   "amt": 0.6
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    4,
+    48
+   ],
+   "r": [
+    11,
+    3.2
+   ],
+   "seed": 11
+  },
+  {
+   "stamp": "tree",
+   "kind": "oak",
+   "seed": 700,
+   "at": [
+    62,
+    50
+   ],
+   "h": 15
+  },
+  {
+   "stamp": "bush",
+   "at": [
+    104,
+    49
+   ],
+   "r": [
+    9,
+    2.8
+   ],
+   "seed": 12
+  },
+  {
+   "stamp": "tree",
+   "kind": "old",
+   "seed": 752,
+   "at": [
+    158,
+    50
+   ],
+   "h": 14
+  }
+ ],
+ "words": [
+  {
+   "id": "peaches",
+   "text": "PEACHES",
+   "size": 27,
+   "pitch": 15,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ]
+  },
+  {
+   "id": "helpless",
+   "text": "HELPLESS",
+   "size": 46,
+   "pitch": 27,
+   "ink": [
+    [
+     "ink",
+     "beigeDim",
+     0.6
+    ],
+    "beige"
+   ]
+  }
+ ],
+ "reads": [
+  {
+   "reads": "ACHES",
+   "of": "peaches",
+   "flag": "aches",
+   "keep": true
+  },
+  {
+   "reads": "HELP",
+   "of": "helpless",
+   "flag": "help",
+   "keep": true
+  }
+ ],
+ "live": [
+  {
+   "kind": "open-3",
+   "tin": [
+    29,
+    31
+   ],
+   "bush": [
+    8,
+    25
+   ],
+   "sign": [
+    126,
+    30
+   ],
+   "fire": [
+    99,
+    32.5
+   ],
+   "log": [
+    109,
+    36
+   ],
+   "camp": [
+    92,
+    36
+   ],
+   "heap": [
+    [
+     "sid",
+     105.5,
+     31.6
+    ],
+    [
+     "malifex",
+     87.5,
+     31.5
+    ],
+    [
+     "mishka",
+     82,
+     37.5
+    ],
+    [
+     "bug",
+     107,
+     39.4
+    ]
+   ],
+   "road": [
+    [
+     100,
+     38.6
+    ],
+    [
+     126,
+     38
+    ],
+    [
+     149,
+     37.6
+    ]
+   ],
+   "queue": [
+    113,
+    34.4,
+    3.3,
+    12
+   ],
+   "gate": [
+    154,
+    36
+   ],
+   "bed": [
+    136,
+    33.5
+   ]
+  }
+ ],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    14,
+    33
+   ],
+   "face": "east"
+  },
+  {
+   "who": "malifex",
+   "id": "malifex",
+   "at": [
+    4,
+    24
+   ],
+   "face": "east",
+   "hidden": true
+  },
+  {
+   "who": "friend:sid",
+   "id": "sid",
+   "at": [
+    105.5,
+    31.6
+   ],
+   "face": "west",
+   "pose": "sit"
+  },
+  {
+   "who": "mishka",
+   "id": "mishka",
+   "at": [
+    82,
+    37.5
+   ],
+   "face": "east"
+  },
+  {
+   "who": "bug",
+   "id": "bug",
+   "at": [
+    107,
+    39.4
+   ],
+   "face": "east"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "begin",
+   "free": true,
+   "on": "arrive",
+   "steps": [
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "id": "t1",
+   "free": true,
+   "on": {
+    "flag": "tin-first"
+   },
+   "steps": [
+    {
+     "hint": "nothing.",
+     "for": 2.4
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "free": true,
+   "on": {
+    "flag": "tin-behind"
+   },
+   "steps": [
+    {
+     "hint": "from the back. nothing.",
+     "for": 3.6
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "free": true,
+   "on": {
+    "flag": "tin-far"
+   },
+   "steps": [
+    {
+     "hint": "from very far away. nothing.",
+     "for": 3.6
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "free": true,
+   "on": {
+    "flag": "tin-close"
+   },
+   "steps": [
+    {
+     "hint": "from very close up, quietly. in case it's shy.",
+     "for": 3.6
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "free": true,
+   "on": {
+    "flag": "tin-round"
+   },
+   "steps": [
+    {
+     "hint": "then he lost his temper.",
+     "for": 3
+    },
+    {
+     "bubble": "harold",
+     "text": "open. OPEN. open.",
+     "for": 1.6
+    }
+   ]
+  },
+  {
+   "id": "aches",
+   "free": true,
+   "on": {
+    "flag": "aches"
+   },
+   "steps": [
+    {
+     "wait": 1.5
+    },
+    {
+     "bubble": "harold",
+     "text": "ow. my back.",
+     "for": 2.2
+    },
+    {
+     "wait": 3
+    },
+    {
+     "bubble": "harold",
+     "text": "back up. both of you.",
+     "for": 2.6
+    }
+   ]
+  },
+  {
+   "id": "plink",
+   "free": true,
+   "on": {
+    "flag": "plink"
+   },
+   "steps": [
+    {
+     "hint": "a quack doesn't open anything. it makes letters let go.",
+     "for": 5
+    }
+   ]
+  },
+  {
+   "id": "better",
+   "free": true,
+   "on": {
+    "flag": "better"
+   },
+   "steps": [
+    {
+     "wait": 0.6
+    },
+    {
+     "bubble": "harold",
+     "text": "better.",
+     "for": 1.6
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "do": {
+      "do": "show",
+      "who": "malifex"
+     }
+    },
+    {
+     "do": {
+      "do": "walk",
+      "who": "malifex",
+      "to": [
+       [
+        18,
+        27.5
+       ]
+      ],
+      "speed": 9
+     }
+    },
+    {
+     "wait": 1.9
+    },
+    {
+     "bubble": "malifex",
+     "text": "it has a pull tab.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.2
+    },
+    {
+     "bubble": "harold",
+     "text": "where.",
+     "for": 1.5
+    },
+    {
+     "wait": 1.4
+    },
+    {
+     "bubble": "malifex",
+     "text": "...other side.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "set": "dinner"
+    },
+    {
+     "title": [
+      "the tab came off. the tin stayed shut.",
+      "so that was dinner."
+     ]
+    },
+    {
+     "set": "camped"
+    }
+   ]
+  },
+  {
+   "id": "sign",
+   "on": {
+    "flag": "camped"
+   },
+   "steps": [
+    {
+     "wait": 0.6
+    },
+    {
+     "bubble": "bug",
+     "text": "yip!",
+     "for": 1.4
+    },
+    {
+     "wait": 1
+    },
+    {
+     "say": "harold",
+     "text": "a box of letters. good. so we hang up a sign, that we need help."
+    },
+    {
+     "set": "hang"
+    },
+    {
+     "do": {
+      "do": "walk",
+      "who": "malifex",
+      "to": [
+       [
+        100,
+        35
+       ],
+       [
+        128,
+        35.6
+       ],
+       [
+        139.5,
+        33
+       ]
+      ],
+      "speed": 13
+     }
+    },
+    {
+     "hint": "{A}: quack them up",
+     "for": 6
+    }
+   ]
+  },
+  {
+   "id": "half",
+   "free": true,
+   "on": {
+    "flag": "half"
+   },
+   "steps": [
+    {
+     "wait": 0.5
+    },
+    {
+     "bubble": "harold",
+     "text": "what are we, though. in one word.",
+     "for": 2.6
+    },
+    {
+     "wait": 2.4
+    },
+    {
+     "bubble": "malifex",
+     "text": "...helpless.",
+     "for": 2.6
+    }
+   ]
+  },
+  {
+   "id": "hung",
+   "free": true,
+   "on": {
+    "flag": "hung"
+   },
+   "steps": [
+    {
+     "wait": 1
+    },
+    {
+     "bubble": "harold",
+     "text": "nice.",
+     "for": 1.4
+    },
+    {
+     "wait": 1.5
+    },
+    {
+     "hint": "now get that fire going. or anything.",
+     "for": 5
+    }
+   ]
+  },
+  {
+   "id": "no1",
+   "free": true,
+   "on": {
+    "flag": "no-1"
+   },
+   "steps": [
+    {
+     "wait": 0.5
+    },
+    {
+     "bubble": "harold",
+     "text": "hey!",
+     "for": 1.2
+    },
+    {
+     "wait": 1.3
+    },
+    {
+     "bubble": "harold",
+     "text": "i wanted to take it down again.",
+     "for": 2.4
+    },
+    {
+     "wait": 2.3
+    },
+    {
+     "bubble": "malifex",
+     "text": "...that would have helped.",
+     "for": 2.6
+    }
+   ]
+  },
+  {
+   "id": "no2",
+   "free": true,
+   "on": {
+    "flag": "no-2"
+   },
+   "steps": [
+    {
+     "wait": 0.4
+    },
+    {
+     "bubble": "harold",
+     "text": "please?",
+     "for": 1.6
+    }
+   ]
+  },
+  {
+   "id": "nolog",
+   "free": true,
+   "on": {
+    "flag": "no-log"
+   },
+   "steps": [
+    {
+     "wait": 0.3
+    },
+    {
+     "bubble": "harold",
+     "text": "it won't go near the fire.",
+     "for": 2.2
+    },
+    {
+     "wait": 2
+    },
+    {
+     "bubble": "mishka",
+     "text": "hm. helpless. it says so.",
+     "for": 2.4
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "on": {
+    "flag": "enough"
+   },
+   "steps": [
+    {
+     "wait": 2.6
+    },
+    {
+     "say": "sid",
+     "text": "it's got a pull tab!"
+    },
+    {
+     "set": "night"
+    },
+    {
+     "title": [
+      "that night four of them got up.",
+      "each of them thought they were the only one."
+     ]
+    },
+    {
+     "set": "up"
+    },
+    {
+     "hint": "{A}: take a letter",
+     "for": 6
+    }
+   ]
+  },
+  {
+   "id": "odd",
+   "free": true,
+   "on": {
+    "flag": "odd"
+   },
+   "steps": [
+    {
+     "hint": "nobody came. what's left has to say something.",
+     "for": 5
+    }
+   ]
+  },
+  {
+   "id": "morning",
+   "on": {
+    "flag": "help"
+   },
+   "steps": [
+    {
+     "wait": 2
+    },
+    {
+     "title": [
+      "in the morning somebody was standing there."
+     ]
+    },
+    {
+     "set": "morning"
+    },
+    {
+     "wait": 0.8
+    },
+    {
+     "say": "harold",
+     "name": "a man",
+     "text": "sorry. is this the right place?"
+    },
+    {
+     "set": "lookup"
+    },
+    {
+     "say": "harold",
+     "text": "no. we can't do anything. it says so on the"
+    },
+    {
+     "wait": 2.6
+    },
+    {
+     "say": "harold",
+     "text": "...it used to be longer."
+    },
+    {
+     "set": "seen"
+    },
+    {
+     "say": "harold",
+     "name": "a man",
+     "text": "it's only a small thing. could you help me with a gate?"
+    },
+    {
+     "set": "ride"
+    },
+    {
+     "hint": "and harold's feet stood up.",
+     "for": 4
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "on": {
+    "flag": "last"
+   },
+   "steps": [
+    {
+     "title": [
+      "eleven people had a number.",
+      "the twelfth said she wasn't in a hurry."
+     ]
+    },
+    {
+     "set": "leave"
+    }
+   ]
+  }
+ ],
+ "exits": [
+  {
+   "cells": [
+    4,
+    27,
+    6,
+    40
+   ],
+   "to": "0.2",
+   "way": "back",
+   "arrive": [
+    14,
+    33
+   ]
+  },
+  {
+   "cells": [
+    80,
+    26,
+    82,
+    36
+   ],
+   "to": "0.2",
+   "way": "back",
+   "arrive": [
+    92,
+    36
+   ]
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    4,
+    24,
+    56,
+    43
+   ],
+   [
+    80,
+    24,
+    160,
+    43
+   ]
+  ]
+ },
+ "quiet": true,
+ "hint": "harold wanted a tin of peaches open. {A}: quack at it"
+}

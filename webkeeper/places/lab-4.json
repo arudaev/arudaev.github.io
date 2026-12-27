@@ -667,5 +667,81 @@
    ],
    "dir": "row"
   }
+ ],
+ "stations": [
+  {
+   "id": "which",
+   "name": "which water",
+   "area": [
+    0,
+    17,
+    72,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    4,
+    21
+   ],
+   "streams": [
+    "wind",
+    "rain"
+   ],
+   "done": {
+    "flags": [
+     "wind",
+     "rain"
+    ]
+   },
+   "solve": "R14D2R14URD3L4DL3UR6URDR5UR8URU4L8UL2D7RUR8DR3UL8UL2DR2DL2UL2DR13UR13U4L6UL2D5L5DR2UR15UL10UL2D2L14D2L2R12"
+  },
+  {
+   "id": "stop-post",
+   "name": "stop, then post",
+   "area": [
+    72,
+    17,
+    116,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    76,
+    28
+   ],
+   "streams": [
+    "post"
+   ],
+   "done": {
+    "flags": [
+     "post"
+    ]
+   },
+   "solve": "R12UR12L12DR12L12DR11L11DR11"
+  },
+  {
+   "id": "all",
+   "name": "all at once",
+   "area": [
+    114,
+    17,
+    160,
+    43
+   ],
+   "puzzle": true,
+   "start": [
+    116,
+    22
+   ],
+   "streams": [
+    "boat"
+   ],
+   "done": {
+    "flags": [
+     "boat"
+    ]
+   },
+   "solve": "R12"
+  }
  ]
 }

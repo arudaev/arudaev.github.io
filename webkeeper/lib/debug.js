@@ -187,7 +187,7 @@
       if (ovs.has('walk')) {
         x.fillStyle = 'rgba(255,210,63,0.22)';
         for (const A of W.areas) {
-          if (!A.ready) continue;
+          if (!A.ready || !W.shows(A)) continue;
           for (let wy = Math.floor(cy / 16) * 16; wy < cy + V.h; wy += 16) for (let wx = Math.floor(cx / 8) * 8; wx < cx + V.w; wx += 8) {
             const c = (wx - A.ox) / 8, r = (wy - A.oy) / 16;
             if (c < A.E[0] || c >= A.E[2]) continue;
@@ -202,7 +202,11 @@
       }
       if (ovs.has('seams')) {
         x.font = 16 + 'px VT323'; x.fillStyle = P.red;
-        for (const A of W.areas) { x.fillRect(Math.round(X(A.ox)), 0, 2, ov.height); x.fillText(A.name, X(A.ox) + 4, 16); }
+        for (const A of W.areas) {
+          // (an area below or above another: its top edge is the seam, a line across)
+          if (A.row) { x.fillRect(Math.round(X(A.ox)), Math.round(Y(A.oy)), Math.round(1280 * s), 2); x.fillText(A.name, X(A.ox) + 4, Y(A.oy) + 16); continue; }
+          x.fillRect(Math.round(X(A.ox)), 0, 2, ov.height); x.fillText(A.name, X(A.ox) + 4, 16);
+        }
       }
       if (ovs.has('hero') && W.cur) {
         const h = W.hero(); x.strokeStyle = P.yellow; x.lineWidth = 2; x.strokeRect(X(h.x) - 8 * s, Y(h.y) - 12 * s, 16 * s, 24 * s);

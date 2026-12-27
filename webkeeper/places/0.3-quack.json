@@ -847,6 +847,9 @@
    "face": "east"
   }
  ],
+ "live": [
+  { "kind": "way-hut", "px": [896, 288], "flag": "hut" }
+ ],
  "exits": [
   {
    "edge": "west",
@@ -866,7 +869,8 @@
    "to": "0.4",
    "way": "on",
    "open": true
-  }
+  },
+  { "cells": [109, 17, 114, 18], "needs": "hut", "to": "market.1", "file": "market-1", "arrive": [111, 20] }
  ],
  "walk": {
   "area": [

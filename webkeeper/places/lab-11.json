@@ -1,0 +1,1755 @@
+{
+ "place": "lab-11",
+ "name": "the lab: the party",
+ "idea": "what the others do on a page: the UNIClones' orders given by Malifex – carry, guard, wait, bridge, and the clipboard's copy and paste; a body on a cell blocks it or holds a pad down; Bug runs from the quack and comes to quiet, on clicks; standing still opens a gate; Patch digs out what's stuck beside the first word built (design/couch-games/04-PUZZLES.md#the-lab)",
+ "learn": "the others do it: tell them, steer him, wait",
+ "chapter": 0,
+ "version": 1,
+ "seed": 1101,
+ "grade": "night",
+ "cells": true,
+ "step": true,
+ "deadEnds": true,
+ "clock": "click",
+ "ring": {
+  "reach": 12
+ },
+ "orders": [
+  "carry",
+  "guard",
+  "wait",
+  "bridge",
+  "copy",
+  "paste"
+ ],
+ "pads": [
+  {
+   "id": "pa",
+   "area": [
+    70,
+    18,
+    71,
+    19
+   ]
+  },
+  {
+   "id": "pb",
+   "area": [
+    88,
+    18,
+    89,
+    19
+   ]
+  }
+ ],
+ "idle": [
+  {
+   "area": [
+    104,
+    30,
+    108,
+    31
+   ],
+   "secs": 4,
+   "set": "still",
+   "text": "nothing happened. then something did"
+  }
+ ],
+ "bug": {
+  "quiet": 3
+ },
+ "wind": {
+  "toward": "east",
+  "k": 0,
+  "area": [
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "air": {
+  "fireflies": 8
+ },
+ "light": {
+  "ambient": 0.3,
+  "pools": [
+   {
+    "at": [
+     15,
+     13
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     80,
+     12
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     143,
+     12
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     48,
+     35
+    ],
+    "rad": 230,
+    "k": 0.6
+   },
+   {
+    "at": [
+     112,
+     36
+    ],
+    "rad": 230,
+    "k": 0.6
+   }
+  ]
+ },
+ "fog": {
+  "far": 0.22,
+  "banks": 0.5,
+  "streaks": 0.2,
+  "hollows": []
+ },
+ "deep": {
+  "stars": 0.5,
+  "words": [
+   "copy",
+   "paste",
+   "away"
+  ]
+ },
+ "ground": [
+  {
+   "brush": "grass",
+   "rect": [
+    -4,
+    -8.6,
+    164,
+    55.6
+   ],
+   "amt": 0.95,
+   "edge": 3,
+   "rough": 2.2
+  },
+  {
+   "brush": "clear",
+   "line": [
+    [
+     -4,
+     24
+    ],
+    [
+     40,
+     23.8
+    ],
+    [
+     80,
+     24.2
+    ],
+    [
+     120,
+     23.8
+    ],
+    [
+     164,
+     24
+    ]
+   ],
+   "width": 2.2,
+   "edge": 1.2
+  },
+  {
+   "brush": "trample",
+   "line": [
+    [
+     -4,
+     24
+    ],
+    [
+     40,
+     23.8
+    ],
+    [
+     80,
+     24.2
+    ],
+    [
+     120,
+     23.8
+    ],
+    [
+     164,
+     24
+    ]
+   ],
+   "width": 4.4,
+   "amt": 0.8
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    21.6,
+    5.6,
+    22.4,
+    12
+   ],
+   "amt": 0.4,
+   "edge": 0.3
+  },
+  {
+   "brush": "ditch",
+   "rect": [
+    111,
+    4.2,
+    112,
+    21.4
+   ],
+   "edge": 0.05
+  },
+  {
+   "brush": "soil",
+   "disc": [
+    3,
+    41,
+    2.4,
+    1.2
+   ],
+   "amt": 0.6,
+   "edge": 0.6
+  },
+  {
+   "brush": "clear",
+   "rect": [
+    48,
+    34.4,
+    58,
+    35.6
+   ],
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    48,
+    34.4,
+    58,
+    35.6
+   ],
+   "amt": 0.5,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    51.6,
+    28.4,
+    52.4,
+    35
+   ],
+   "amt": 0.5,
+   "edge": 0.3
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    76,
+    39,
+    82,
+    42
+   ],
+   "amt": 0.5,
+   "edge": 0.6
+  },
+  {
+   "brush": "soil",
+   "rect": [
+    103.6,
+    29.6,
+    108.4,
+    31.4
+   ],
+   "amt": 0.7,
+   "edge": 0.3
+  },
+  {
+   "brush": "flowers",
+   "disc": [
+    106,
+    30.5,
+    4,
+    1.6
+   ]
+  }
+ ],
+ "mid": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     1.6
+    ],
+    [
+     164,
+     1.4
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1101
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     158.5,
+     1.6
+    ],
+    [
+     158.5,
+     20.6
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1103
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31.5,
+     1.6
+    ],
+    [
+     31.5,
+     21.6
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1110
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63.5,
+     1.6
+    ],
+    [
+     63.5,
+     21.6
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1111
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95.5,
+     1.6
+    ],
+    [
+     95.5,
+     21.6
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1112
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127.5,
+     1.6
+    ],
+    [
+     127.5,
+     21.6
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1113
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     20,
+     4.6
+    ],
+    [
+     20,
+     11
+    ]
+   ],
+   "r": [
+    1.2,
+    0.8
+   ],
+   "seed": 1131
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     24,
+     4.6
+    ],
+    [
+     24,
+     11
+    ]
+   ],
+   "r": [
+    1.2,
+    0.8
+   ],
+   "seed": 1132
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    49.5,
+    10.4
+   ],
+   "r": [
+    1.4,
+    0.8
+   ],
+   "seed": 1121,
+   "moss": 0.3
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     64,
+     12.6
+    ],
+    [
+     76.6,
+     12.6
+    ]
+   ],
+   "r": [
+    1.4,
+    0.9
+   ],
+   "seed": 1141
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     81.4,
+     12.6
+    ],
+    [
+     95,
+     12.6
+    ]
+   ],
+   "r": [
+    1.4,
+    0.9
+   ],
+   "seed": 1142
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     109.6,
+     21.6
+    ],
+    [
+     127,
+     21.6
+    ]
+   ],
+   "r": [
+    1.4,
+    0.9
+   ],
+   "seed": 1151
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    9,
+    33.6
+   ],
+   "r": [
+    1.2,
+    0.7
+   ],
+   "seed": 1161,
+   "moss": 0.3
+  },
+  {
+   "stamp": "rock",
+   "at": [
+    19,
+    38.6
+   ],
+   "r": [
+    1.2,
+    0.7
+   ],
+   "seed": 1162,
+   "moss": 0.3
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     49,
+     28.6
+    ],
+    [
+     49,
+     33.4
+    ]
+   ],
+   "r": [
+    1.1,
+    0.7
+   ],
+   "seed": 1171
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     55,
+     28.6
+    ],
+    [
+     55,
+     33.4
+    ]
+   ],
+   "r": [
+    1.1,
+    0.7
+   ],
+   "seed": 1172
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     50,
+     36.8
+    ],
+    [
+     60,
+     36.8
+    ]
+   ],
+   "r": [
+    1.4,
+    0.8
+   ],
+   "seed": 1173
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     96,
+     35.6
+    ],
+    [
+     108.6,
+     35.6
+    ]
+   ],
+   "r": [
+    1.4,
+    0.9
+   ],
+   "seed": 1191
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     113.4,
+     35.6
+    ],
+    [
+     127,
+     35.6
+    ]
+   ],
+   "r": [
+    1.4,
+    0.9
+   ],
+   "seed": 1192
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     158.5,
+     28.4
+    ],
+    [
+     158.5,
+     46
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1153
+  }
+ ],
+ "front": [
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     -4,
+     46
+    ],
+    [
+     164,
+     46.2
+    ]
+   ],
+   "r": [
+    4.2,
+    1.7
+   ],
+   "seed": 1102
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     31.5,
+     26.8
+    ],
+    [
+     31.5,
+     46
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1120
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     63.5,
+     26.8
+    ],
+    [
+     63.5,
+     46
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1121
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     95.5,
+     26.8
+    ],
+    [
+     95.5,
+     46
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1122
+  },
+  {
+   "stamp": "hedge",
+   "line": [
+    [
+     127.5,
+     26.8
+    ],
+    [
+     127.5,
+     46
+    ]
+   ],
+   "r": [
+    2,
+    1.2
+   ],
+   "seed": 1123
+  }
+ ],
+ "things": [],
+ "words": [
+  {
+   "id": "s1",
+   "text": "carry",
+   "at": [
+    3,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "l1",
+   "text": "L",
+   "at": [
+    6,
+    14
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "a1",
+   "text": "A",
+   "at": [
+    10,
+    17
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "m1",
+   "text": "M",
+   "at": [
+    14,
+    12
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "p1",
+   "text": "P",
+   "at": [
+    22,
+    6
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s2",
+   "text": "guard",
+   "at": [
+    35,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "lam2",
+   "text": "LAM",
+   "at": [
+    44,
+    10
+   ],
+   "dir": "row",
+   "stuck": true
+  },
+  {
+   "id": "p2",
+   "text": "P",
+   "at": [
+    52,
+    8
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s3",
+   "text": "wait",
+   "at": [
+    67,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "gw1",
+   "text": "SH",
+   "cells": [
+    [
+     78,
+     12
+    ],
+    [
+     79,
+     12
+    ]
+   ],
+   "shut": "pa"
+  },
+  {
+   "id": "gw2",
+   "text": "UT",
+   "cells": [
+    [
+     78,
+     13
+    ],
+    [
+     79,
+     13
+    ]
+   ],
+   "shut": "pb"
+  },
+  {
+   "id": "s4",
+   "text": "bridge",
+   "at": [
+    99,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "s5",
+   "text": "copy. paste.",
+   "at": [
+    131,
+    4
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "d5",
+   "text": "D",
+   "at": [
+    134,
+    9
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "o5",
+   "text": "O",
+   "at": [
+    140,
+    15
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "r5",
+   "text": "R",
+   "at": [
+    150,
+    10
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s6",
+   "text": "steer, don't chase",
+   "at": [
+    2,
+    27
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "s7",
+   "text": "a person on a stone",
+   "at": [
+    34,
+    27
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "s8",
+   "text": "come to quiet",
+   "at": [
+    66,
+    27
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "o8",
+   "text": "O",
+   "at": [
+    81,
+    34
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "s9",
+   "text": "stand still",
+   "at": [
+    98,
+    27
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "g9",
+   "text": "SHUT",
+   "cells": [
+    [
+     110,
+     35
+    ],
+    [
+     111,
+     35
+    ],
+    [
+     110,
+     36
+    ],
+    [
+     111,
+     36
+    ]
+   ],
+   "shut": "still"
+  },
+  {
+   "id": "s10",
+   "text": "patch digs",
+   "at": [
+    130,
+    27
+   ],
+   "dir": "row",
+   "voice": true
+  },
+  {
+   "id": "l10",
+   "text": "L",
+   "at": [
+    140,
+    32
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "a10",
+   "text": "A",
+   "at": [
+    142,
+    34
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "m10",
+   "text": "M",
+   "at": [
+    143,
+    31
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "p10",
+   "text": "P",
+   "at": [
+    146,
+    33
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "a10b",
+   "text": "A",
+   "at": [
+    137,
+    38
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "i10",
+   "text": "I",
+   "at": [
+    142,
+    39
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "n10",
+   "text": "N",
+   "at": [
+    148,
+    38
+   ],
+   "dir": "row"
+  },
+  {
+   "id": "r10",
+   "text": "R",
+   "at": [
+    147,
+    30
+   ],
+   "dir": "row",
+   "buried": true
+  }
+ ],
+ "currents": [
+  {
+   "id": "belt2",
+   "path": [
+    [
+     47,
+     6
+    ],
+    [
+     47,
+     17
+    ]
+   ],
+   "belt": true,
+   "clock": "beat"
+  }
+ ],
+ "solve": [],
+ "actors": [
+  {
+   "who": "harold",
+   "at": [
+    2,
+    24
+   ],
+   "face": "east"
+  },
+  {
+   "who": "malifex",
+   "id": "malifex",
+   "at": [
+    6,
+    22
+   ],
+   "face": "east"
+  },
+  {
+   "who": "uniclone",
+   "id": "uni",
+   "at": [
+    10,
+    21
+   ],
+   "face": "east"
+  },
+  {
+   "who": "uniclone",
+   "id": "uni1",
+   "at": [
+    10,
+    25
+   ],
+   "face": "east"
+  },
+  {
+   "who": "bug",
+   "id": "bug6",
+   "at": [
+    14,
+    34
+   ],
+   "herd": true,
+   "run": 4,
+   "pen": [
+    [
+     1,
+     29,
+     28,
+     44
+    ]
+   ],
+   "home": [
+    1,
+    41,
+    4,
+    44
+   ],
+   "set": "hole"
+  },
+  {
+   "who": "bug",
+   "id": "bug7",
+   "at": [
+    40,
+    35
+   ],
+   "herd": true,
+   "run": 40,
+   "pen": [
+    [
+     36,
+     30,
+     48,
+     41
+    ],
+    [
+     48,
+     35,
+     58,
+     36
+    ],
+    [
+     52,
+     29,
+     53,
+     35
+    ]
+   ],
+   "home": [
+    52,
+    29,
+    53,
+    31
+   ],
+   "set": "branch"
+  },
+  {
+   "who": "bug",
+   "id": "bug8",
+   "at": [
+    89,
+    30
+   ],
+   "herd": true,
+   "lure": true,
+   "smell": 14,
+   "pen": [
+    [
+     67,
+     28,
+     93,
+     44
+    ]
+   ],
+   "home": [
+    76,
+    39,
+    82,
+    42
+   ],
+   "set": "basket"
+  },
+  {
+   "who": "patch",
+   "id": "patch",
+   "at": [
+    140,
+    36
+   ],
+   "hidden": true,
+   "loosens": 1,
+   "area": [
+    129,
+    26,
+    158,
+    44
+   ]
+  }
+ ],
+ "events": [
+  {
+   "at": 0,
+   "do": "flag",
+   "set": "met"
+  }
+ ],
+ "tips": [
+  {
+   "area": [
+    0,
+    4,
+    158,
+    23
+   ],
+   "as": "harold",
+   "text": "{B}: malifex – he gives the unicorns their orders",
+   "for": 4
+  },
+  {
+   "area": [
+    0,
+    4,
+    158,
+    23
+   ],
+   "as": "malifex",
+   "text": "hold {A}: the order wheel · tap {A}: the one that's up",
+   "for": 4.4
+  },
+  {
+   "area": [
+    0,
+    26,
+    94,
+    44
+   ],
+   "as": "harold",
+   "text": "bug runs from the quack. he never crosses anyone",
+   "for": 4
+  }
+ ],
+ "exits": [
+  {
+   "edge": "west",
+   "rows": [
+    23,
+    25
+   ],
+   "to": "lab-10",
+   "way": "back"
+  },
+  {
+   "edge": "east",
+   "rows": [
+    23,
+    25
+   ],
+   "to": "lab-12",
+   "way": "on",
+   "open": true
+  }
+ ],
+ "walk": {
+  "area": [
+   [
+    0,
+    23,
+    157,
+    26
+   ],
+   [
+    1,
+    5,
+    19,
+    23
+   ],
+   [
+    19,
+    12,
+    29,
+    23
+   ],
+   [
+    22,
+    6,
+    23,
+    12
+   ],
+   [
+    25,
+    5,
+    29,
+    12
+   ],
+   [
+    34,
+    5,
+    61,
+    23
+   ],
+   [
+    66,
+    5,
+    93,
+    12
+   ],
+   [
+    66,
+    14,
+    93,
+    23
+   ],
+   [
+    78,
+    12,
+    80,
+    14
+   ],
+   [
+    98,
+    5,
+    111,
+    23
+   ],
+   [
+    112,
+    5,
+    125,
+    21
+   ],
+   [
+    130,
+    5,
+    157,
+    23
+   ],
+   [
+    0,
+    26,
+    29,
+    44
+   ],
+   [
+    34,
+    26,
+    48,
+    44
+   ],
+   [
+    48,
+    35,
+    58,
+    36
+   ],
+   [
+    52,
+    29,
+    53,
+    35
+   ],
+   [
+    66,
+    26,
+    93,
+    44
+   ],
+   [
+    98,
+    26,
+    125,
+    35
+   ],
+   [
+    98,
+    37,
+    125,
+    44
+   ],
+   [
+    110,
+    35,
+    112,
+    37
+   ],
+   [
+    130,
+    26,
+    157,
+    44
+   ],
+   [
+    157,
+    23,
+    160,
+    26
+   ]
+  ]
+ },
+ "extent": [
+  0,
+  -10,
+  160,
+  57
+ ],
+ "stations": [
+  {
+   "id": "carry",
+   "name": "carry",
+   "area": [
+    0,
+    4,
+    30,
+    23
+   ],
+   "puzzle": true,
+   "start": [
+    4,
+    20
+   ],
+   "put": {
+    "malifex": [
+     8,
+     20
+    ],
+    "uni": [
+     12,
+     19
+    ],
+    "uni1": [
+     12,
+     21
+    ]
+   },
+   "orders": [
+    "carry"
+   ],
+   "learn": "a letter in a passage too narrow for the duck: a unicorn fetches it, and puts it down where malifex points (orders: proposed)",
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "solve": "U6R6DRU2L3D4R3DRU5L2UR6URDRL2DRBR3yBDRUBR4DR2DUyR2U3yDy"
+  },
+  {
+   "id": "guard",
+   "name": "guard",
+   "area": [
+    33,
+    4,
+    62,
+    23
+   ],
+   "puzzle": true,
+   "start": [
+    38,
+    20
+   ],
+   "put": {
+    "malifex": [
+     40,
+     19
+    ],
+    "uni": [
+     42,
+     20
+    ],
+    "uni1": [
+     42,
+     21
+    ]
+   },
+   "orders": [
+    "guard"
+   ],
+   "spell": true,
+   "learn": "the belt carries the p past its place: a unicorn on guard stands on the belt, and it stops against her",
+   "done": {
+    "flags": [
+     "lamp"
+    ]
+   },
+   "solve": "BR6U8RuBR15U12L5"
+  },
+  {
+   "id": "wait",
+   "name": "wait",
+   "area": [
+    65,
+    4,
+    94,
+    23
+   ],
+   "puzzle": true,
+   "start": [
+    72,
+    21
+   ],
+   "put": {
+    "malifex": [
+     76,
+     20
+    ],
+    "uni": [
+     78,
+     19
+    ],
+    "uni1": [
+     78,
+     21
+    ]
+   },
+   "orders": [
+    "wait"
+   ],
+   "learn": "each half of the gate is open while its pad is held down: someone has to wait on it while the duck goes through",
+   "done": {
+    "reach": [
+     67,
+     5,
+     93,
+     11
+    ]
+   },
+   "solve": "BL4U2LtR16tBR6U11"
+  },
+  {
+   "id": "bridge",
+   "name": "bridge",
+   "area": [
+    97,
+    4,
+    126,
+    23
+   ],
+   "puzzle": true,
+   "start": [
+    100,
+    20
+   ],
+   "put": {
+    "malifex": [
+     104,
+     19
+    ],
+    "uni": [
+     106,
+     18
+    ],
+    "uni1": [
+     106,
+     20
+    ]
+   },
+   "orders": [
+    "bridge"
+   ],
+   "learn": "two unicorns lie across a hole one cell wide, and the duck walks over them – both of them, for as long as it stands",
+   "done": {
+    "reach": [
+     113,
+     6,
+     124,
+     20
+    ]
+   },
+   "solve": "BR5U14RbBR9U15R4D"
+  },
+  {
+   "id": "clipboard",
+   "name": "copy. paste.",
+   "area": [
+    129,
+    4,
+    158,
+    23
+   ],
+   "puzzle": true,
+   "start": [
+    132,
+    20
+   ],
+   "put": {
+    "malifex": [
+     136,
+     20
+    ],
+    "uni": [
+     138,
+     19
+    ],
+    "uni1": [
+     138,
+     21
+    ]
+   },
+   "orders": [
+    "copy",
+    "paste"
+   ],
+   "learn": "one unicorn copies a letter, the other pastes it where malifex points: the only way to get two of a letter",
+   "done": {
+    "flags": [
+     "door"
+    ]
+   },
+   "solve": "R7U8L7U3R5URDLD2RDRUL2UR8BR2DRoR3UR3vDLoU2Dv"
+  },
+  {
+   "id": "herd",
+   "name": "steer, don't chase",
+   "area": [
+    0,
+    26,
+    30,
+    44
+   ],
+   "puzzle": true,
+   "start": [
+    22,
+    30
+   ],
+   "learn": "a quack sends bug straight away from it, four cells, round what's in the way; cornered, he stops. herd him into his hole (proposed)",
+   "done": {
+    "flags": [
+     "hole"
+    ]
+   },
+   "solve": "D3AD2AL4AL13UAD3A"
+  },
+  {
+   "id": "stone",
+   "name": "a person on a stone",
+   "area": [
+    33,
+    26,
+    62,
+    44
+   ],
+   "puzzle": true,
+   "start": [
+    36,
+    38
+   ],
+   "put": {
+    "malifex": [
+     38,
+     40
+    ],
+    "uni": [
+     40,
+     41
+    ],
+    "uni1": [
+     42,
+     41
+    ]
+   },
+   "orders": [
+    "guard"
+   ],
+   "learn": "here bug runs till he's cornered, and never crosses a body: straight on he'd go to the lane's end – a unicorn on guard in the way turns him up to his hole",
+   "done": {
+    "flags": [
+     "branch"
+    ]
+   },
+   "solve": "BU4R9UR5uBU3A"
+  },
+  {
+   "id": "lure",
+   "name": "come to quiet",
+   "area": [
+    65,
+    26,
+    94,
+    44
+   ],
+   "puzzle": true,
+   "start": [
+    72,
+    36
+   ],
+   "learn": "quiet draws bug to a letter lying about, a cell each time you act; a quack sends him back to his den, and where it reached stays loud three clicks (proposed)",
+   "done": {
+    "flags": [
+     "basket"
+    ]
+   },
+   "solve": "R7U2R4DR3UL3DL2UR2ULULD8RDL"
+  },
+  {
+   "id": "still",
+   "name": "stand still",
+   "area": [
+    97,
+    26,
+    126,
+    44
+   ],
+   "puzzle": true,
+   "start": [
+    100,
+    30
+   ],
+   "learn": "stand on the worn spot and do nothing for a while: the gate opens. nothing here is timed, so it never has to be quick",
+   "done": {
+    "reach": [
+     100,
+     38,
+     124,
+     43
+    ]
+   },
+   "solve": "R4WR6D8"
+  },
+  {
+   "id": "patch",
+   "name": "patch digs",
+   "area": [
+    129,
+    26,
+    158,
+    44
+   ],
+   "puzzle": true,
+   "start": [
+    132,
+    36
+   ],
+   "learn": "the first word built where patch is, she digs beside it: a letter buried in the page touching it comes up – once, so build lamp beside the r",
+   "done": {
+    "words": [
+     "LAMP",
+     "RAIN"
+    ]
+   },
+   "solve": "R6U4RURDRU2RD2R5DL2DL2DL3D4R5DRU4R3D2LDL2U2L6U3RDR4D2RUL4U2L3URUR2L2DRUR2L2DRUR2L2DRUR2L2DRUR2L2D2RD2RULU2D2R3U2D2L2ULU2RLD2R3U2RUL"
+  }
+ ]
+}

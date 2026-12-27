@@ -9,6 +9,9 @@
 //
 //   place, name, chapter, idea, learn      the room's number and name, its one idea, what the player learns
 //   seed                                   the same seed paints the same room
+//   grade   'meadow' | 'guestbook' | …       the page's colours (lib/decisions.js grades; 'night', 'indoors' are aliases):
+//            every brush, the light field, the sky, the mist and the GPU's glow paint through it. grades: true – the
+//            room says which page's colours it shows and its screenshot test (lab 7)
 //   light   { ambient, pools: [{ at, rad }] }   moonlight, low; one or two pools of light (lamps add their own)
 //   wind    { toward: 'east' | 'south' …, k, area: [c0, r0, c1, r1] }   what carries loose letters (and bends the grass)
 //   fog     { far, banks, hollows: [shape + k], streaks }   the fog mask: thicker far (up the screen) and in hollows
@@ -23,7 +26,7 @@
 //                        { stamp: 'hedge', line, r: [rx, ry], seed } · { stamp: 'ruin', c0, c1, foot, h, arch, door, seed }
 //                        { stamp: 'paws', line, gap }
 //   things  [{ id, thing, foot: [c, r], … }]   built things in layer 4, sorted by their feet:
-//            sign { board } · lamp { rad } · page { box, lines, door: [c0, c1], holes: [[c0, r0, c1, r1]], opens } ·
+//            sign { board, text, accent } (text: its own words, on the grid; accent: its frame in the page's accent) · lamp { rad } · page { box, lines, door: [c0, c1], holes: [[c0, r0, c1, r1]], opens } ·
 //            tv { box, screen } · couch { box, seats } · sofa { box, seats, over, feet } · beanbag { foot, size, col, over }
 //            · snacks { box } · console { foot }   (over: the row a near half is drawn at, after its sitters; feet: a
 //            footprint of its own, [[c0, r0, c1, r1], ..], instead of the box)
@@ -40,9 +43,28 @@
 //   solve   [{ word, at: [c, r], dir, draws, optional }]   where the letters must settle – the checks walk the room with it;
 //            draws: [c0, r0, c1, r1] a box where loose letters drift to their places, as along a hole's floor;
 //            optional: the hints don't point at it (0.2's TREE: something to find, not the way on)
+//   live    [{ kind: 'sheet' | 'bell', … }]   the place's own ground and things that move by themselves (lib/live.js)
 //   air     { fireflies }
 //   demo    { loop, script: [{ go: [c, r] } | { wait } | { a } | { b } | { aWhen: 'bugAhead' } | { look: [c, r] }] }   the room played by
 //            itself; look holds the camera on a point (with Harold kept in view): what a shot is of
+//   cells, step, streams, entries …       the cells rules (lib/room.js, design/couch-games/04-PUZZLES.md#the-lab)
+//   clock   { beat: 96 } | "click" | { beat, hand }   one clock for whatever moves by itself (lib/room.js): beats in real
+//            time, or clicks – a push, a quack – that wait for the player; streams tick on it (300 a minute without one)
+//   currents [{ id, path: [[c, r], ..], loop, belt, clock }]   arrows: a letter on one moves a cell a tick along it (straight
+//            runs that may bend, or a loop) and stacks against its end; nobody stands on one; belt: drawn as a conveyor
+//   lanes   [{ id, path, ride: 4, clock }]   ground a quacked letter rides, `ride` cells a tick each, stopping against anything
+//   height  true | { oneFoot, climb, rideUp }   storeys (chapter 5; cells and step rooms): every cell has a stack – its
+//            ground, what's built there, letters on that – and Harold stands on top (lib/room.js; the switches are there)
+//   heights [[c0, r0, c1, r1, storeys], ..]   what's built: those cells' ground stands that many storeys up
+//   lifts   [{ id, cells: [c0, r0, c1, r1], lo, hi, wait: 8, phase }]   a platform up and down between two storeys, a storey
+//            a beat on the room's clock, waiting `wait` beats at each end; what stands on it rides
+//   sets    [[c0, r0, c1, r1], ..]   (height) a pour: what lands in it sets where it lands and is never pushed again
+//   cranes  [{ id, cab: [c0, r0, c1, r1], stops: [[c, r], [c, r]], hook }]   (height) A in the cab: the hook carries the built
+//            word under it whole to the other stop, `hook` storeys up, and sets it down there as itself
+//   words[].built   (height) the word is already built: one rigid piece from the start
+//   deadEnds  true: a push may leave a letter where it can't be got behind again – a designed dead end, put right by
+//            undo or `restart the room` (without it, in a room with water, such a push doesn't happen)
+//   stations [{ id, name, area, puzzle, start, done, solve, … }]   the lab's test stations, for scripts/webkeeper-solve.mjs
 (function () {
   const B = WK_BRUSH, { hash } = Webkeeper, D = WK_DECISIONS;
   const ROOM = D.camera.room;
@@ -89,11 +111,17 @@
       ops: [{ brush: 'brick', rect: [-0.5, -0.7, n + 0.5, 1] }, { brush: 'moss', rect: [-0.5, 0.4, n + 0.5, 1.1], amt: 0.4 }] }) },
     POST: { does: 'stands up as a lamp post and lights the way', draws: 'lamp', glow: (n) => ({ at: [n / 2 - 0.5, -4], rad: 260 }), settled: (n) => ({ box: [-3, -7, n + 3, 1.5], lies: false, block: [n / 2 - 1, 0, n / 2 + 1, 1],
       ops: [{ brush: 'pillar', rect: [n / 2 - 0.6, -4.8, n / 2 + 0.4, 0.8] }, { brush: 'plank', block: [n / 2 - 1.4, -5.6, n / 2 + 1.2, -4.8], edge: 0.1, rough: 0 }, { brush: 'light', disc: [n / 2, -5.2, 4, 1.8], amt: 0.95 }, { brush: 'light', disc: [n / 2, 0.5, 9, 2.4], amt: 0.55 }] }) },
+    // STEP (chapter 5, where there are storeys – lib/room.js height): its letters grow into a flight of stairs, the first a
+    // storey high, each after it one more, rising the way the word reads. The letters are the stairs: nothing else is drawn
+    STEP: { does: 'a flight of stairs', stairs: true, settled: (n) => ({ box: [0, 0, n, 1], lies: true, ops: [] }) },
     // TREE (December 2026, #330): a lit fir stands up over the word's middle (its box ends 1.6 rows below the word:
     // the box's foot sorts it among the walkers, so Harold at its foot is drawn in front of it) – a tree stamp, as the place files plant
     // them (lib/tree.js, the conifer kind), and its lights light the grass round it
-    TREE: { does: 'stands up as a lit fir', glow: (n) => ({ at: [n / 2 - 0.5, -8], rad: 380 }), settled: (n) => ({ box: [n / 2 - 22, -30, n / 2 + 21, 1.6], lies: false, block: [n / 2 - 1.5, 0, n / 2 + 1, 1],
-      ops: [{ tree: [n / 2 - 0.5, 0.8], kind: 'conifer', seed: 1225, h: 24, girth: 0.9 }] }) },   // (no grass or light painted round it: the canvas's edge cut them in a line, a pasted look; its glow lights the meadow's own grass)
+    TREE: { does: 'stands up as a lit fir', glow: (n) => ({ at: [n / 2 - 0.5, -8], rad: 380 }), settled: (n, dir, h = 24) => ({ box: [n / 2 - 22, -30, n / 2 + 21, 1.6], lies: false, block: [n / 2 - 1.5, 0, n / 2 + 1, 1],
+      ops: [{ tree: [n / 2 - 0.5, 0.8], kind: 'conifer', seed: 1225, h, girth: 0.9 }] }) },   // (no grass or light painted round it: the canvas's edge cut them in a line, a pasted look; its glow lights the meadow's own grass)
+    // HEARTH (25 December 2026): stones in a ring; the fire in it is lib/live.js's
+    HEARTH: { does: 'burns', glow: (n) => ({ at: [n / 2 - 0.5, -1], rad: 300 }), settled: (n) => ({ box: [n / 2 - 7, -2.6, n / 2 + 7, 2.4], lies: true, block: [n / 2 - 2, 0, n / 2 + 2, 1],
+      ops: [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => { const a = (k / 9) * Math.PI * 2 + 0.3; return { rock: [n / 2 + Math.cos(a) * 4.2, 0.3 + Math.sin(a) * 1.25, 1.1, 0.5], seed: 60 + k }; }) }) },
     'KEEP OUT': { does: 'shuts a way – Bug wrote it, and it stands until it is loosened', wall: true, settled: (n) => ({ box: [-2, -2, n + 2, 1.6], lies: false, block: [0, 0, n, 1],
       ops: [{ brush: 'foliage', clumps: [n / 2, -0.4, n / 2 + 1, 1.2] }, { brush: 'dry', rect: [-1, 0, n + 1, 1.2], amt: 0.6 }] }) },
   };
@@ -159,11 +187,13 @@
   // the same, one op a slice (step 3 r2: the world builds the area ahead while you walk)
   function* buildG(place, opt = {}) {
     const T = B.TIER[opt.tier] || B.TIER['56K'], cell = T.cell, k = 16 / cell, kk = 12 / cell, ch = cell, cw = cell / 2;
+    // the page's colours: every canvas paints through its grade (lib/decisions.js grades); its light field too
+    const GR = B.grade(place.grade), gr = place.grade;
     const E = opt.extent || place.extent || [0, 0, ROOM.cols, ROOM.rows], seed = place.seed || 1, Wo = opt.world;
     const X0 = Math.floor((E[0] * 8) / cw), X1 = Math.ceil((E[2] * 8) / cw), RA = Math.floor(E[1] * k), RB = Math.ceil(E[3] * k), ov = Math.round(((opt.overhang || 0) * 8) / cw);
     // (Wo.gl: the marks are drawn on the GPU – lib/marks.js – so the canvases bake no tiles)
     const tw = (s, band) => (Wo ? { wind: 'world', wx: Wo.ox || 0, wy: Wo.oy || 0, poses: Wo.gl ? 0 : band ? Wo.posesBand || 8 : Wo.poses || 12, band, bdpr: Wo.bdpr || 1 } : {});
-    const mk = (a, b, s, wide, band) => B.canvas({ x: (wide ? X0 - ov : X0) * cw, y: a * ch, cols: (wide ? X1 + ov : X1) - (wide ? X0 - ov : X0), rows: Math.max(1, b - a), cell, tier: T.name, seed: seed + s, ...tw(s, band) });
+    const mk = (a, b, s, wide, band) => B.canvas({ x: (wide ? X0 - ov : X0) * cw, y: a * ch, cols: (wide ? X1 + ov : X1) - (wide ? X0 - ov : X0), rows: Math.max(1, b - a), cell, tier: T.name, grade: gr, seed: seed + s, ...tw(s, band) });
     const span = (ops, pad) => { if (!ops || !ops.length) return null; let a = 1e9, b = -1e9; for (const op of ops) { const [y0, y1] = rowsOf(op); a = Math.min(a, y0); b = Math.max(b, y1); } return [Math.max(RA, Math.floor((a - pad) * k)), Math.min(RB, Math.ceil((b + pad) * k))]; };
     const G = mk(RA, RB, 0);
     const ms = span(place.mid, 2), M = ms && mk(RA, ms[1], 11, true, true);   // starts at the ground's first row: its cells are the ground's
@@ -241,13 +271,13 @@
     // the night below the page: stars over the holes' rows
     if (Dp) Dp.paint('deep', { rect: [-4, -4, Dp.cols + 4, Dp.rows + 4], edge: 0.5 }, (place.deep && place.deep.stars) ?? 1);
     // light: the moon (low), the pools, the lamps among the things, and the built things' own shadows on the ground
-    const things = place.things || [], lamps = [], shade = [];
-    for (const l of opt.lamps || []) lamps.push(l);
-    for (const pl of (place.light && place.light.pools) || []) lamps.push({ x: (pl.at[0] + 0.5) * 8, y: (pl.at[1] + 0.5) * 16, rad: pl.rad || 300, k: pl.k ?? 0.9 });
+    const things = place.things || [], lamps = [], shade = [], pk = GR.lit.pools, rk = GR.lit.rad;
+    for (const l of opt.lamps || []) lamps.push(pk === 1 && rk === 1 ? l : { ...l, k: (l.k ?? 0.95) * pk, rad: (l.rad || 300) * rk });
+    for (const pl of (place.light && place.light.pools) || []) lamps.push({ x: (pl.at[0] + 0.5) * 8, y: (pl.at[1] + 0.5) * 16, rad: (pl.rad || 300) * rk, k: (pl.k ?? 0.9) * pk });
     for (const th of things) {
       const [c, r] = th.foot, x = (c + 0.5) * 8, y = (r + 1) * 16;
-      if (th.thing === 'lamp') lamps.push({ x, y: y - 4, rad: th.rad || 320 });
-      if (th.glow) lamps.push({ x: (th.glow.at[0] + 0.5) * 8, y: (th.glow.at[1] + 0.5) * 16, rad: th.glow.rad || 300, k: th.glow.k ?? 0.9 });
+      if (th.thing === 'lamp') lamps.push(pk === 1 && rk === 1 ? { x, y: y - 4, rad: th.rad || 320 } : { x, y: y - 4, rad: (th.rad || 320) * rk, k: 0.95 * pk });
+      if (th.glow) lamps.push({ x: (th.glow.at[0] + 0.5) * 8, y: (th.glow.at[1] + 0.5) * 16, rad: (th.glow.rad || 300) * rk, k: (th.glow.k ?? 0.9) * pk });
       if (th.box) {
         const [c0, r0, c1, r1] = th.box, dr = th.door;
         shade.push({ x: (c0 + c1) / 2 * 8 + 24, y: (r1 + 1.4) * 16, rx: (c1 - c0) * 4 + 8, ry: 18 });
@@ -256,18 +286,19 @@
         else feet.push([c0, r0, c1 + 1, r1 + 1]);
       } else { shade.push({ x: x + 9, y: y + 2, rx: 13, ry: 5 }); feet.push([c, r, c + 1, r + 1]); }
     }
-    const LS = { ambient: (place.light && place.light.ambient) ?? 0.22, lamps, glades: [] };
+    const LS = { ambient: GR.lit.ambient ?? (place.light && place.light.ambient) ?? 0.22, lamps, glades: [] };
     G.light({ ...LS, shade });
     for (const cv of [M, F, Dp]) if (cv) cv.light(LS);
     // the fog mask: one field for the scene; the mid layer takes more of it (fog hides the far first), the front none
     if (place.fog && window.WK_LAYERS) { const f = WK_LAYERS.fogField(place.fog, Wo ? Wo.ox || 0 : 0, Wo ? Wo.oy || 0 : 0); G.fog(f, { streaks: place.fog.streaks ?? 0.22 }); if (M) M.fog((X, Y, w, h) => f(X, Y, w, h) * 1.1, { streaks: 0.1 }); }
 
-    const sc = { place, tier: T, k, cell, G, M, F, D: Dp, LS, things, extent: E, ox: Wo ? Wo.ox || 0 : 0, oy: Wo ? Wo.oy || 0 : 0, words: place.words || [], feet, doors, unknown, lamps,
+    const sc = { place, grade: GR, tier: T, k, cell, G, M, F, D: Dp, LS, things, extent: E, ox: Wo ? Wo.ox || 0 : 0, oy: Wo ? Wo.oy || 0 : 0, words: place.words || [], feet, doors, unknown, lamps,
       ready: () => [G, M, F, Dp].every((cv) => !cv || cv.ready()), things2: {} };
     sc.walk = (state) => walkGrid(sc, state);
-    sc.thing = (text, at, dir) => thingFor(sc, text, at, dir);
+    sc.thing = (text, at, dir, h) => thingFor(sc, text, at, dir, h);
     // the words the room is solved with get their things built now, so becoming bakes nothing
     for (const s of place.solve || []) { const tx = solveText(place, s); if (tx) sc.thing(tx, s.at, s.dir || 'row'); }
+    for (const R of place.reads || []) if (R.becomes && R.at) sc.thing(R.becomes, R.at, 'row', R.h);
     sc.canvases = () => [G, M, F, Dp, ...Object.values(sc.things2).map((x) => x && x.cv)].filter(Boolean);
     sc.layers = () => [G, M, F, Dp].filter(Boolean);
     sc.becomeCanvases = () => Object.values(sc.things2).map((x) => x && x.cv).filter(Boolean);
@@ -275,14 +306,14 @@
   }
 
   // ── a word that became a thing: a small canvas painted with the word book's drawing, lit like the room
-  function thingFor(sc, text, at, dir = 'row') {
-    const key = text + '@' + at.join(',') + dir;
+  function thingFor(sc, text, at, dir = 'row', h) {
+    const key = text + '@' + at.join(',') + dir + (h || '');
     if (key in sc.things2) return sc.things2[key];
     const def = bookOf(text), n = text.length;
     if (!def || !def.settled) return (sc.things2[key] = null);
-    const d = def.settled(n, dir), [a0, b0, a1, b1] = d.box, T = sc.tier, cell = T.cell, k = 16 / cell;
+    const d = def.settled(n, dir, h), [a0, b0, a1, b1] = d.box, T = sc.tier, cell = T.cell, k = 16 / cell;
     const c0 = Math.floor(at[0] + a0) - 1, r0 = Math.floor(at[1] + b0) - 1, c1 = Math.ceil(at[0] + a1) + 1, r1 = Math.ceil(at[1] + b1) + 1;
-    const cv = B.canvas({ x: c0 * 8, y: r0 * 16, cols: Math.ceil((c1 - c0) * k), rows: Math.ceil((r1 - r0) * k), cell, tier: T.name, seed: (sc.place.seed || 1) + 71, calm: true });
+    const cv = B.canvas({ x: c0 * 8, y: r0 * 16, cols: Math.ceil((c1 - c0) * k), rows: Math.ceil((r1 - r0) * k), cell, tier: T.name, grade: sc.place.grade, seed: (sc.place.seed || 1) + 71, calm: true });
     const rel = (op) => { const q = { ...op }; const s = ([c, r]) => [c + at[0] - c0, r + at[1] - r0];
       if (op.line) q.line = op.line.map(s); if (op.rect) { const [x0, y0] = s(op.rect), [x1, y1] = s(op.rect.slice(2)); q.rect = [x0, y0, x1, y1]; }
       if (op.block) { const [x0, y0] = s(op.block), [x1, y1] = s(op.block.slice(2)); q.block = [x0, y0, x1, y1]; }
@@ -348,9 +379,9 @@
     const { cols, rows } = ROOM, inside = ([c, r]) => c >= 0 && r >= 0 && c < cols && r < rows;
     add(p.place && p.name && p.idea, 'names its number, its name and its one idea');
     add(!sc.unknown.length, sc.unknown.length ? 'unknown brush or stamp: ' + [...new Set(sc.unknown)].join(', ') : 'every brush and stamp is known');
-    const pts = [...(p.things || []).map((t) => t.foot), ...(p.words || []).map((w) => w.at || w.cells[0]), ...(p.actors || []).map((a) => a.at), ...(p.solve || []).map((s) => s.at)];
+    const pts = [...(p.things || []).map((t) => t.foot), ...(p.words || []).filter((w) => !w.size).map((w) => w.at || w.cells[0]), ...(p.actors || []).map((a) => a.at), ...(p.solve || []).map((s) => s.at)];
     add(pts.every(inside), 'everything it places is inside the room');
-    const unknownWords = (p.words || []).filter((w) => !w.voice && !w.hidden && !bookOf(w.text)).map((w) => w.text);
+    const unknownWords = (p.words || []).filter((w) => !w.voice && !w.hidden && !w.size && !bookOf(w.text)).map((w) => w.text);
     add(!unknownWords.length, unknownWords.length ? 'not in the word book: ' + unknownWords.join(', ') : 'its words are in the word book', true);
     const g0 = sc.walk(false), g1 = sc.walk(true);
     const exits = p.exits || [], back = exits.filter((e) => e.way !== 'on'), on = exits.filter((e) => e.way === 'on');

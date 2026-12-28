@@ -15,7 +15,7 @@
 //                 { voyager: 'save-code' }     → { webkeeper: 'save-code', code }
 //                 { voyager: 'load-code', code } → { webkeeper: 'loaded', ok }
 //                 { voyager: 'new-night' }     start again from the couch (the prologue)
-//                 { voyager: 'restart-room' }  the room Harold is in, as he found it
+//                 { voyager: 'restart-room' }  the room Harold is in, new again
 //   to Voyager, too: { webkeeper: 'menu' }     Esc, Start or the menu corner pressed in the game
 // Played on its own, none of this happens and the page is the whole game.
 (() => {

@@ -428,7 +428,7 @@
     }
     // an area's memory: live from its sim, or kept from when it was unloaded; with the scenes it has played
     // (a place that is `afresh` has none: it begins from the start whenever he comes in, after a reload, and with `restart the room`)
-    function begin(A) { A.sim.reset(); A.mem = null; A.done = null; A.hour = null; entered = null; for (const a of A.place.actors || []) delete a.talked; talk = null; scene = null; card = null; arrived = A; }
+    function begin(A) { A.sim.reset(); A.mem = null; A.done = null; A.hour = null; for (const a of A.place.actors || []) delete a.talked; talk = null; scene = null; card = null; arrived = A; }
     function memOf(A) {
       if (A.place.afresh) return null;
       const m = A.sim ? A.sim.snapshot() : A.mem; if (!m) return null;
@@ -440,7 +440,6 @@
 
     // ── stepping: harold's area and its neighbours, in steps of at most 1/60 s; a seam hands him on
     const near = (A) => A.ready && (A === cur || apart(A, cur) <= 1);
-    let entered = null;
     function stepAll(dt, inp) {
       const n = Math.max(1, Math.ceil(dt / DT - 1e-6)), h = dt / n;
       for (let k = 0; k < n; k++) {
@@ -453,8 +452,6 @@
       for (const A of areas) if (near(A)) A.S = A.sim.state();
       // the theme keeps the beat of a room that has one (a place's "clock": { "beat": 96 })
       if (window.WK_SOUND) { const ck = cur.place.clock; WK_SOUND.tempo = (ck && ck.beat) || 150; }
-      // the room as Harold came into it, for `restart the room`
-      if (cur !== entered && cur.sim) { entered = cur; const h = cur.sim.st().h; cur.entry = { mem: cur.sim.snapshot(), done: [...(cur.done || [])], at: [h.c, h.r, h.flip] }; }
       if (live()) alive(dt);
       feet();
     }
@@ -1546,12 +1543,15 @@
         if (couch && couch.ready) { const go = () => { G.put(couch.i, ...couch.place.actors.find((a) => a.who === 'harold').at); arrived = couch; }; if (inDark) go(); else cut(go); }
         else if (couch) { wantArea = couch.i; resume = true; }
       },
-      /** the room back as it was when Harold came into it: its letters, words and doors, and him at the way in */
+      /** the room Harold is in, new, as on a new night: its letters, words, doors, scenes and cast, and him where it begins (its
+       *  place file's `harold`: before anything that is shut again). The other rooms stay as they are, and the save knows at once */
       restartRoom() {
-        const E = cur && cur.entry; if (!E || !cur.sim) return; veil = null;
-        if (cur.place.afresh) { begin(cur); cur.sim.take(...E.at); moveCam(0, true); hint('the room is as you found it', 2); return; }
-        cur.sim.reset(); cur.sim.restore(E.mem); cur.done = new Set(E.done); cur.sim.take(E.at[0], E.at[1], E.at[2]);
-        talk = null; scene = null; card = null; hint('the room is as you found it', 2);
+        if (!cur || !cur.sim) return;
+        const A = cur, pk = A.sim.st().pocket;
+        veil = null; lookAt = null; thinkW = null; begin(A); A.met = true; A.prints = []; A.last.clear();
+        // (a letter in his pocket from another room is still his; this room's own is back in its place)
+        const h = A.sim.st().h; A.sim.take(h.c, h.r, h.flip, pk && pk.home !== A.place.place ? pk : null);
+        A.S = A.sim.state(); moveCam(0, true); hint('the room is new again', 2); SAVE.write();
       },
       loadCode(code) { const ok = SAVE.load(code); if (ok) { mode = 'play'; talk = null; scene = null; card = null; } return ok; },
       /** on the couch the title counts Voyager's real visitors (lib/host.js) */

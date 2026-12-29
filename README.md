@@ -35,7 +35,7 @@ Each island links straight in, too: [`/#/island/ribcage`](https://arudaev.github
 
 The couch's game, Webkeeper, has a page of its own too: [`/webkeeper`](https://arudaev.github.io/webkeeper/) goes straight into the game, with the same save as on the couch. It isn't finished yet.
 
-Around the harbor there's a guestbook (messages wash up as bottles), a mail buoy, and a lighthouse whose keeper's log says who made this and how. Thirteen ducks are adrift somewhere. Past the last island the sea stops existing.
+Around the harbor there's a guestbook (messages wash up as bottles), a mail buoy, and a lighthouse whose keeper's log says who made this and how. Thirteen ducks are adrift somewhere. You can throw a bottle to a friend: one line, anywhere at sea, and a link that leads them to it. Past the last island the sea stops existing.
 
 ## How to play
 
@@ -49,6 +49,7 @@ Around the harbor there's a guestbook (messages wash up as bottles), a mail buoy
 | Monitor / full view | V, view link, or Options → SCREEN | Options → SCREEN when a monitor fits |
 | Step back / lean in | `−` / `+`, or labelled controls | Options → STEP BACK; then LEAN IN |
 | Text, sound and share links | Options | Options |
+| Throw a bottle to a friend | Options → THROW A BOTTLE, then send the link | the same |
 | Guided tour | title → TOUR, or T in the world | Options → TITLE → TOUR |
 | Browser fullscreen | F or fullscreen control, when supported | Options → FULLSCREEN, when offered |
 | Plain project index | project list / power light / Options | Options → PROJECT LIST |

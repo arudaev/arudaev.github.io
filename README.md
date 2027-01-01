@@ -30,8 +30,10 @@ I'm Alex, an AI student at TH Deggendorf. – [LinkedIn](https://www.linkedin.co
 | The Listening Field | **UNICorn** – a university chatbot from early 2023 | [repo](https://github.com/arudaev/AI-Conversational-Engine) |
 | The Wild Clearing | **WildForFood** – a small Unity game: make the animals crash for +13 | [repo](https://github.com/arudaev/WildForFood) |
 | The Edge Garden | **Zelara** – edge-first, no cloud; good deeds unlock modules | [repo](https://github.com/zelara-ai/core) |
+| Kaffeelistan | **Kaffeelisten** – an app instead of a paper coffee list, its first version built by two developers in 24 hours; here the paper is the flag | [repo](https://github.com/kaffeelisten/kaffeelisten) |
+| The Duck Walk | **Duckwalk** – a Flipper Zero app that keeps a computer awake: Harold moves the pointer and puts it back | [site](https://arudaev.github.io/duckwalk/) · [repo](https://github.com/arudaev/duckwalk) |
 
-Each island links straight in, too: [`/#/island/ribcage`](https://arudaev.github.io/#/island/ribcage) skips the boot and arrives docked (also `containership`, `campus-rock`, `elevated-rail`, `sorting-buoys`, `notebook-boat`, `postcard-rack`, `apero-bar`, `hell-freezes-over`, `listening-field`, `wild-clearing`, `edge-garden`, and two jobs: `fast-forward`, `warren`). The jobs that are ships have links too: [`/#/ship/icebreaker`](https://arudaev.github.io/#/ship/icebreaker) (also `talk-wheel`, `full-stack`, `sealed-orders`).
+Each island links straight in, too: [`/#/island/ribcage`](https://arudaev.github.io/#/island/ribcage) skips the boot and arrives docked (also `containership`, `campus-rock`, `elevated-rail`, `sorting-buoys`, `notebook-boat`, `postcard-rack`, `apero-bar`, `hell-freezes-over`, `listening-field`, `wild-clearing`, `edge-garden`, `kaffeelistan`, `duck-walk`, and two jobs: `fast-forward`, `warren`). The jobs that are ships have links too: [`/#/ship/icebreaker`](https://arudaev.github.io/#/ship/icebreaker) (also `talk-wheel`, `full-stack`, `sealed-orders`).
 
 The couch's game, Webkeeper, has a page of its own too: [`/webkeeper`](https://arudaev.github.io/webkeeper/) goes straight into the game, with the same save as on the couch. It isn't finished yet.
 
@@ -78,7 +80,7 @@ Everything you see is shader work on a tiny picture:
 
 The 37 models are built from spheres, cones and boxes in plain three.js code – no modelling program. Every sound, from the quack to the dial-up handshake, is synthesised in the browser; there are no audio files. Every number on an island comes from that project's own paper, README or code.
 
-Built with TypeScript, three.js through React Three Fiber, Vite and zustand; the guestbook and visitor counter run on Supabase. The ideas came from Bruno Simon's driveable portfolio, *Dredge*, *Skies of Arcadia*, *Mega Man Legends*, and the GeoCities web of guestbooks and webrings. I built it with AI tools – Claude for code, OpenAI's image model for the icon, the chart paper and this banner – and checked the facts myself.
+Built with TypeScript, three.js through React Three Fiber, Vite and zustand; the guestbook and visitor counter run on Supabase. I count visits, where from, on phone or computer, and what gets done, as totals per day: no cookies, and nobody can be recognised in them. The ideas came from Bruno Simon's driveable portfolio, *Dredge*, *Skies of Arcadia*, *Mega Man Legends*, and the GeoCities web of guestbooks and webrings. I built it with AI tools – Claude for code, OpenAI's image model for the icon, the chart paper and this banner – and checked the facts myself.
 
 ## This repository
 
